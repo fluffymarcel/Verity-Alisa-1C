@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title>
+		<v8:item>
+			<v8:lang>en</v8:lang>
+			<v8:content>VERITY ALISA AI - CHAT</v8:content>
+		</v8:item>
+	</Title>
+	<AutoCommandBar name="FormCommandBar" id="-1">
+		<Autofill>true</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">OnCreateAtServer</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="HeaderGroup" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>VERITY Header</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="HeaderGroupExtendedTooltip" id="24"/>
+			<ChildItems>
+				<PictureDecoration name="MascotPicture" id="3">
+					<ToolTip>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Bright-yellow spherical mascot with oval dark eyes and an oversized toothy grin</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Picture>
+						<xr:Ref>CommonPicture.VerityMascot</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
+					</Picture>
+					<Width>96</Width>
+					<Height>96</Height>
+					<ContextMenu name="MascotPictureContextMenu" id="25"/>
+					<ExtendedTooltip name="MascotPictureExtendedTooltip" id="26"/>
+				</PictureDecoration>
+				<UsualGroup name="TitleGroup" id="5">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="TitleGroupExtendedTooltip" id="27"/>
+					<ChildItems>
+						<LabelDecoration name="BrandTitle" id="7">
+							<Font ref="sys:DefaultGUIFont" kind="WindowsFont"/>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>VERITY ALISA AI - CHARACTER COMPANION</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="BrandTitleContextMenu" id="28"/>
+							<ExtendedTooltip name="BrandTitleExtendedTooltip" id="29"/>
+						</LabelDecoration>
+						<LabelDecoration name="PoweredBy" id="10">
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>LOCAL VERITY ENGINE - OFFLINE</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="PoweredByContextMenu" id="30"/>
+							<ExtendedTooltip name="PoweredByExtendedTooltip" id="31"/>
+						</LabelDecoration>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ChatGroup" id="30">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Verity Conversation</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>StrongSeparation</Representation>
+			<ExtendedTooltip name="ChatGroupExtendedTooltip" id="40"/>
+			<ChildItems>
+				<InputField name="ChatBubbleVerity" id="32">
+					<DataPath>ChatBubbleVerity</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Verity</v8:content>
+						</v8:item>
+					</Title>
+					<ReadOnly>true</ReadOnly>
+					<MultiLine>true</MultiLine>
+					<Height>4</Height>
+				</InputField>
+				<InputField name="ChatBubbleUser" id="35">
+					<DataPath>ChatBubbleUser</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>You</v8:content>
+						</v8:item>
+					</Title>
+					<ReadOnly>true</ReadOnly>
+					<MultiLine>true</MultiLine>
+					<Height>2</Height>
+				</InputField>
+				<InputField name="ChatHistory" id="38">
+					<DataPath>ChatHistory</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>History</v8:content>
+						</v8:item>
+					</Title>
+					<ReadOnly>true</ReadOnly>
+					<MultiLine>true</MultiLine>
+					<Height>5</Height>
+				</InputField>
+				<InputField name="UserMessage" id="41">
+					<DataPath>UserMessage</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Your message</v8:content>
+						</v8:item>
+					</Title>
+				</InputField>
+				<Button name="SendButton" id="44">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Send</v8:content>
+						</v8:item>
+					</Title>
+					<CommandName>Form.Command.SendMessage</CommandName>
+				</Button>
+				<Button name="SaySomethingButton" id="47">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Скажи ещё что-нибудь</v8:content>
+						</v8:item>
+					</Title>
+					<CommandName>Form.Command.SaySomething</CommandName>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="SettingsGroup" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Visual and Accessibility Settings</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>StrongSeparation</Representation>
+			<ExtendedTooltip name="SettingsGroupExtendedTooltip" id="32"/>
+			<ChildItems>
+				<InputField name="UIThemeMode" id="15">
+					<DataPath>UIThemeMode</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Visual Theme Mode</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Select Brainrot, Balanced, or Calm mode</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ContextMenu name="UIThemeModeContextMenu" id="33"/>
+					<ExtendedTooltip name="UIThemeModeExtendedTooltip" id="34"/>
+					<Events>
+						<Event name="OnChange">UIThemeModeOnChange</Event>
+					</Events>
+				</InputField>
+				<CheckBoxField name="ReducedMotion" id="18">
+					<DataPath>ReducedMotion</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Reduced Motion (independent accessibility setting)</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Disables ambient motion independently of the visual theme</v8:content>
+						</v8:item>
+					</ToolTip>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ReducedMotionContextMenu" id="35"/>
+					<ExtendedTooltip name="ReducedMotionExtendedTooltip" id="36"/>
+					<Events>
+						<Event name="OnChange">ReducedMotionOnChange</Event>
+					</Events>
+				</CheckBoxField>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="UIThemeMode" id="1">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>30</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ReducedMotion" id="2">
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ChatBubbleVerity" id="3">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>1000</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ChatBubbleUser" id="4">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>1000</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ChatHistory" id="5">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>100000</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="UserMessage" id="6">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>1000</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="SendMessage" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Send</v8:content>
+				</v8:item>
+			</Title>
+			<Action>SendMessageExecute</Action>
+		</Command>
+		<Command name="SaySomething" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Скажи ещё что-нибудь</v8:content>
+				</v8:item>
+			</Title>
+			<Action>SaySomethingExecute</Action>
+		</Command>
+	</Commands>
+</Form>

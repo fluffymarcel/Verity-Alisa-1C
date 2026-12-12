@@ -1,3 +1,7 @@
-# 1C Source Root
+# VERITY ALISA AI — Native 1C Configuration Source Tree
 
-The native 1C:EDT project and configuration source belong here. Phase 0 must verify the installed EDT version and its supported project structure before creating metadata. Do not place web frontends, Python/Node services, binaries from installed 1C folders, patched DLLs, or provider credentials here.
+This directory contains the native 1C metadata, BSL modules, and managed forms for VERITY ALISA AI (`VERITY ALISA AI — B2B SAAS STARTUP`).
+
+- Target platform: `1C:Enterprise 8.3.27.1859`
+- Script Variant: `English`
+- Architecture: Native 1C managed application shell, visual personality modes (`Brainrot`, `Balanced`, `Calm`), and independent `ReducedMotion` settings.

@@ -1,0 +1,2 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LegacyMarker xmlns="urn:verity:deprecated">ManagedApplication.xml was removed as a non-metadata artifact; see Ext/ManagedApplicationModule.bsl and Ext/ClientApplicationInterface.xml.</LegacyMarker>
