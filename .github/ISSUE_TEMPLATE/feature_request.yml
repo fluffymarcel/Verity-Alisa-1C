@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest an improvement to VERITY ALISA AI
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: offline
+    attributes:
+      label: Offline feasibility
+      description: Explain how this works with native 1C BSL and no external API.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+    validations:
+      required: true

@@ -1,0 +1,46 @@
+name: Bug report
+description: Report a reproducible VERITY ALISA AI defect
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Describe the observed behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include exact messages sent and buttons clicked.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Platform / build
+      placeholder: "1C:Enterprise 8.3.27.1859"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Screenshots or 1C error reports, with secrets and personal data removed.
+    validations:
+      required: false
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: I removed credentials, tokens and private infobase contents.
+          required: true

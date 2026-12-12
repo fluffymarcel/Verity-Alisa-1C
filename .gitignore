@@ -80,5 +80,9 @@ Thumbs.db
 # Machine-specific reports and local settings
 reports/local-*.md
 
-reports/local-*.md
+# Private local tooling configuration and generated release artifacts
+.opencode/
+opencode.jsonc
+release/*.zip
+assets/generated/
 
