@@ -80,6 +80,10 @@ Thumbs.db
 # Machine-specific reports and local settings
 reports/local-*.md
 
+# Rust build output
+/target/
+**/target/
+
 # Private local tooling configuration and generated release artifacts
 .opencode/
 opencode.jsonc

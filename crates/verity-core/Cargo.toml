@@ -1,0 +1,7 @@
+[package]
+name = "verity-core"
+version = "0.1.0"
+edition = "2021"
+description = "Pure offline domain and dialogue engine for VERITY ALISA AI"
+
+[dependencies]

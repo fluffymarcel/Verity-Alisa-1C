@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/verity-core"]
+resolver = "2"
