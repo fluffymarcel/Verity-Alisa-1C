@@ -83,6 +83,9 @@ reports/local-*.md
 # Rust build output
 /target/
 **/target/
+node_modules/
+ui/dist/
+
 
 # Private local tooling configuration and generated release artifacts
 .opencode/
