@@ -138,3 +138,7 @@ VerityVerityEngine now composes replies procedurally from RU/UK/EN fragments ins
 ## Prompt 03510 - grammar-aware generator (partial) 2026-12-12
 
 Grammar-aware composition implemented and validated (load/check/update 0). Fresh BSL diagnostic corpus blocked by unstable thin-client window on active desktop; 036.0 held pending this outcome.
+
+## GitHub publication baseline 2026-12-13
+
+Pushed 10cf566 (artwork), 413ef20 (tools), 8756198 (workflow), 202aa3a (docs), e0f64b4 (Rust core). Rust tests/fmt/clippy clean. Desktop shell, Svelte UI and packages remain planned.

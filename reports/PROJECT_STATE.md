@@ -863,3 +863,15 @@ No infobase created or deleted. VERITY-ALISA-DEV and VERITY-ALISA-DEV-DISPOSABLE
 - opencode.jsonc: removed deny rules for `git commit *` and `git push *`; added narrow allows for `git add`, `git commit`, `git push origin main`, `git push -u origin HEAD`, `git push`, `git fetch`, `git pull`. All other permissions and provider/model settings unchanged. JSONC syntax validated.
 - Backups: C:\Users\roman\AppData\Local\Temp\opencode\workflow_rules_backup\{AGENTS.md,opencode.jsonc}.
 - No test commit or push performed; staged artwork (14 files) and HEAD 049aea4 preserved.
+
+### GitHub publication baseline (2026-12-13)
+- Published commits on origin/main, all verified after push:
+  - 10cf566 assets: publish Verity expression artwork and manifest
+  - 413ef20 tools: add portable VERITY development utilities
+  - 8756198 build: enforce automatic GitHub synchronization workflow
+  - 202aa3a docs: update Verity project state and architecture
+  - e0f64b4 feat(core): establish standalone Verity Rust domain engine
+- Validation: cargo test --workspace 5 passed / 0 failed; cargo fmt --all -- --check clean after formatting; cargo clippy --workspace --all-targets -- -D warnings clean.
+- Artwork: 12 unique 512x512 ARGB PNGs plus MANIFEST.md and contact_sheet.png published.
+- Not published: obsolete corpora, local infobases/logs, private opencode config, old repair dirs, runtime screenshots, unreviewed historical docs, v0.1.0 ZIP. All preserved locally.
+- Standalone desktop shell, Svelte UI, installers and cross-platform packages remain unimplemented; no platform support claimed.
