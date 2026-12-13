@@ -142,3 +142,7 @@ Grammar-aware composition implemented and validated (load/check/update 0). Fresh
 ## GitHub publication baseline 2026-12-13
 
 Pushed 10cf566 (artwork), 413ef20 (tools), 8756198 (workflow), 202aa3a (docs), e0f64b4 (Rust core). Rust tests/fmt/clippy clean. Desktop shell, Svelte UI and packages remain planned.
+
+## Stage 037 - desktop shell and chat UI 2026-12-13
+
+Windows Tauri+Svelte app builds and launches; NSIS installer produced. Manual acceptance pending. Portable ZIP/Linux/macOS/releases planned.

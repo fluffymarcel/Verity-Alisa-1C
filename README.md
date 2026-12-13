@@ -22,7 +22,11 @@ The current implementation generates replies **procedurally** from small lexical
 - Prompt 03510 corpus verification is incomplete (see `reports/PROJECT_STATE.md`).
 - No v0.2.0 release published; v0.1.0 archive is preserved unchanged.
 
-## Architecture transition (in progress)
+## Standalone desktop application (implemented, manual acceptance pending)
+
+The repository now builds a Windows desktop application: Rust core → Tauri shell → Svelte UI. It launches without 1C, Python, Rust or Node.js installed by the end user. See [BUILDING.md](docs/BUILDING.md) for development and release commands.
+
+## Architecture transition
 
 The project is migrating toward a standalone desktop application: Rust core + Tauri shell + Svelte UI. See [ADR 0001](docs/ADR/0001-standalone-desktop-architecture.md), the [migration inventory](docs/MIGRATION_FROM_1C.md) and the [platform matrix](docs/PLATFORM_MATRIX.md). The 1C configuration remains preserved as the current working implementation and optional compatibility reference. No standalone installer is published yet.
 

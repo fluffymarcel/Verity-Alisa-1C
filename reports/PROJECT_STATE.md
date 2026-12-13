@@ -875,3 +875,9 @@ No infobase created or deleted. VERITY-ALISA-DEV and VERITY-ALISA-DEV-DISPOSABLE
 - Artwork: 12 unique 512x512 ARGB PNGs plus MANIFEST.md and contact_sheet.png published.
 - Not published: obsolete corpora, local infobases/logs, private opencode config, old repair dirs, runtime screenshots, unreviewed historical docs, v0.1.0 ZIP. All preserved locally.
 - Standalone desktop shell, Svelte UI, installers and cross-platform packages remain unimplemented; no platform support claimed.
+
+### Stage 037 - Tauri desktop shell and Svelte chat UI (2026-12-13)
+- Added apps/desktop (Tauri v2 shell, commands send_message/say_something/get_state/reset_session backed by verity_core::Session), ui/ (Svelte 5 + TypeScript + Vite, chat bubbles, expression images served from canonical assets via publicDir), workspace members, icons, capabilities and CSP.
+- Validation: pnpm check 0 errors/0 warnings; pnpm build succeeded; cargo test --workspace 5 passed; cargo fmt --all -- --check clean; cargo clippy --workspace --all-targets -- -D warnings clean; cargo build -p verity-desktop succeeded; tauri build produced NSIS installer.
+- Release executable launched with window title VERITY ALISA AI and responded; no GUI interaction performed by automation. Installer 2,686,088 bytes SHA-256 4CBF7AB3B1E319469AEB8B5C22A35C6B1B22D499100E3603743498B9D21B9811.
+- Not implemented: portable ZIP, MSI, Linux/macOS packages, GitHub Release automation, local conversation persistence. No public release published.
