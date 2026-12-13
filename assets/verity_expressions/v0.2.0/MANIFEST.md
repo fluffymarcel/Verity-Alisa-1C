@@ -1,0 +1,22 @@
+# VERITY Expression Asset Manifest - v0.2.0
+
+All assets: 512x512 PNG, 32-bit ARGB, transparent background. Generated locally with a shared yellow-sphere master; only facial features vary.
+
+| Asset ID | Source file | Bytes | SHA-256 |
+|---|---|---:|---|
+| VerityExpressionIdle | Idle.png (512x512/Format32bppArgb) | 51145 | 6D3658C97C7E81B3B7708D6E90D7DC51D578657847EBEBA973938BD864DCF7DE |
+| VerityExpressionHappy | Happy.png (512x512/Format32bppArgb) | 50666 | FC94F69A7419D738EA0CE2ACE0EB4F2A7B3CDD9AC7E6065BEE9BE3A3E8A484A7 |
+| VerityExpressionSmug | Smug.png (512x512/Format32bppArgb) | 54214 | 5736611F29D9DE8B14BB8A8AE37F30C812D17FC5DB8BEE134CF0B0BBF77A77EA |
+| VerityExpressionConfused | Confused.png (512x512/Format32bppArgb) | 54549 | 5CECF49F9CC6A638A91414D506B6B2941148453CA36339ECA7BF3F3AF6E80212 |
+| VerityExpressionSuspicious | Suspicious.png (512x512/Format32bppArgb) | 54255 | 6234E9C11A6BBC61E5ADF01852B2319E8A12CC9D49765101D9AC9FD97B8D25FC |
+| VerityExpressionOffended | Offended.png (512x512/Format32bppArgb) | 54413 | 452A83735D8B11FC8E2177F3783A4D0E844BEA0A1F5C72A14AE4F34BB9BD0D1E |
+| VerityExpressionEvilGrin | EvilGrin.png (512x512/Format32bppArgb) | 51914 | 45B781B4BB975BEEE674560E6866F59AED35B9AFD2271B2BE661630FA5270E58 |
+| VerityExpressionWholesome | Wholesome.png (512x512/Format32bppArgb) | 53970 | AD6713096D1A136E4A0A77D12B6727F7914C4F3C155DF34AEBF75DA63563AA1A |
+| VerityExpressionSleepy | Sleepy.png (512x512/Format32bppArgb) | 53804 | 5EFDC80C684E7695C8F740BC348FBB854458E89C2B6806E77290E769EA210AE0 |
+| VerityExpressionChaos | Chaos.png (512x512/Format32bppArgb) | 56102 | 17227D9B039700588FC667BFA8AFD4BDF3E059202D9D09FBBD12A19DDDDE5699 |
+| VerityExpressionGenius | Genius.png (512x512/Format32bppArgb) | 51283 | 86ADE78448A96D7E1BD4D45830B3559C9004745B35075FED7D201A08A9185FD4 |
+| VerityExpressionShocked | Shocked.png (512x512/Format32bppArgb) | 53257 | C56E80D94A05D38BECA28E94B83806296CACF0D47C8C66D8B6E07AD144B60C5E |
+
+Total payload bytes (12 PNGs): 639572
+Unique hashes: 12
+Contact sheet: contact_sheet.png (4x3 grid, labels only on sheet, not on assets)
