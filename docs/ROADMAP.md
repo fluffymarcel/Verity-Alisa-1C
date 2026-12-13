@@ -150,3 +150,7 @@ Windows Tauri+Svelte app builds and launches; NSIS installer produced. Manual ac
 ## Stage 038 - private 1C offline bundle 2026-12-13
 
 Private ZIP installer bundle built from original stock distribution; no license bypass included. Clean-machine install and manual chat acceptance pending.
+
+## Stage 039 - installer audit and runtime verification 2026-12-13
+
+Corrected installer issues, rebuilt private ZIP, verified real 1C client startup and chat form. Manual GUI acceptance still pending.
