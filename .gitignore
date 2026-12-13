@@ -93,3 +93,5 @@ opencode.jsonc
 release/*.zip
 assets/generated/
 
+# Private offline installer bundles (never publish)
+.private-build/

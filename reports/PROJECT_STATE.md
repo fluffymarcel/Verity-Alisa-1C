@@ -881,3 +881,10 @@ No infobase created or deleted. VERITY-ALISA-DEV and VERITY-ALISA-DEV-DISPOSABLE
 - Validation: pnpm check 0 errors/0 warnings; pnpm build succeeded; cargo test --workspace 5 passed; cargo fmt --all -- --check clean; cargo clippy --workspace --all-targets -- -D warnings clean; cargo build -p verity-desktop succeeded; tauri build produced NSIS installer.
 - Release executable launched with window title VERITY ALISA AI and responded; no GUI interaction performed by automation. Installer 2,686,088 bytes SHA-256 4CBF7AB3B1E319469AEB8B5C22A35C6B1B22D499100E3603743498B9D21B9811.
 - Not implemented: portable ZIP, MSI, Linux/macOS packages, GitHub Release automation, local conversation persistence. No public release published.
+
+### Stage 038 - Private 1C-primary offline bundle (2026-12-13)
+- Audit: D:\Windows-Lib\1C contains a complete stock Windows x64 8.3.27.1859 distribution (MSI 5.5MB, Data1.cab 1,001,322,677 bytes, setup.exe, language MSTs, vc_redist). Downloads contain 8 x64 RAR archives; the already-extracted distribution was used, no giant RAR extraction.
+- Mimo materials: supplied x64 techsys.dll is byte-identical to installed stock DLL (4C69CABCA52B776B...). Instructions describe DLL replacement and hosts redirects of 1C licensing/update endpoints; excluded as license bypass. No license activation bundled.
+- Architecture: native 1C BSL engine/form is primary; Rust core remains optional prototype; no sidecar in first private bundle. ADR 0002 added.
+- Private ZIP: .private-build\VERITY-ALISA-1C-Offline-v0.1-private.zip, 977.7 MB, SHA-256 C4F9F30F3B1EFDDDED0A259098565A513D9865140CD14E583D76898BD09EEBEC, with install/uninstall scripts, stock installer unchanged, configuration source, 12 expression assets and SHA256SUMS (138 entries). Not staged to Git.
+- Not tested: clean-machine installation, actual shortcut launch, manual chat acceptance, licensing. No claim of portable 1C operation; it is a ZIP-based installer bundle.

@@ -146,3 +146,7 @@ Pushed 10cf566 (artwork), 413ef20 (tools), 8756198 (workflow), 202aa3a (docs), e
 ## Stage 037 - desktop shell and chat UI 2026-12-13
 
 Windows Tauri+Svelte app builds and launches; NSIS installer produced. Manual acceptance pending. Portable ZIP/Linux/macOS/releases planned.
+
+## Stage 038 - private 1C offline bundle 2026-12-13
+
+Private ZIP installer bundle built from original stock distribution; no license bypass included. Clean-machine install and manual chat acceptance pending.
