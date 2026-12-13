@@ -22,6 +22,10 @@ The current implementation generates replies **procedurally** from small lexical
 - Prompt 03510 corpus verification is incomplete (see `reports/PROJECT_STATE.md`).
 - No v0.2.0 release published; v0.1.0 archive is preserved unchanged.
 
+## Architecture transition (in progress)
+
+The project is migrating toward a standalone desktop application: Rust core + Tauri shell + Svelte UI. See [ADR 0001](docs/ADR/0001-standalone-desktop-architecture.md), the [migration inventory](docs/MIGRATION_FROM_1C.md) and the [platform matrix](docs/PLATFORM_MATRIX.md). The 1C configuration remains preserved as the current working implementation and optional compatibility reference. No standalone installer is published yet.
+
 ## Requirements
 
 - 1C:Enterprise 8.3.27.1859 (Designer + Thin Client).
