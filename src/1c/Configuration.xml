@@ -10,4 +10,5 @@
 			<CommonPicture>VerityExpressionSleepy</CommonPicture>
 			<CommonPicture>VerityExpressionChaos</CommonPicture>
 			<CommonPicture>VerityExpressionGenius</CommonPicture>
-			<CommonPicture>VerityExpressionShocked</CommonPicture> 			<CommonModule>VerityProviderContract</CommonModule> 			<CommonModule>VerityStartup</CommonModule> 			<CommonModule>VerityVerityEngine</CommonModule> 			<Constant>AppTitle</Constant> 			<Constant>BrandLockup</Constant> 			<Constant>ReducedMotion</Constant> 			<Constant>UIThemeMode</Constant> 			<DataProcessor>VerityShell</DataProcessor> 		</ChildObjects> 	</Configuration> </MetaDataObject>
+			<CommonPicture>VerityExpressionShocked</CommonPicture> 			<CommonModule>VerityProviderContract</CommonModule> 			<CommonModule>VerityStartup</CommonModule> 			<CommonModule>VerityVerityEngine</CommonModule>
+			<CommonModule>VerityConversationCore</CommonModule> 			<Constant>AppTitle</Constant> 			<Constant>BrandLockup</Constant> 			<Constant>ReducedMotion</Constant> 			<Constant>UIThemeMode</Constant> 			<DataProcessor>VerityShell</DataProcessor> 		</ChildObjects> 	</Configuration> </MetaDataObject>

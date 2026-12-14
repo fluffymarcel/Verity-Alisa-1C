@@ -50,3 +50,5 @@ Refined ZIP: .private-build\VERITY-ALISA-1C-Offline-v0.1-stage041-refined.zip (9
 Run: powershell -ExecutionPolicy Bypass -File tests\native\Verify-VerityNative.ps1. It verifies the real 1C process, window, controls, mascot resources and 12 expression bindings; text entry via UIA is not reliable.
 
 Stage 043 results export: powershell -ExecutionPolicy Bypass -File tests\native\Export-TestResults.ps1 (writes results.json, exits 1 if any test failed).
+
+Stage 044: tests\native\Verify-BslCore.ps1 validates the separated BSL engine and persistence statically; real BSL execution without a GUI is still blocked.

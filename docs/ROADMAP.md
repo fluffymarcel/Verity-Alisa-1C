@@ -31,13 +31,17 @@ The primary product is genuine 1C:Enterprise 8.3.27.1859 with native VERITY ALIS
 
 MSI features inspected read-only; runtime/maintenance profiles documented; native test harness added; chat text injection remained blocked by input limitations.
 
-## Current - Stage 043 (character experience and native chat automation)
+## Completed - Stage 043 (native test harness investigation and machine-readable reporting)
 
-Mascot rendering verified in real 1C client. Multiple native input mechanisms tested; chat text submission remains blocked. Machine-readable results added with honest FAIL status.
+Mascot verified in real 1C client; multiple native input mechanisms tested and failed to reach the form attribute; failures retained honestly; JSON results added.
+
+## Current - Stage 044 (testable BSL conversation core and local persistence)
+
+Conversation logic separated into VerityConversationCore with CommonSettingsStorage persistence; form wired to the core; static BSL-core checks pass. Real BSL function execution without GUI remains blocked.
 
 ## Planned
 
-**Stage 044 - Local Persistence and Runtime Reliability** — verify minimum stock components; separate runtime from development; preserve full recovery source.
+**Stage 045 - Automated Deployment Acceptance** — verify minimum stock components; separate runtime from development; preserve full recovery source.
 
 **Stage 043 — VERITY Character Experience** — finalize native presentation, complete expression/state mapping, reliable animations only if supported, user preferences.
 

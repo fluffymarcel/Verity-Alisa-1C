@@ -11,9 +11,22 @@ Procedure OnCreateAtServer(Cancel, StandardProcessing)
 	
 	ReducedMotion = Constants.ReducedMotion.Get();
 	
-	ChatBubbleVerity = "💬 VERITY [Expression: Happy | Mood: Happy]: Прівєт, habibi! Я тут, я всё контролирую. Навєрно. שלום!";
-	ChatBubbleUser = "👤 USER: (waiting for your wisdom...)";
-	ChatHistory = "--- Conversation Started ---" + Chars.LF + ChatBubbleVerity;
+	ChatHistory = "";
+	ChatBubbleUser = "USER: (waiting for your wisdom...)";
+	History = VerityConversationCore.GetHistory();
+	For Each Entry In History Do
+		If Entry.role = "user" Then
+			ChatHistory = ChatHistory + Chars.LF + "USER: " + Entry.text;
+		Else
+			ChatHistory = ChatHistory + Chars.LF + "VERITY: " + Entry.text;
+		EndIf;
+	EndDo;
+	If IsBlankString(ChatHistory) Then
+		ChatBubbleVerity = "VERITY: Прівєт, habibi! Я тут, я всё контролирую. Навєрно.";
+		ChatHistory = "--- Conversation Started ---" + Chars.LF + ChatBubbleVerity;
+	Else
+		ChatBubbleVerity = "VERITY: " + History[History.Count() - 1].text;
+	EndIf;
 	
 EndProcedure
 
@@ -76,12 +89,12 @@ EndProcedure
 
 &AtServer
 Function GenerateVerityReplyServer(UserText)
-	Return VerityVerityEngine.GenerateReply(UserText, Undefined);
+	Return VerityConversationCore.SendMessage(UserText);
 EndFunction
 
 &AtServer
 Function GetRandomVerityPhraseServer()
-	Return VerityVerityEngine.GetRandomPhrase(Undefined);
+	Return VerityConversationCore.SaySomething();
 EndFunction
 
 #endregion

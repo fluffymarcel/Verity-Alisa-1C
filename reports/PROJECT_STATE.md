@@ -924,3 +924,11 @@ No infobase created or deleted. VERITY-ALISA-DEV and VERITY-ALISA-DEV-DISPOSABLE
 - Honest harness: tests/native/Verify-VerityNative.ps1 keeps failed tests as FAIL; tests/native/Export-TestResults.ps1 emits results.json with timestamp, platform, executable, infobase, per-test status and non-zero exit on failure.
 - Verified passes: platform 8.3.27.1859, window title VERITY ALISA AI, foreground PID match, UI controls present, 12 expression resources and 12 BSL bindings. Screenshot reports/runtime-verification/stage042/native_startup.png shows the yellow mascot in the real client.
 - Remaining blocker: no supported automated text-entry mechanism found for this 1C form in this environment. Manual chat acceptance cannot be replaced by a fabricated pass.
+
+### Stage 044 - testable BSL conversation core and local persistence (2026-12-14)
+- Added CommonModule VerityConversationCore with export methods SendMessage, GetHistory, GetState, SaySomething, ResetSession. It calls the existing production VerityVerityEngine and persists history/mood/expression via native CommonSettingsStorage (no external database or new metadata risk).
+- Refactored MainForm: OnCreateAtServer restores history from the core; Send and Say Something call the core; all dialogue-generation logic removed from the form (12 expression bindings preserved, mascot fix preserved).
+- Validation: LoadConfigFromFiles 0, CheckConfig 0, UpdateDBCfg 0 on canonical test infobase; backup dump 62 files at D:\1C-Infobases\_p044_backup.
+- Static BSL core harness tests/native/Verify-BslCore.ps1: 9 PASS (exports, persistence, engine call, form wiring, no duplicate generation, mascot bindings, config registration, expression resources). Real BSL function execution without GUI remains unavailable; no GUI chat claims.
+- Private ZIP: .private-build\VERITY-ALISA-1C-Offline-v0.1-stage044-persistence.zip, 975.5 MB, SHA-256 1112BEFD74109A21344E931F91010FBBFDEC3CF660075EC272417590FC3BF309, git-ignored.
+- Remaining: supported BSL test execution mechanism, GUI text automation, clean-machine install, licensing.
