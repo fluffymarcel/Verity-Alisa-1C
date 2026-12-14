@@ -44,3 +44,7 @@ Optimized ZIP: .private-build\VERITY-ALISA-1C-Offline-v0.1-stage040-optimized.zi
 ## Stage 041 private bundle
 
 Refined ZIP: .private-build\VERITY-ALISA-1C-Offline-v0.1-stage041-refined.zip (975.5 MB, SHA-256 7E0F5C7C25767F7F12CD37E462D23C1EFF9D86780B7380E09FB51BDAD87174C8). Contains corrected native mascot payload; stock installer unchanged.
+
+## Stage 042 test harness
+
+Run: powershell -ExecutionPolicy Bypass -File tests\native\Verify-VerityNative.ps1. It verifies the real 1C process, window, controls, mascot resources and 12 expression bindings; text entry via UIA is not reliable.

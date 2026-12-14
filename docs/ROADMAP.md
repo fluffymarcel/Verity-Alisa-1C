@@ -16,7 +16,7 @@ The primary product is genuine 1C:Enterprise 8.3.27.1859 with native VERITY ALIS
 **Stage 040 — Bundle Optimization**
 - 2.3 MB reduction; duplicate asset removal; original stock installer hashes verified; optimized ZIP checksums verified.
 
-## Current — Stage 041 (partially complete)
+## Completed - Stage 041 (mascot rendering verified)
 
 **1C reverse engineering and VERITY refinement**
 - Platform inventory and dependency classification: read-only inspection completed for stock installer and installed platform.
@@ -27,9 +27,13 @@ The primary product is genuine 1C:Enterprise 8.3.27.1859 with native VERITY ALIS
 - UI clutter removal: investigated only; no standard 1C elements removed.
 - Lean installation profile: planned as Stage 042; no installer components removed.
 
+## Current - Stage 042 (lean profiles and automated native tests)
+
+MSI feature audit complete; runtime/maintenance profiles documented; native test harness added. Chat text injection remains blocked by UIA limitations.
+
 ## Planned
 
-**Stage 042 — Lean Runtime and Installation Profiles** — verify minimum stock components; separate runtime from development; preserve full recovery source.
+**Stage 043 - VERITY Character Experience** — verify minimum stock components; separate runtime from development; preserve full recovery source.
 
 **Stage 043 — VERITY Character Experience** — finalize native presentation, complete expression/state mapping, reliable animations only if supported, user preferences.
 

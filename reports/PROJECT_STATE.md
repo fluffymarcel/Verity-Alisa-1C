@@ -910,3 +910,11 @@ No infobase created or deleted. VERITY-ALISA-DEV and VERITY-ALISA-DEV-DISPOSABLE
 - Visual verification: real 1cv8c.exe thin client launched on canonical infobase, foreground PID verified, screenshot reports/runtime-verification/stage041_mascot.png shows the yellow VERITY face. No GUI interaction performed.
 - Private bundle rebuilt: .private-build\VERITY-ALISA-1C-Offline-v0.1-stage041-refined.zip, 975.5 MB, SHA-256 7E0F5C7C25767F7F12CD37E462D23C1EFF9D86780B7380E09FB51BDAD87174C8. Never staged to Git.
 - Roadmap rewritten with completed/current/planned stages. UI clutter removal and normal/advanced mode separation remain planned, not implemented.
+
+### Stage 042 - lean profiles and automated native tests (2026-12-14)
+- MSI read-only audit: 331 features inspected; relevant top-level features FileVersion, MCFileVersion, MCVersion, MCWFileVersion, Advanced, AdminFunc/AdmUpdate, CSServer/CSClient, Languages RU/UK. No MSI/CAB modification; full original distribution retained as recovery source, so measured package saving 0 MB.
+- Two profiles documented in docs/INSTALLATION_PROFILES.md: VERITY Runtime (default) and Development/Maintenance. MSI feature omission not proven safe, so no components removed.
+- Automated native test harness added tests/native/Verify-VerityNative.ps1. Actual run: platform_version PASS, client_window PASS, foreground_pid PASS, ui_controls PASS, expression_resources PASS, expression_bindings PASS (12). chat_submissions FAIL 0/5 and history_nonempty FAIL: UIA ValuePattern/InvokePattern does not reach the 1C form attribute in this environment; no synthetic input is claimed as successful.
+- Screenshot reports/runtime-verification/stage042/native_startup.png shows the yellow mascot visible in the real 1C client.
+- Private ZIP: .private-build\VERITY-ALISA-1C-Offline-v0.1-stage042-lean.zip, 975.5 MB, SHA-256 45C0329E1E6E7AD612003CE3828BA973E6942813CD84789C5ACA4598A842C86A. Git-ignored.
+- Remaining: automate chat input via a supported mechanism or keep manual acceptance; clean-machine install; license activation.
