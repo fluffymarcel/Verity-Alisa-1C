@@ -54,3 +54,5 @@ Stage 043 results export: powershell -ExecutionPolicy Bypass -File tests\native\
 Stage 044: tests\native\Verify-BslCore.ps1 validates the separated BSL engine and persistence statically; real BSL execution without a GUI is still blocked.
 
 Stage 045: no supported non-GUI BSL execution mechanism available (COMConnector absent, no /Execute option); see tests/native/README.md.
+
+Stage 045.1: V83.COMConnector is registered to the stock 8.3.27.1859 comcntr.dll; connection works, but exported common modules are not exposed through the connection object here.

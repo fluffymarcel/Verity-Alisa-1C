@@ -940,3 +940,10 @@ No infobase created or deleted. VERITY-ALISA-DEV and VERITY-ALISA-DEV-DISPOSABLE
 - No clean-machine or isolated Windows environment available; no destructive uninstall test performed.
 - Private bundle rebuilt with updated tests/docs: .private-build\VERITY-ALISA-1C-Offline-v0.1-stage045-verified.zip.
 - Persistence across restart and real BSL dialogue execution remain unverified; no claims made.
+
+### Stage 045.1 - COMConnector recovery (2026-12-14)
+- comcntr.dll is genuine stock 8.3.27.1859, 670,008 bytes, SHA-256 5957EB33B8B3E74C005DFADEB70D89DF17854A2EE70FE1ED49811D11BC0C6791. V83.COMConnector is already registered (CLSID {181E893D-73A4-4722-B61D-D604B3D67D47}) and InprocServer32 points to the correct DLL; no registration change was needed. Stage 045 tested wrong ProgIDs.
+- V83.COMConnector object creation PASS; connection to an isolated disposable copy of the canonical infobase PASS.
+- VerityConversationCore ExternalConnection property enabled in metadata; Global=true experiment broke qualified form references and was reverted; configuration restored to CheckConfig 0 / UpdateDBCfg 0.
+- Exported common-module objects are not exposed on the COM connection object in this configuration, so production BSL execution through COM remains BLOCKED. No fake execution reported.
+- tests/native/Invoke-VerityComTests.ps1 emits com_results.json with separate statuses; GUI chat automation remains BLOCKED.
