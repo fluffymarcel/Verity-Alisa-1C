@@ -27,13 +27,17 @@ The primary product is genuine 1C:Enterprise 8.3.27.1859 with native VERITY ALIS
 - UI clutter removal: investigated only; no standard 1C elements removed.
 - Lean installation profile: planned as Stage 042; no installer components removed.
 
-## Current - Stage 042 (lean profiles and automated native tests)
+## Completed - Stage 042 (component audit and initial native test automation)
 
-MSI feature audit complete; runtime/maintenance profiles documented; native test harness added. Chat text injection remains blocked by UIA limitations.
+MSI features inspected read-only; runtime/maintenance profiles documented; native test harness added; chat text injection remained blocked by input limitations.
+
+## Current - Stage 043 (character experience and native chat automation)
+
+Mascot rendering verified in real 1C client. Multiple native input mechanisms tested; chat text submission remains blocked. Machine-readable results added with honest FAIL status.
 
 ## Planned
 
-**Stage 043 - VERITY Character Experience** — verify minimum stock components; separate runtime from development; preserve full recovery source.
+**Stage 044 - Local Persistence and Runtime Reliability** — verify minimum stock components; separate runtime from development; preserve full recovery source.
 
 **Stage 043 — VERITY Character Experience** — finalize native presentation, complete expression/state mapping, reliable animations only if supported, user preferences.
 

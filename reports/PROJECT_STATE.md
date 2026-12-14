@@ -918,3 +918,9 @@ No infobase created or deleted. VERITY-ALISA-DEV and VERITY-ALISA-DEV-DISPOSABLE
 - Screenshot reports/runtime-verification/stage042/native_startup.png shows the yellow mascot visible in the real 1C client.
 - Private ZIP: .private-build\VERITY-ALISA-1C-Offline-v0.1-stage042-lean.zip, 975.5 MB, SHA-256 45C0329E1E6E7AD612003CE3828BA973E6942813CD84789C5ACA4598A842C86A. Git-ignored.
 - Remaining: automate chat input via a supported mechanism or keep manual acceptance; clean-machine install; license activation.
+
+### Stage 043 - character experience and chat automation (2026-12-14)
+- Native input investigation: UIA ValuePattern.SetValue, UIA SetFocus + SendKeys Unicode, and verified-foreground mouse click + clipboard paste were all tested against the real VERITY input control. All left the form attribute empty; chat_submissions 0/5 and history_nonempty FAIL. No synthetic input claimed successful.
+- Honest harness: tests/native/Verify-VerityNative.ps1 keeps failed tests as FAIL; tests/native/Export-TestResults.ps1 emits results.json with timestamp, platform, executable, infobase, per-test status and non-zero exit on failure.
+- Verified passes: platform 8.3.27.1859, window title VERITY ALISA AI, foreground PID match, UI controls present, 12 expression resources and 12 BSL bindings. Screenshot reports/runtime-verification/stage042/native_startup.png shows the yellow mascot in the real client.
+- Remaining blocker: no supported automated text-entry mechanism found for this 1C form in this environment. Manual chat acceptance cannot be replaced by a fabricated pass.
