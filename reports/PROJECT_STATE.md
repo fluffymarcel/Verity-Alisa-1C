@@ -895,3 +895,11 @@ No infobase created or deleted. VERITY-ALISA-DEV and VERITY-ALISA-DEV-DISPOSABLE
 - Real runtime: canonical base backed up (native dump 60 files), LoadConfigFromFiles 0, CheckConfig 0, UpdateDBCfg 0. Thin client PID 24664 launched, title VERITY ALISA AI, foreground PID verified, screenshot reports/runtime-verification/stage039_1c_client.png shows the chat form opened.
 - NOT verified: manual GUI chat interaction, Russian/Ukrainian reply display, mood/expression switching, session reset, clean-machine install, uninstall/reinstall, licensing status. Mascot area rendered blank in captured screenshot - needs manual inspection.
 - New private ZIP: .private-build\VERITY-ALISA-1C-Offline-v0.1-stage039.zip, 977.7 MB, SHA-256 1E308791571C1B86116E037DEF79E541BDCEA87F52AEBEC7F234F1C9795EA1BD. Never staged to Git.
+
+### Stage 040 - Bundle size optimization (2026-12-14)
+- Size audit: Stage 039 ZIP 977.7 MB; Data1.cab alone 954.9 MB uncompressed / 954.2 MB in ZIP (0.07% compression) - practical compression limit reached. 15 duplicate-hash groups found: 12 expression PNGs duplicated between Assets and Configuration, plus the development-only verity_mascot_master.png.
+- Optimizations: removed duplicate Assets expression PNGs (kept the 12 canonical copies in Configuration\src\1c\CommonPictures, plus verity.ico for the shortcut), removed development-only mascot master from the private bundle, regenerated SHA256SUMS (126 entries). Used ZIP Fastest after measuring Optimal was slightly larger.
+- Result: .private-build\VERITY-ALISA-1C-Offline-v0.1-stage040-optimized.zip 975.4 MB, saved 2.3 MB (0.24%) vs Stage 039. SHA-256 456942562E87114F0C494B071927B4B287BED4B593FF0AE90CCC19E2DBB76C5E. Stage 038/039 archives untouched and never staged to Git.
+- Verification: 127 files extracted, 0 checksum mismatches, original MSI/CAB/setup.exe hashes match stock distribution, 12 expression CommonPictures present, both installer scripts parse with 0 errors.
+- Mascot blank-area investigation: removed Width/Height 96 from PictureDecoration in MainForm Form.xml (source-level fix); LoadConfigFromFiles/CheckConfig 0/UpdateDBCfg 0 on canonical base. Visual verification NOT achieved - capture landed on an unrelated window, so the fix remains unverified.
+- Remaining: manual GUI acceptance, clean-machine install, licensing activation.

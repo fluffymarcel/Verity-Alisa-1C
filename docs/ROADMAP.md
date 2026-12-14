@@ -154,3 +154,7 @@ Private ZIP installer bundle built from original stock distribution; no license 
 ## Stage 039 - installer audit and runtime verification 2026-12-13
 
 Corrected installer issues, rebuilt private ZIP, verified real 1C client startup and chat form. Manual GUI acceptance still pending.
+
+## Stage 040 - bundle optimization 2026-12-14
+
+Private ZIP reduced from 977.7 MB to 975.4 MB by removing duplicate artwork and a development-only master; stock installer untouched. Visual mascot fix applied but not visually verified.

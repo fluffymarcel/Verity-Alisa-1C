@@ -36,3 +36,7 @@ Verified 2026-12-13: installer 2,686,088 bytes, SHA-256 `4CBF7AB3B1E319469AEB8B5
 ## Not yet available
 
 - Portable ZIP distribution, MSI, Linux packages, macOS DMG, GitHub Release automation.
+
+## Private offline bundle (Stage 040)
+
+Optimized ZIP: .private-build\VERITY-ALISA-1C-Offline-v0.1-stage040-optimized.zip (975.4 MB, SHA-256 456942562E87114F0C494B071927B4B287BED4B593FF0AE90CCC19E2DBB76C5E). Never publish; contains original stock installer. Verify checksums before installation.
