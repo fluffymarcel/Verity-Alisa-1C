@@ -35,13 +35,17 @@ MSI features inspected read-only; runtime/maintenance profiles documented; nativ
 
 Mascot verified in real 1C client; multiple native input mechanisms tested and failed to reach the form attribute; failures retained honestly; JSON results added.
 
-## Current - Stage 044 (testable BSL conversation core and local persistence)
+## Completed - Stage 044 (BSL conversation core and persistence implementation)
 
-Conversation logic separated into VerityConversationCore with CommonSettingsStorage persistence; form wired to the core; static BSL-core checks pass. Real BSL function execution without GUI remains blocked.
+Conversation logic separated into VerityConversationCore with CommonSettingsStorage persistence; form wired to the core; static checks pass. Durable persistence across restart was NOT verified at that stage.
+
+## Current - Stage 045 (BSL integration testing and deployment acceptance)
+
+COMConnector and /Execute unavailable; no supported non-GUI BSL execution path found. Static and native-startup tests retained; GUI failures remain visible. Clean-machine acceptance blocked.
 
 ## Planned
 
-**Stage 045 - Automated Deployment Acceptance** — verify minimum stock components; separate runtime from development; preserve full recovery source.
+**Stage 046 - Final Private Production Bundle** — verify minimum stock components; separate runtime from development; preserve full recovery source.
 
 **Stage 043 — VERITY Character Experience** — finalize native presentation, complete expression/state mapping, reliable animations only if supported, user preferences.
 

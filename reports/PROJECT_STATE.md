@@ -932,3 +932,11 @@ No infobase created or deleted. VERITY-ALISA-DEV and VERITY-ALISA-DEV-DISPOSABLE
 - Static BSL core harness tests/native/Verify-BslCore.ps1: 9 PASS (exports, persistence, engine call, form wiring, no duplicate generation, mascot bindings, config registration, expression resources). Real BSL function execution without GUI remains unavailable; no GUI chat claims.
 - Private ZIP: .private-build\VERITY-ALISA-1C-Offline-v0.1-stage044-persistence.zip, 975.5 MB, SHA-256 1112BEFD74109A21344E931F91010FBBFDEC3CF660075EC272417590FC3BF309, git-ignored.
 - Remaining: supported BSL test execution mechanism, GUI text automation, clean-machine install, licensing.
+
+### Stage 045 - deployment acceptance preparation (2026-12-14)
+- Supported BSL execution investigation: COMConnector ProgIDs (1C.COMConnector, 1C.COMConnector.8.3, COMConnector) are not registered; 1cv8.exe binary contains no /Execute or /ExecuteCode option. No supported non-GUI BSL execution mechanism found.
+- Static BSL core verification retained via tests/native/Verify-BslCore.ps1 (9 PASS). GUI chat tests remain FAIL and are not converted to passes.
+- Native startup/UI tests retained; tests/native/README.md documents commands and the explicit Stage 045 blocker.
+- No clean-machine or isolated Windows environment available; no destructive uninstall test performed.
+- Private bundle rebuilt with updated tests/docs: .private-build\VERITY-ALISA-1C-Offline-v0.1-stage045-verified.zip.
+- Persistence across restart and real BSL dialogue execution remain unverified; no claims made.

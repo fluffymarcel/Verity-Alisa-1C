@@ -52,3 +52,5 @@ Run: powershell -ExecutionPolicy Bypass -File tests\native\Verify-VerityNative.p
 Stage 043 results export: powershell -ExecutionPolicy Bypass -File tests\native\Export-TestResults.ps1 (writes results.json, exits 1 if any test failed).
 
 Stage 044: tests\native\Verify-BslCore.ps1 validates the separated BSL engine and persistence statically; real BSL execution without a GUI is still blocked.
+
+Stage 045: no supported non-GUI BSL execution mechanism available (COMConnector absent, no /Execute option); see tests/native/README.md.
