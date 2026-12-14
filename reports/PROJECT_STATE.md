@@ -903,3 +903,10 @@ No infobase created or deleted. VERITY-ALISA-DEV and VERITY-ALISA-DEV-DISPOSABLE
 - Verification: 127 files extracted, 0 checksum mismatches, original MSI/CAB/setup.exe hashes match stock distribution, 12 expression CommonPictures present, both installer scripts parse with 0 errors.
 - Mascot blank-area investigation: removed Width/Height 96 from PictureDecoration in MainForm Form.xml (source-level fix); LoadConfigFromFiles/CheckConfig 0/UpdateDBCfg 0 on canonical base. Visual verification NOT achieved - capture landed on an unrelated window, so the fix remains unverified.
 - Remaining: manual GUI acceptance, clean-machine install, licensing activation.
+
+### Stage 041 - native mascot fix and roadmap (2026-12-14)
+- Reverse engineering: inspected stock installer files, installed platform exes, native configuration metadata, MainForm XML/BSL and CommonPicture references. No stock binaries or licensing components modified.
+- Root cause of blank mascot: CommonPicture.VerityMascot payload was 1254x1254 and clipped by the form layout. Replaced only the form payload with a same-artwork 128x128 PNG; original artwork retained in assets. LoadConfigFromFiles 0, CheckConfig 0, UpdateDBCfg 0.
+- Visual verification: real 1cv8c.exe thin client launched on canonical infobase, foreground PID verified, screenshot reports/runtime-verification/stage041_mascot.png shows the yellow VERITY face. No GUI interaction performed.
+- Private bundle rebuilt: .private-build\VERITY-ALISA-1C-Offline-v0.1-stage041-refined.zip, 975.5 MB, SHA-256 7E0F5C7C25767F7F12CD37E462D23C1EFF9D86780B7380E09FB51BDAD87174C8. Never staged to Git.
+- Roadmap rewritten with completed/current/planned stages. UI clutter removal and normal/advanced mode separation remain planned, not implemented.
