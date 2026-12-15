@@ -2,18 +2,20 @@
 
 &AtServer
 Procedure OnCreateAtServer(Cancel, StandardProcessing)
+	Prefs = VerityConversationController.LoadPreferences();
+	UIThemeMode = Prefs.ThemeMode;
+	ReducedMotion = Prefs.ReducedMotion;
 	
 	If Constants.UIThemeMode.Get() = "" Then
-		UIThemeMode = "Brainrot";
-	Else
-		UIThemeMode = Constants.UIThemeMode.Get();
+		Constants.UIThemeMode.Set(UIThemeMode);
 	EndIf;
-	
-	ReducedMotion = Constants.ReducedMotion.Get();
+	If Constants.ReducedMotion.Get() = False Then
+		Constants.ReducedMotion.Set(ReducedMotion);
+	EndIf;
 	
 	ChatHistory = "";
 	ChatBubbleUser = "USER: (waiting for your wisdom...)";
-	History = VerityConversationCore.GetHistory();
+	History = VerityConversationController.GetHistory();
 	For Each Entry In History Do
 		If Entry.role = "user" Then
 			ChatHistory = ChatHistory + Chars.LF + "USER: " + Entry.text;
@@ -36,12 +38,19 @@ EndProcedure
 
 &AtClient
 Procedure UIThemeModeOnChange(Item)
-	SaveVisualPreferences();
+	SaveVisualPreferencesAtServer(UIThemeMode, ReducedMotion);
 EndProcedure
 
 &AtClient
 Procedure ReducedMotionOnChange(Item)
-	SaveVisualPreferences();
+	SaveVisualPreferencesAtServer(UIThemeMode, ReducedMotion);
+EndProcedure
+
+&AtServer
+Procedure SaveVisualPreferencesAtServer(Theme, Motion)
+	VerityConversationController.SavePreferences(Theme, Motion, True, "Auto");
+	Constants.UIThemeMode.Set(Theme);
+	Constants.ReducedMotion.Set(Motion);
 EndProcedure
 
 &AtClient
@@ -77,34 +86,56 @@ Procedure SaySomethingExecute(Command)
 	
 EndProcedure
 
+&AtClient
+Procedure NewConversationExecute(Command)
+	NewConversationAtServer();
+	ThisObject.ChatHistory = "--- New Conversation Started ---";
+	ThisObject.ChatBubbleVerity = "VERITY: Нова сесія готова. Чим займемось?";
+	ThisObject.ChatBubbleUser = "USER: (new conversation)";
+	SetMascotExpressionClient("Happy");
+EndProcedure
+
+&AtServer
+Procedure NewConversationAtServer()
+	VerityConversationController.NewConversation();
+EndProcedure
+
 #endregion
 
 #region Server
 
 &AtServer
-Procedure SaveVisualPreferences()
-	Constants.UIThemeMode.Set(UIThemeMode);
-	Constants.ReducedMotion.Set(ReducedMotion);
-EndProcedure
-
-&AtServer
 Function GenerateVerityReplyServer(UserText)
-	Return VerityConversationCore.SendMessage(UserText);
+	Return VerityConversationController.SendMessage(UserText);
 EndFunction
 
 &AtServer
 Function GetRandomVerityPhraseServer()
-	Return VerityConversationCore.SaySomething();
+	Return VerityConversationController.SaySomething();
 EndFunction
+
+&AtServer
+Procedure SaveVisualPreferences()
+	VerityConversationController.SavePreferences(UIThemeMode, ReducedMotion, True, "Auto");
+	Constants.UIThemeMode.Set(UIThemeMode);
+	Constants.ReducedMotion.Set(ReducedMotion);
+EndProcedure
 
 #endregion
 
 #region Client
 
-// Client-side mapping: engine expression -> CommonPicture shown in the mascot control.
+&AtClient
+Procedure AppendToHistory(Text)
+	If IsBlankString(ThisObject.ChatHistory) Then
+		ThisObject.ChatHistory = Text;
+	Else
+		ThisObject.ChatHistory = ThisObject.ChatHistory + Chars.LF + Text;
+	EndIf;
+EndProcedure
+
 &AtClient
 Procedure SetMascotExpressionClient(ExprName)
-	
 	If ExprName = "Happy" Then
 		Items.MascotPicture.Picture = PictureLib.VerityExpressionHappy;
 	ElsIf ExprName = "Smug" Then
@@ -130,16 +161,6 @@ Procedure SetMascotExpressionClient(ExprName)
 	Else
 		Items.MascotPicture.Picture = PictureLib.VerityExpressionIdle;
 	EndIf;
-	
 EndProcedure
 
 #endregion
-
-&AtClient
-Procedure AppendToHistory(NewText)
-	If IsBlankString(ThisObject.ChatHistory) Then
-		ThisObject.ChatHistory = NewText;
-	Else
-		ThisObject.ChatHistory = ThisObject.ChatHistory + Chars.LF + NewText;
-	EndIf;
-EndProcedure
