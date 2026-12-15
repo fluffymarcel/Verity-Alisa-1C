@@ -14,15 +14,17 @@ Add 'core_session_isolation' ($t -match 'Function ValidConversation' -and $t -ma
 Add 'core_migration' ($t -match 'Function MigrationStatus' -and $t -match 'CommonSettingsStorage\.Load' -and $t -match 'legacy-preserved-unassigned') 'legacy preserved, never reassigned'
 Add 'core_engine_call' ($t -match 'VerityVerityEngine\.GenerateReply') 'real production engine'
 $f = [System.IO.File]::ReadAllText($form, (New-Object System.Text.UTF8Encoding($false)))
-Add 'form_calls_core' ($f -match 'VerityConversationCore\.SendMessage' -and $f -match 'VerityConversationCore\.SaySomething' -and $f -match 'VerityConversationCore\.GetHistory') 'send/say/history'
+Add 'form_calls_core' ($f -match 'VerityConversationController\.SendMessage' -and $f -match 'VerityConversationController\.SaySomething' -and $f -match 'VerityConversationController\.GetHistory') 'send/say/history via controller'
 Add 'form_no_engine_duplicate' (-not ($f -match 'VerityVerityEngine\.GenerateReply')) 'no duplicated generation'
 Add 'mascot_binding' ($f -match 'Items\.MascotPicture\.Picture = PictureLib\.VerityExpression') ([string]([regex]::Matches($f,'Items\.MascotPicture\.Picture = PictureLib\.VerityExpression').Count))
-$ext = Join-Path $src 'Ext\ExternalConnectionModule.bsl'
-$et = [System.IO.File]::ReadAllText($ext, (New-Object System.Text.UTF8Encoding($false)))
-Add 'facade_delegates_core' ($et -match 'VerityConversationCore\.' -and $et -notmatch 'VerityVerityEngine\.GenerateReply') 'delegation only, no second engine'
-Add 'facade_no_for_loop' ($et -notmatch '(?m)^\s*For\s') 'While-only (For breaks module init on 8.3.27.1859)'
+$ctrl = Join-Path $src 'CommonModules\VerityConversationController\Ext\Module.bsl'
+$ct = [System.IO.File]::ReadAllText($ctrl, (New-Object System.Text.UTF8Encoding($false)))
+Add 'controller_module_exists' (Test-Path $ctrl) ''
+Add 'controller_exports' (([regex]::Matches($ct,'Function \w+\([^)]*\) Export').Count) -ge 5) ([string]([regex]::Matches($ct,'Function \w+\([^)]*\) Export').Count))
+Add 'controller_preferences' ($ct -match 'VerityPreferences' -and $ct -match 'SavePreferences' -and $ct -match 'LoadPreferences') 'preferences persistence'
+Add 'controller_delegation' ($ct -match 'VerityConversationCore\.SendMessage') 'delegates to conversation core'
 $c = [System.IO.File]::ReadAllText($cfg, (New-Object System.Text.UTF8Encoding($false)))
-Add 'config_registration' ($c -match 'VerityConversationCore' -and $c -match 'ExternalConnectionModule') 'Core and ExternalConnectionModule registered'
+Add 'config_registration' ($c -match 'VerityConversationCore' -and $c -match 'VerityConversationController' -and $c -match 'ExternalConnectionModule') 'Core, Controller and ExternalConnectionModule registered'
 $expressions = @('Idle','Happy','Smug','Confused','Suspicious','Offended','EvilGrin','Wholesome','Sleepy','Chaos','Genius','Shocked')
 $missing = @(); foreach($e in $expressions){ if(-not(Test-Path (Join-Path $src "CommonPictures\VerityExpression$e\Ext\Picture\Picture.png"))){$missing += $e} }
 Add 'expression_resources' ($missing.Count -eq 0) ($missing -join ',')

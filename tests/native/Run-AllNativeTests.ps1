@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
   [string]$Root = "D:\Windows-Lib\1C\Verity_alisa",
-  [string]$OutDir = "D:\Windows-Lib\1C\Verity_alisa\reports\runtime-verification\stage047",
+  [string]$OutDir = "D:\Windows-Lib\1C\Verity_alisa\reports\runtime-verification\stage048",
   [string]$TestBase = "C:\Users\roman\AppData\Local\Temp\opencode\verity-com-test"
 )
 [System.IO.Directory]::CreateDirectory($OutDir)|Out-Null
@@ -25,8 +25,11 @@ $exe='D:\Windows-Lib\1C\install\8.3.27.1859\bin\1cv8.exe'
 $base='D:\1C-Infobases\VERITY-ALISA-LOADTEST-003'
 foreach($step in @('LoadConfigFromFiles','CheckConfig','UpdateDBCfg')){
   $a=@('DESIGNER','/F',$base)
-  $a+=@('/'+$step)
-  if($step -eq 'LoadConfigFromFiles'){$a+=(Join-Path $Root 'src\1c')}
+  if($step -eq 'LoadConfigFromFiles'){
+    $a+=@('/LoadConfigFromFiles',(Join-Path $Root 'src\1c'))
+  } else {
+    $a+=@('/'+$step)
+  }
   $a+=@('/DisableStartupDialogs','/DisableStartupMessages','/Out',(Join-Path $OutDir ($step+'.log')))
   $p=Start-Process -FilePath $exe -ArgumentList $a -Wait -PassThru
   Add 'config' $step $(if($p.ExitCode -eq 0){'PASS'}else{'FAIL'}) "exit=$($p.ExitCode)"
