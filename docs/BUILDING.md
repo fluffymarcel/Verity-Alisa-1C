@@ -62,7 +62,13 @@ Stage 045.2 - native COM bridge:
 - 'For' loops in ExternalConnectionModule fail module initialization on 8.3.27.1859; use 'While' loops instead.
 - COM invocation: `New-Object -ComObject V83.COMConnector`, then `$c.Connect('File="<path>";')`; call facade exports via `InvokeMember($name, [System.Reflection.BindingFlags]::InvokeMethod, $null, $conn, @())`.
 - PowerShell `$obj.Property` late binding returns blank on 1C COM structures; use `InvokeMember(..., GetProperty, ...)` or the method-call form.
-- Run `powershell -ExecutionPolicy Bypass -File tests\native\Invoke-VerityComTests.ps1` (writes `reports/runtime-verification/stage0452/com_results.json`); run `tests\native\Invoke-VerityAllTests.ps1` for the aggregate report (PASS/FAIL/BLOCKED; exits 1 on FAIL, GUI chat failures retained).
+- Run `powershell -ExecutionPolicy Bypass -File tests\native\Invoke-VerityComTests.ps1` (writes `reports/runtime-verification/stage0452/com_results.json`); run `tests\native\Invoke-VerityAllTests.ps1` or `tests\native\Run-AllNativeTests.ps1` for the aggregate report (PASS/FAIL/BLOCKED; exits 1 on FAIL, GUI chat failures retained).
+
+Stage 048 - native VERITY shell and controller refinement:
+- Introduced `VerityConversationController` common module for shared workflow orchestration across native MainForm and COM bridge.
+- Added persistent character preferences (`VerityPreferences` in SystemSettingsStorage) for ThemeMode, ReducedMotion, CharacterVisibility, LanguageMode.
+- Added "New Conversation" navigation command on MainForm.
+- Unified runner `Run-AllNativeTests.ps1` reports 46 PASS, 4 GUI FAIL, 5 BLOCKED, 1 NOT RUN. Private bundle: `.private-build\VERITY-ALISA-1C-Offline-v0.1-stage048-shell.zip`.
 
 Stage 046 - session isolation and final private deployment:
 - `VerityConversationCore` uses `SystemSettingsStorage` (per authenticated 1C user). Conversation IDs are generated internally (`vc-<counter>`) and validated against the user's registry before any read/write; caller-supplied IDs cannot address arbitrary keys. `Array.Delete` takes ONE argument on 8.3.27.1859; trim bounded history with a `While` loop.

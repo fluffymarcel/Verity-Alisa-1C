@@ -69,8 +69,13 @@ Acceptance statuses (see `reports/runtime-verification/stage046/aggregate_result
 
 Final private bundle: `.private-build\VERITY-ALISA-1C-Offline-v0.1-stage046-final-private.zip` (local, git-ignored). Stage 046 is **not** fully accepted while deployment/licensing gates remain blocked. No public release.
 
-## Current - Stage 047 (acceptance gap closure)
+## Current - Stage 048 (native VERITY shell, controller and UI refinement)
 
-Native GUI investigation: the managed form exposes `Your message:` and `Send` through UIA but has **zero native child HWNDs**; the edit cannot receive UIA focus, `TextPattern` is unsupported, and the automation session cannot verify the 1C window as foreground. No input was sent to any other application. Keyboard/GUI text interaction remains FAIL/BLOCKED. A queued-message test hook was trialled but reverted because it could not be safely triggered from this environment; production form behavior is unchanged.
+Introduced `VerityConversationController` common module for shared workflow orchestration across native MainForm and COM bridge; added persistent character preferences (`VerityPreferences` in SystemSettingsStorage); added "New Conversation" navigation command; configuration validates successfully with CheckConfig 0 / UpdateDBCfg 0.
+Unified test runner reports 46 PASS, 4 GUI FAIL, 5 BLOCKED, 1 NOT RUN. Private bundle: `.private-build\VERITY-ALISA-1C-Offline-v0.1-stage048-shell.zip`. No public release.
 
-Unified runner `tests/native/Run-AllNativeTests.ps1` reports PASS / FAIL / BLOCKED / NOT RUN per category (Stage 047: 44 PASS, 4 GUI FAIL, 5 BLOCKED, 1 NOT RUN). Production BSL, dialogue, persistence, same-user isolation, migration and static/config checks PASS. Multi-user isolation remains BLOCKED (no second authenticated user safely provisioned). Clean-machine installation and license activation remain BLOCKED. Release candidate: `.private-build\VERITY-ALISA-1C-Offline-v0.1-stage047-release-candidate.zip` (local, git-ignored). Still **not production-ready**.
+## Planned
+
+**Stage 049 — Advanced Character Experience and Customization** — refine native presentation, complete advanced expression/state mappings, user preferences.
+
+**Stage 050 — Final Automated Deployment Acceptance** — isolated Windows install/reinstall/uninstall, platform detection, licensing procedure, manual acceptance.
