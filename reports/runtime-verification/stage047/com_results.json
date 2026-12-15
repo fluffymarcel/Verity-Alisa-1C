@@ -1,0 +1,283 @@
+{
+    "timestamp":  "2026-12-15T15:02:43.8143491+02:00",
+    "platform":  "8.3.27.1859",
+    "testBase":  "C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\verity-com-test",
+    "bridge":  "ExternalConnectionModule -\u003e VerityConversationCore",
+    "tests":  [
+                  {
+                      "name":  "com_object",
+                      "status":  "PASS",
+                      "detail":  "V83.COMConnector created",
+                      "evidence":  {
+                                       "sha256":  "5957EB33B8B3E74C005DFADEB70D89DF17854A2EE70FE1ED49811D11BC0C6791"
+                                   }
+                  },
+                  {
+                      "name":  "com_connection",
+                      "status":  "PASS",
+                      "detail":  "connected to disposable file infobase",
+                      "evidence":  {
+                                       "testbase":  "C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\verity-com-test"
+                                   }
+                  },
+                  {
+                      "name":  "bridge_ping",
+                      "status":  "PASS",
+                      "detail":  "ExternalConnectionModule reached",
+                      "evidence":  {
+                                       "coreExpression":  "Idle",
+                                       "platform":  "8.3.27.1859",
+                                       "bridge":  "verity-external-bridge-v1",
+                                       "coreMood":  "Idle",
+                                       "configuration":  "VerityAlisaAI",
+                                       "coreAvailable":  "true"
+                                   }
+                  },
+                  {
+                      "name":  "core_delegation",
+                      "status":  "PASS",
+                      "detail":  "Ping read live Core state",
+                      "evidence":  {
+                                       "pingMood":  "Idle",
+                                       "stateMood":  "Idle"
+                                   }
+                  },
+                  {
+                      "name":  "send_message",
+                      "status":  "PASS",
+                      "detail":  "legacy SendMessage delegated",
+                      "evidence":  {
+                                       "Reply":  "No cap.. холодильник моггет всех вокруг. Я не ревную. Просто веду список. Я не слежу. Я считаю..",
+                                       "Mood":  "Happy",
+                                       "Expression":  "Happy"
+                                   }
+                  },
+                  {
+                      "name":  "get_history",
+                      "status":  "PASS",
+                      "detail":  "history roles/ordering",
+                      "evidence":  {
+                                       "count":  2
+                                   }
+                  },
+                  {
+                      "name":  "get_state",
+                      "status":  "PASS",
+                      "detail":  "state read through Core",
+                      "evidence":  {
+                                       "Reply":  "",
+                                       "Mood":  "Happy",
+                                       "Expression":  "Happy"
+                                   }
+                  },
+                  {
+                      "name":  "say_something",
+                      "status":  "PASS",
+                      "detail":  "SaySomething appended one entry",
+                      "evidence":  {
+                                       "before":  2,
+                                       "after":  3
+                                   }
+                  },
+                  {
+                      "name":  "reset_session",
+                      "status":  "PASS",
+                      "detail":  "active session reset",
+                      "evidence":  {
+                                       "after":  0,
+                                       "mood":  "Idle"
+                                   }
+                  },
+                  {
+                      "name":  "persistence_reconnect",
+                      "status":  "PASS",
+                      "detail":  "same/new connection and new process",
+                      "evidence":  {
+                                       "reconnect":  true,
+                                       "process":  true,
+                                       "same":  true
+                                   }
+                  },
+                  {
+                      "name":  "session_isolation",
+                      "status":  "PASS",
+                      "detail":  "two conversations isolated and restored after reconnect",
+                      "evidence":  {
+                                       "idA":  "vc-4",
+                                       "aHasB":  false,
+                                       "errB":  "",
+                                       "listOk":  true,
+                                       "bHasA":  false,
+                                       "list":  "vc-1~vc-2~vc-3~vc-4~vc-5~",
+                                       "idB":  "vc-5",
+                                       "restored":  true,
+                                       "restoredFlag":  "true",
+                                       "aHasA":  true,
+                                       "errA":  "",
+                                       "bHasB":  true
+                                   }
+                  },
+                  {
+                      "name":  "session_reset_isolation",
+                      "status":  "PASS",
+                      "detail":  "reset affects only target conversation",
+                      "evidence":  {
+                                       "archive":  "reset clears target history; no separate archive implemented",
+                                       "aCleared":  true,
+                                       "mood":  "Idle",
+                                       "bIntact":  true
+                                   }
+                  },
+                  {
+                      "name":  "user_isolation",
+                      "status":  "BLOCKED",
+                      "detail":  "SystemSettingsStorage is per authenticated 1C user by platform design, but no second authorized infobase user was provisioned; isolation was not simulated with a caller-supplied string.",
+                      "evidence":  {
+                                       "simulated":  false,
+                                       "storage":  "SystemSettingsStorage"
+                                   }
+                  },
+                  {
+                      "name":  "migration_status",
+                      "status":  "PASS",
+                      "detail":  "legacy data preserved; ownership ambiguity never assigned",
+                      "evidence":  {
+                                       "Status":  "no-legacy-data"
+                                   }
+                  },
+                  {
+                      "name":  "error_handling",
+                      "status":  "PASS",
+                      "detail":  "invalid ID, blank and long input handled safely",
+                      "evidence":  {
+                                       "blank":  {
+                                                     "Reply":  "",
+                                                     "Error":  "",
+                                                     "ConversationId":  "vc-5",
+                                                     "Mood":  "Idle",
+                                                     "Expression":  "Idle"
+                                                 },
+                                       "longOk":  true,
+                                       "invalid":  {
+                                                       "Reply":  "",
+                                                       "Error":  "InvalidConversationId",
+                                                       "ConversationId":  "",
+                                                       "Mood":  "Idle",
+                                                       "Expression":  "Idle"
+                                                   }
+                                   }
+                  },
+                  {
+                      "name":  "dialogue_extended",
+                      "status":  "PASS",
+                      "detail":  "RU/UK/Surzhyk/Unicode/punctuation/empty through production BSL",
+                      "evidence":  [
+                                       {
+                                           "input":  "Привет, Верити!",
+                                           "reply":  "Это не комплимент. Это данные. Не думай. Я не слежу. Считаю. Не привыкай. Actually",
+                                           "mood":  "Happy",
+                                           "expression":  "Happy",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "Ты сегодня какая-то подозрительно милая.",
+                                           "reply":  "Это не комплимент. Это данные. Не думай. Я не слежу. Считаю. Не привыкай. Actually",
+                                           "mood":  "Happy",
+                                           "expression":  "Happy",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "А почему?",
+                                           "reply":  "Это запрос на ауру. Принято. Слушай. Я не слежу. Считаю. Всё по плану. Плана нет. Actually",
+                                           "mood":  "Genius",
+                                           "expression":  "Genius",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "Что ты задумала?",
+                                           "reply":  "Интересно. Очень даже. Слушай. Я не слежу. Считаю. Всё по плану. Плана нет. Actually",
+                                           "mood":  "Intellectual",
+                                           "expression":  "Genius",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "Привіт, Вериті!",
+                                           "reply":  "Это не комплимент. Это данные. Не думай. Я не слежу. Считаю. Не привыкай. Actually",
+                                           "mood":  "Happy",
+                                           "expression":  "Happy",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "Я тобі довіряю.",
+                                           "reply":  "Это запрос на ауру. Принято. Слушай. Я не слежу. Считаю. Всё по плану. Плана нет. Actually",
+                                           "mood":  "Chaos",
+                                           "expression":  "Chaos",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "А чому?",
+                                           "reply":  "Это запрос на ауру. Принято. Слушай. Я не слежу. Считаю. Всё по плану. Плана нет. Actually",
+                                           "mood":  "Chaos",
+                                           "expression":  "Chaos",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "Що ти задумала?",
+                                           "reply":  "Это запрос на ауру. Принято. Слушай. Я не слежу. Считаю. Всё по плану. Плана нет. Actually",
+                                           "mood":  "Chaos",
+                                           "expression":  "Chaos",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "Привіт, Верити, як справи?!",
+                                           "reply":  "Это не комплимент. Это данные. Не думай. Я не слежу. Считаю. Не привыкай. Actually",
+                                           "mood":  "Happy",
+                                           "expression":  "Happy",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "Класно! 😊",
+                                           "reply":  "Это запрос на ауру. Принято. Слушай. Я не слежу. Считаю. Всё по плану. Плана нет. Actually",
+                                           "mood":  "Chaos",
+                                           "expression":  "Chaos",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "   ",
+                                           "reply":  "",
+                                           "mood":  "Idle",
+                                           "expression":  "Idle",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "",
+                                           "reply":  "",
+                                           "mood":  "Idle",
+                                           "expression":  "Idle",
+                                           "ok":  true
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "expression_mapping",
+                      "status":  "PASS",
+                      "detail":  "BSL-selected expressions map to the 12 expression resources; GUI picture update tested separately",
+                      "evidence":  {
+                                       "pictures":  12,
+                                       "mascotPresent":  true,
+                                       "missing":  [
+
+                                                   ],
+                                       "unmapped":  [
+
+                                                    ]
+                                   }
+                  },
+                  {
+                      "name":  "gui_chat_automation",
+                      "status":  "BLOCKED",
+                      "detail":  "UIA/SendInput/clipboard text injection still fails; COM BSL PASS is not GUI PASS.",
+                      "evidence":  null
+                  }
+              ]
+}
