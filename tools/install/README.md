@@ -25,5 +25,7 @@ The installer only diagnoses and reports. It never embeds keys, PINs, activation
 
 Supported official paths (1C 8.3.27 Administrator Guide): hardware protection key, software license obtained through the standard 1C license acquisition wizard, or an eligible Developer/Community license (software-only, non-commercial, one week, auto-renewable with internet, account eligibility conditions apply). The platform must be licensed by the owner before commercial use. See `Diagnostics\license-state.txt`.
 
-## Acceptance status (Stage 046)
-Production BSL execution: PASS. Russian/Ukrainian dialogue: PASS. Cross-connection persistence: PASS. Same-user session isolation: PASS. Migration safety: PASS. Native GUI startup and mascot: PASS. GUI text interaction: FAIL (known platform automation limitation). Multi-user isolation: BLOCKED (no second authorized account). Clean-machine install/uninstall: BLOCKED (no usable isolated environment). License activation: BLOCKED (owner action).
+## Acceptance status (Stage 047)
+Production BSL execution: PASS. Russian/Ukrainian/Surzhyk dialogue: PASS. Cross-connection/process persistence: PASS. Same-user session isolation: PASS. Migration safety: PASS. Native GUI startup and mascot: PASS. GUI text interaction: FAIL/BLOCKED — the managed-form edit has no child HWND, cannot receive UIA focus, rejects TextPattern and the automation session cannot verify the 1C window as foreground; no input was sent to any other application. Multi-user isolation: BLOCKED (no second authenticated account safely provisioned). Clean-machine install/uninstall: BLOCKED (no usable isolated environment). License activation: BLOCKED (owner action).
+
+`Diagnose-License.ps1` writes a machine-readable `license-state.json` without credentials or activation actions. `tests\native\Run-AllNativeTests.ps1` reports every category as PASS / FAIL / BLOCKED / NOT RUN and exits non-zero only on FAIL.
