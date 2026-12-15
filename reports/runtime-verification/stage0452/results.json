@@ -1,0 +1,49 @@
+﻿{
+    "timestamp":  "2026-12-15T10:39:00.7401925+02:00",
+    "platform":  "1C:Enterprise 8.3.27.1859",
+    "executable":  "D:\\Windows-Lib\\1C\\install\\8.3.27.1859\\bin\\1cv8c.exe",
+    "infobase":  "D:\\1C-Infobases\\VERITY-ALISA-LOADTEST-003",
+    "tests":  [
+                  {
+                      "name":  "platform_version",
+                      "status":  "PASS",
+                      "detail":  "8.3.27.1859"
+                  },
+                  {
+                      "name":  "client_window",
+                      "status":  "PASS",
+                      "detail":  "VERITY ALISA AI"
+                  },
+                  {
+                      "name":  "foreground_pid",
+                      "status":  "PASS",
+                      "detail":  "fg=11312 target=11312"
+                  },
+                  {
+                      "name":  "ui_controls",
+                      "status":  "PASS",
+                      "detail":  "input=True send=True say=True history=True"
+                  },
+                  {
+                      "name":  "chat_submissions",
+                      "status":  "FAIL",
+                      "detail":  "0/5 (UIA SetValue may not reach 1C form attribute)"
+                  },
+                  {
+                      "name":  "history_nonempty",
+                      "status":  "FAIL",
+                      "detail":  "ValuePattern unavailable"
+                  },
+                  {
+                      "name":  "expression_resources",
+                      "status":  "PASS",
+                      "detail":  "missing="
+                  },
+                  {
+                      "name":  "expression_bindings",
+                      "status":  "PASS",
+                      "detail":  "12"
+                  }
+              ],
+    "failed":  2
+}

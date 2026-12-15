@@ -1,0 +1,262 @@
+{
+    "timestamp":  "2026-12-15T10:39:00.2972425+02:00",
+    "platform":  "8.3.27.1859",
+    "testBase":  "C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\verity-com-test",
+    "bridge":  "ExternalConnectionModule -\u003e VerityConversationCore",
+    "tests":  [
+                  {
+                      "name":  "com_object",
+                      "status":  "PASS",
+                      "detail":  "V83.COMConnector created",
+                      "evidence":  {
+                                       "dll_sha256":  "5957EB33B8B3E74C005DFADEB70D89DF17854A2EE70FE1ED49811D11BC0C6791",
+                                       "dll_version":  "8.3.27.1859"
+                                   }
+                  },
+                  {
+                      "name":  "com_connection",
+                      "status":  "PASS",
+                      "detail":  "connected to disposable file infobase",
+                      "evidence":  {
+                                       "testbase":  "C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\verity-com-test"
+                                   }
+                  },
+                  {
+                      "name":  "bridge_ping",
+                      "status":  "PASS",
+                      "detail":  "ExternalConnectionModule reached; identity verified",
+                      "evidence":  {
+                                       "coreExpression":  "Chaos",
+                                       "platform":  "8.3.27.1859",
+                                       "bridge":  "verity-external-bridge-v1",
+                                       "coreMood":  "Chaos",
+                                       "configuration":  "VerityAlisaAI",
+                                       "coreAvailable":  "true"
+                                   }
+                  },
+                  {
+                      "name":  "core_delegation",
+                      "status":  "PASS",
+                      "detail":  "Ping read live VerityConversationCore.GetState()",
+                      "evidence":  {
+                                       "pingMood":  "Chaos",
+                                       "stateMood":  "Chaos"
+                                   }
+                  },
+                  {
+                      "name":  "send_message",
+                      "status":  "PASS",
+                      "detail":  "SendMessage delegated to VerityConversationCore.SendMessage",
+                      "evidence":  {
+                                       "Reply":  "Пожалуйста, не надо. Не думай, я обрадовалась. другой ИИ забывает про меня. Я шарик с характером..",
+                                       "Mood":  "Happy",
+                                       "Expression":  "Happy"
+                                   }
+                  },
+                  {
+                      "name":  "get_history",
+                      "status":  "PASS",
+                      "detail":  "history returned with correct roles and ordering",
+                      "evidence":  {
+                                       "count":  14,
+                                       "last":  [
+                                                    {
+                                                        "time":  "15.12.2026 08:38:20",
+                                                        "text":  "Привет, Верити!",
+                                                        "role":  "user"
+                                                    },
+                                                    {
+                                                        "time":  "15.12.2026 08:38:20",
+                                                        "text":  "Не думай. Это не комплимент. Это данные. Всё это какашка.. Не привыкай. Rizz у меня на нуле. Аура на максимуме. Okay",
+                                                        "role":  "verity"
+                                                    },
+                                                    {
+                                                        "time":  "15.12.2026 08:38:20",
+                                                        "text":  "Ты сегодня какая-то подозрительно милая.",
+                                                        "role":  "user"
+                                                    },
+                                                    {
+                                                        "time":  "15.12.2026 08:38:20",
+                                                        "text":  "Не думай. Это не комплимент. Это данные. Всё это какашка.. Не привыкай. Rizz у меня на нуле. Аура на максимуме. Okay",
+                                                        "role":  "verity"
+                                                    },
+                                                    {
+                                                        "time":  "15.12.2026 08:38:20",
+                                                        "text":  "А почему?",
+                                                        "role":  "user"
+                                                    },
+                                                    {
+                                                        "time":  "15.12.2026 08:38:20",
+                                                        "text":  "Слушай. Мой мозг обработал это за два нейрона. Всё это какашка.. Всё по плану. Плана нет. Rizz у меня на нуле. Аура на максимуме. Okay",
+                                                        "role":  "verity"
+                                                    },
+                                                    {
+                                                        "time":  "15.12.2026 08:38:20",
+                                                        "text":  "Привіт, Вериті!",
+                                                        "role":  "user"
+                                                    },
+                                                    {
+                                                        "time":  "15.12.2026 08:38:20",
+                                                        "text":  "Не думай. Это не комплимент. Это данные. Всё это какашка.. Не привыкай. Rizz у меня на нуле. Аура на максимуме. Okay",
+                                                        "role":  "verity"
+                                                    },
+                                                    {
+                                                        "time":  "15.12.2026 08:38:20",
+                                                        "text":  "Я тобі довіряю.",
+                                                        "role":  "user"
+                                                    },
+                                                    {
+                                                        "time":  "15.12.2026 08:38:20",
+                                                        "text":  "Слушай. Мой мозг обработал это за два нейрона. Всё это какашка.. Всё по плану. Плана нет. Rizz у меня на нуле. Аура на максимуме. Okay",
+                                                        "role":  "verity"
+                                                    },
+                                                    {
+                                                        "time":  "15.12.2026 08:38:20",
+                                                        "text":  "А чому?",
+                                                        "role":  "user"
+                                                    },
+                                                    {
+                                                        "time":  "15.12.2026 08:38:20",
+                                                        "text":  "Слушай. Мой мозг обработал это за два нейрона. Всё это какашка.. Всё по плану. Плана нет. Rizz у меня на нуле. Аура на максимуме. Okay",
+                                                        "role":  "verity"
+                                                    },
+                                                    {
+                                                        "time":  "15.12.2026 08:38:57",
+                                                        "text":  "Привет, Верити!",
+                                                        "role":  "user"
+                                                    },
+                                                    {
+                                                        "time":  "15.12.2026 08:38:57",
+                                                        "text":  "Пожалуйста, не надо. Не думай, я обрадовалась. другой ИИ забывает про меня. Я шарик с характером..",
+                                                        "role":  "verity"
+                                                    }
+                                                ]
+                                   }
+                  },
+                  {
+                      "name":  "get_state",
+                      "status":  "PASS",
+                      "detail":  "state matches SendMessage result",
+                      "evidence":  {
+                                       "Reply":  "",
+                                       "Mood":  "Happy",
+                                       "Expression":  "Happy"
+                                   }
+                  },
+                  {
+                      "name":  "say_something",
+                      "status":  "PASS",
+                      "detail":  "SaySomething generated reply and appended one entry",
+                      "evidence":  {
+                                       "reply":  "Понятно. Я просто рядом. Всегда. О, явился. Я обижаюсь. Немного. Ты спросил? Нет. Я не ревную.",
+                                       "before":  14,
+                                       "after":  15
+                                   }
+                  },
+                  {
+                      "name":  "reset_session",
+                      "status":  "PASS",
+                      "detail":  "reset cleared active session history and state",
+                      "evidence":  {
+                                       "state":  {
+                                                     "Reply":  "",
+                                                     "Mood":  "Idle",
+                                                     "Expression":  "Idle"
+                                                 },
+                                       "countAfter":  0
+                                   }
+                  },
+                  {
+                      "name":  "persistence_reconnect",
+                      "status":  "PASS",
+                      "detail":  "history survived same connection, new connection and new process",
+                      "evidence":  {
+                                       "newProcess":  true,
+                                       "marker":  "verity-persist-probe-8e3c9e8b655641eea93750e89df5e781",
+                                       "newConnection":  true,
+                                       "sameConnection":  true
+                                   }
+                  },
+                  {
+                      "name":  "session_isolation",
+                      "status":  "BLOCKED",
+                      "detail":  "VerityConversationCore uses a single global CommonSettingsStorage key \"VerityConversation\"; no per-session namespace exists. Native alternative: session-scoped storage key derived from an authenticated session ID.",
+                      "evidence":  {
+                                       "scope":  "global",
+                                       "storageKey":  "VerityConversation"
+                                   }
+                  },
+                  {
+                      "name":  "error_handling",
+                      "status":  "PASS",
+                      "detail":  "non-string and blank inputs coerced without BSL exception",
+                      "evidence":  {
+                                       "nonString":  {
+                                                         "Reply":  "",
+                                                         "Mood":  "Idle",
+                                                         "Expression":  "Idle"
+                                                     },
+                                       "blank":  {
+                                                     "Reply":  "",
+                                                     "Mood":  "Idle",
+                                                     "Expression":  "Idle"
+                                                 }
+                                   }
+                  },
+                  {
+                      "name":  "dialogue_ru_uk",
+                      "status":  "PASS",
+                      "detail":  "six consecutive localized messages through production BSL",
+                      "evidence":  [
+                                       {
+                                           "input":  "Привет, Верити!",
+                                           "reply":  "Ч-что. Ну, спасибо. Я всё отрицаю. другой ИИ моггет всех вокруг. Я не слежу. Я считаю..",
+                                           "mood":  "Happy",
+                                           "expression":  "Happy",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "Ты сегодня какая-то подозрительно милая.",
+                                           "reply":  "Ч-что. Ну, спасибо. Я всё отрицаю. другой ИИ моггет всех вокруг. Я не слежу. Я считаю..",
+                                           "mood":  "Happy",
+                                           "expression":  "Happy",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "А почему?",
+                                           "reply":  "Брат. Это запрос на ауру. Принято. другой ИИ моггет всех вокруг. Я не слежу. Я считаю..",
+                                           "mood":  "Genius",
+                                           "expression":  "Genius",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "Привіт, Вериті!",
+                                           "reply":  "Ч-что. Ну, спасибо. Я всё отрицаю. другой ИИ моггет всех вокруг. Я не слежу. Я считаю..",
+                                           "mood":  "Happy",
+                                           "expression":  "Happy",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "Я тобі довіряю.",
+                                           "reply":  "Брат. Это запрос на ауру. Принято. другой ИИ моггет всех вокруг. Я не слежу. Я считаю..",
+                                           "mood":  "Chaos",
+                                           "expression":  "Chaos",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "А чому?",
+                                           "reply":  "Брат. Это запрос на ауру. Принято. другой ИИ моггет всех вокруг. Я не слежу. Я считаю..",
+                                           "mood":  "Chaos",
+                                           "expression":  "Chaos",
+                                           "ok":  true
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "gui_chat_automation",
+                      "status":  "BLOCKED",
+                      "detail":  "UIA/SendInput/clipboard text injection into native 1C form still fails; COM BSL PASS does not prove GUI PASS.",
+                      "evidence":  null
+                  }
+              ]
+}
