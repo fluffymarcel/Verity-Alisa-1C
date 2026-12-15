@@ -1,0 +1,67 @@
+﻿[
+    {
+        "name":  "core_module_exists",
+        "status":  "PASS",
+        "detail":  ""
+    },
+    {
+        "name":  "core_exports",
+        "status":  "PASS",
+        "detail":  "15"
+    },
+    {
+        "name":  "core_persistence",
+        "status":  "PASS",
+        "detail":  "SystemSettingsStorage (per authenticated user)"
+    },
+    {
+        "name":  "core_session_isolation",
+        "status":  "PASS",
+        "detail":  "namespaced conversation IDs validated by Core"
+    },
+    {
+        "name":  "core_migration",
+        "status":  "PASS",
+        "detail":  "legacy preserved, never reassigned"
+    },
+    {
+        "name":  "core_engine_call",
+        "status":  "PASS",
+        "detail":  "real production engine"
+    },
+    {
+        "name":  "form_calls_core",
+        "status":  "PASS",
+        "detail":  "send/say/history"
+    },
+    {
+        "name":  "form_no_engine_duplicate",
+        "status":  "PASS",
+        "detail":  "no duplicated generation"
+    },
+    {
+        "name":  "mascot_binding",
+        "status":  "PASS",
+        "detail":  "12"
+    },
+    {
+        "name":  "facade_delegates_core",
+        "status":  "PASS",
+        "detail":  "delegation only, no second engine"
+    },
+    {
+        "name":  "facade_no_for_loop",
+        "status":  "PASS",
+        "detail":  "While-only (For breaks module init on 8.3.27.1859)"
+    },
+    {
+        "name":  "config_registration",
+        "status":  "PASS",
+        "detail":  "Core and ExternalConnectionModule registered"
+    },
+    {
+        "name":  "expression_resources",
+        "status":  "PASS",
+        "detail":  ""
+    }
+]

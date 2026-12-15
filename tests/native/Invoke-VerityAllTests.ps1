@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$Root = "D:\Windows-Lib\1C\Verity_alisa",
-    [string]$OutDir = "D:\Windows-Lib\1C\Verity_alisa\reports\runtime-verification\stage0452"
+    [string]$OutDir = "D:\Windows-Lib\1C\Verity_alisa\reports\runtime-verification\stage046"
 )
 
 [System.IO.Directory]::CreateDirectory($OutDir) | Out-Null
@@ -13,12 +13,12 @@ function Run-Script([string]$File, [string[]]$Extra) {
     return [pscustomobject]@{ output=[string[]]$out; exit=$code }
 }
 
-$bsl = Run-Script 'tests\native\Verify-BslCore.ps1' @()
+$bsl = Run-Script 'tests\native\Verify-BslCore.ps1' @("-OutDir",$OutDir)
 $native = Run-Script 'tests\native\Verify-VerityNative.ps1' @("-OutDir",$OutDir)
 $com = Run-Script 'tests\native\Invoke-VerityComTests.ps1' @("-OutDir",$OutDir)
 $export = Run-Script 'tests\native\Export-TestResults.ps1' @("-ResultsPath",(Join-Path $OutDir 'results.txt'))
 
-$bslData = Get-Content (Join-Path $Root 'reports\runtime-verification\stage044\bsl_core_results.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$bslData = Get-Content (Join-Path $OutDir 'bsl_core_results.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $bslTests = if ($bslData -is [array]) { $bslData } else { $bslData.tests }
 $comJson = Get-Content (Join-Path $OutDir 'com_results.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $nativeTests = @()

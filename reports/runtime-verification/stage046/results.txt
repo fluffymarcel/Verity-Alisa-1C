@@ -1,0 +1,8 @@
+platform_version | PASS | 8.3.27.1859
+client_window | PASS | VERITY ALISA AI
+foreground_pid | PASS | fg=24084 target=24084
+ui_controls | PASS | input=True send=True say=True history=True
+chat_submissions | FAIL | 0/5 (UIA SetValue may not reach 1C form attribute)
+history_nonempty | FAIL | ValuePattern unavailable
+expression_resources | PASS | missing=
+expression_bindings | PASS | 12

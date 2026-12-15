@@ -1,0 +1,256 @@
+{
+    "timestamp":  "2026-12-15T13:59:58.1981262+02:00",
+    "platform":  "8.3.27.1859",
+    "summary":  {
+                    "PASS":  35,
+                    "FAIL":  2,
+                    "BLOCKED":  2
+                },
+    "groups":  [
+                   "bsl_core",
+                   "native_gui",
+                   "com_bridge"
+               ],
+    "scriptExit":  {
+                       "native_gui":  0,
+                       "exporter":  1,
+                       "bsl_core":  0,
+                       "com_bridge":  0
+                   },
+    "tests":  [
+                  {
+                      "group":  "bsl_core",
+                      "name":  "core_module_exists",
+                      "status":  "PASS",
+                      "detail":  ""
+                  },
+                  {
+                      "group":  "bsl_core",
+                      "name":  "core_exports",
+                      "status":  "PASS",
+                      "detail":  "15"
+                  },
+                  {
+                      "group":  "bsl_core",
+                      "name":  "core_persistence",
+                      "status":  "PASS",
+                      "detail":  "SystemSettingsStorage (per authenticated user)"
+                  },
+                  {
+                      "group":  "bsl_core",
+                      "name":  "core_session_isolation",
+                      "status":  "PASS",
+                      "detail":  "namespaced conversation IDs validated by Core"
+                  },
+                  {
+                      "group":  "bsl_core",
+                      "name":  "core_migration",
+                      "status":  "PASS",
+                      "detail":  "legacy preserved, never reassigned"
+                  },
+                  {
+                      "group":  "bsl_core",
+                      "name":  "core_engine_call",
+                      "status":  "PASS",
+                      "detail":  "real production engine"
+                  },
+                  {
+                      "group":  "bsl_core",
+                      "name":  "form_calls_core",
+                      "status":  "PASS",
+                      "detail":  "send/say/history"
+                  },
+                  {
+                      "group":  "bsl_core",
+                      "name":  "form_no_engine_duplicate",
+                      "status":  "PASS",
+                      "detail":  "no duplicated generation"
+                  },
+                  {
+                      "group":  "bsl_core",
+                      "name":  "mascot_binding",
+                      "status":  "PASS",
+                      "detail":  "12"
+                  },
+                  {
+                      "group":  "bsl_core",
+                      "name":  "facade_delegates_core",
+                      "status":  "PASS",
+                      "detail":  "delegation only, no second engine"
+                  },
+                  {
+                      "group":  "bsl_core",
+                      "name":  "facade_no_for_loop",
+                      "status":  "PASS",
+                      "detail":  "While-only (For breaks module init on 8.3.27.1859)"
+                  },
+                  {
+                      "group":  "bsl_core",
+                      "name":  "config_registration",
+                      "status":  "PASS",
+                      "detail":  "Core and ExternalConnectionModule registered"
+                  },
+                  {
+                      "group":  "bsl_core",
+                      "name":  "expression_resources",
+                      "status":  "PASS",
+                      "detail":  ""
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "platform_version",
+                      "status":  "PASS",
+                      "detail":  "8.3.27.1859"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "client_window",
+                      "status":  "PASS",
+                      "detail":  "VERITY ALISA AI"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "foreground_pid",
+                      "status":  "PASS",
+                      "detail":  "fg=24084 target=24084"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "ui_controls",
+                      "status":  "PASS",
+                      "detail":  "input=True send=True say=True history=True"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "chat_submissions",
+                      "status":  "FAIL",
+                      "detail":  "0/5 (UIA SetValue may not reach 1C form attribute)"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "history_nonempty",
+                      "status":  "FAIL",
+                      "detail":  "ValuePattern unavailable"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "expression_resources",
+                      "status":  "PASS",
+                      "detail":  "missing="
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "expression_bindings",
+                      "status":  "PASS",
+                      "detail":  "12"
+                  },
+                  {
+                      "group":  "com_bridge",
+                      "name":  "com_object",
+                      "status":  "PASS",
+                      "detail":  "V83.COMConnector created"
+                  },
+                  {
+                      "group":  "com_bridge",
+                      "name":  "com_connection",
+                      "status":  "PASS",
+                      "detail":  "connected to disposable file infobase"
+                  },
+                  {
+                      "group":  "com_bridge",
+                      "name":  "bridge_ping",
+                      "status":  "PASS",
+                      "detail":  "ExternalConnectionModule reached"
+                  },
+                  {
+                      "group":  "com_bridge",
+                      "name":  "core_delegation",
+                      "status":  "PASS",
+                      "detail":  "Ping read live Core state"
+                  },
+                  {
+                      "group":  "com_bridge",
+                      "name":  "send_message",
+                      "status":  "PASS",
+                      "detail":  "legacy SendMessage delegated"
+                  },
+                  {
+                      "group":  "com_bridge",
+                      "name":  "get_history",
+                      "status":  "PASS",
+                      "detail":  "history roles/ordering"
+                  },
+                  {
+                      "group":  "com_bridge",
+                      "name":  "get_state",
+                      "status":  "PASS",
+                      "detail":  "state read through Core"
+                  },
+                  {
+                      "group":  "com_bridge",
+                      "name":  "say_something",
+                      "status":  "PASS",
+                      "detail":  "SaySomething appended one entry"
+                  },
+                  {
+                      "group":  "com_bridge",
+                      "name":  "reset_session",
+                      "status":  "PASS",
+                      "detail":  "active session reset"
+                  },
+                  {
+                      "group":  "com_bridge",
+                      "name":  "persistence_reconnect",
+                      "status":  "PASS",
+                      "detail":  "same/new connection and new process"
+                  },
+                  {
+                      "group":  "com_bridge",
+                      "name":  "session_isolation",
+                      "status":  "PASS",
+                      "detail":  "two conversations isolated and restored after reconnect"
+                  },
+                  {
+                      "group":  "com_bridge",
+                      "name":  "session_reset_isolation",
+                      "status":  "PASS",
+                      "detail":  "reset affects only target conversation"
+                  },
+                  {
+                      "group":  "com_bridge",
+                      "name":  "user_isolation",
+                      "status":  "BLOCKED",
+                      "detail":  "SystemSettingsStorage is per authenticated 1C user by platform design, but no second authorized infobase user was provisioned; isolation was not simulated with a caller-supplied string."
+                  },
+                  {
+                      "group":  "com_bridge",
+                      "name":  "migration_status",
+                      "status":  "PASS",
+                      "detail":  "legacy data preserved; ownership ambiguity never assigned"
+                  },
+                  {
+                      "group":  "com_bridge",
+                      "name":  "error_handling",
+                      "status":  "PASS",
+                      "detail":  "invalid ID, blank and long input handled safely"
+                  },
+                  {
+                      "group":  "com_bridge",
+                      "name":  "dialogue_extended",
+                      "status":  "PASS",
+                      "detail":  "RU/UK/Surzhyk/Unicode/punctuation/empty through production BSL"
+                  },
+                  {
+                      "group":  "com_bridge",
+                      "name":  "expression_mapping",
+                      "status":  "PASS",
+                      "detail":  "BSL-selected expressions map to the 12 expression resources; GUI picture update tested separately"
+                  },
+                  {
+                      "group":  "com_bridge",
+                      "name":  "gui_chat_automation",
+                      "status":  "BLOCKED",
+                      "detail":  "UIA/SendInput/clipboard text injection still fails; COM BSL PASS is not GUI PASS."
+                  }
+              ]
+}
