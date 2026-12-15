@@ -39,3 +39,8 @@ $r  = $conn.VerityBridge_SendMessageTo($id, 'Привет, Верити!')
 $h  = $conn.VerityBridge_GetHistoryFor($id)
 ```
 Use `InvokeMember` exactly as in the harness; never direct common-module property access, late-bound property reads or `For` loops in the facade.
+
+## Stage 047 GUI limitation (root cause)
+`Inspect-NativeWindow.ps1` proves the managed form has **zero child HWNDs**; `Your message:` is a UIA `Edit` that cannot receive `SetFocus`, rejects `TextPattern`, and `ValuePattern.SetValue` does not reach the form attribute. `Invoke-GuiTextPatternProbe.ps1` documents the failure. `Invoke-GuiFormOrchestrationTest.ps1` verifies foreground PID before any input and reports BLOCKED when the 1C window cannot be brought forward — no input is ever sent to another application. GUI text interaction is therefore FAIL/BLOCKED and is not implied by COM BSL PASS.
+
+`Run-AllNativeTests.ps1` is the unified runner (PASS / FAIL / BLOCKED / NOT RUN). Stage 047 result: 44 PASS, 4 FAIL (GUI), 5 BLOCKED, 1 NOT RUN.

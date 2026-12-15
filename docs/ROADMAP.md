@@ -68,3 +68,9 @@ Acceptance statuses (see `reports/runtime-verification/stage046/aggregate_result
 - License activation: **BLOCKED** (owner action required; no credentials bundled).
 
 Final private bundle: `.private-build\VERITY-ALISA-1C-Offline-v0.1-stage046-final-private.zip` (local, git-ignored). Stage 046 is **not** fully accepted while deployment/licensing gates remain blocked. No public release.
+
+## Current - Stage 047 (acceptance gap closure)
+
+Native GUI investigation: the managed form exposes `Your message:` and `Send` through UIA but has **zero native child HWNDs**; the edit cannot receive UIA focus, `TextPattern` is unsupported, and the automation session cannot verify the 1C window as foreground. No input was sent to any other application. Keyboard/GUI text interaction remains FAIL/BLOCKED. A queued-message test hook was trialled but reverted because it could not be safely triggered from this environment; production form behavior is unchanged.
+
+Unified runner `tests/native/Run-AllNativeTests.ps1` reports PASS / FAIL / BLOCKED / NOT RUN per category (Stage 047: 44 PASS, 4 GUI FAIL, 5 BLOCKED, 1 NOT RUN). Production BSL, dialogue, persistence, same-user isolation, migration and static/config checks PASS. Multi-user isolation remains BLOCKED (no second authenticated user safely provisioned). Clean-machine installation and license activation remain BLOCKED. Release candidate: `.private-build\VERITY-ALISA-1C-Offline-v0.1-stage047-release-candidate.zip` (local, git-ignored). Still **not production-ready**.

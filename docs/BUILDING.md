@@ -70,3 +70,9 @@ Stage 046 - session isolation and final private deployment:
 - `String(Boolean)` is locale-dependent in BSL; the facade emits explicit `true`/`false` strings.
 - Harness: `powershell -ExecutionPolicy Bypass -File tests\native\Invoke-VerityComTests.ps1 -OutDir ..\reports\runtime-verification\stage046`. Aggregate: `Invoke-VerityAllTests.ps1`.
 - Installer sources are tracked in `tools/install/` (`Install.ps1`, `Uninstall.ps1`, `README.md`) and copied into the private bundle; `.private-build/` stays git-ignored. Test idempotency only with disposable `-InstallDir`/`-InfobaseDir` and `-SkipShortcut`.
+
+Stage 047 - acceptance diagnostics:
+- `tests\native\Inspect-NativeWindow.ps1` records real PID/HWND, UIA element geometry and supported patterns. Evidence: managed form has 0 child HWNDs; `Your message:` edit cannot receive UIA focus; `TextPattern` unsupported; foreground PID cannot be verified from the automation session.
+- `tests\native\Invoke-GuiTextPatternProbe.ps1` is a diagnostic of that limitation (not an input solution). `tests\native\Invoke-GuiFormOrchestrationTest.ps1` reports foreground capability and refuses to click without PID verification.
+- `tests\native\Run-AllNativeTests.ps1` is the unified runner: categories reported as PASS / FAIL / BLOCKED / NOT RUN, JSON at `reports\runtime-verification\stage047\unified_results.json`; exits non-zero on FAIL.
+- `tools\install\Diagnose-License.ps1` writes `license-state.json` without handling credentials.
