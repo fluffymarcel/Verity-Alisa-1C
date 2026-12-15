@@ -30,4 +30,12 @@ $reply = $conn.GetType().InvokeMember('VerityBridge_SendMessage',
 ```
 PowerShell late binding (`$obj.bridge`) returns blank on 1C COM structures; use `InvokeMember(..., GetProperty, ...)`. `'For'` loops in ExternalConnectionModule fail initialization on this platform; use `'While'`.
 
-`Invoke-VerityComTests.ps1` writes `reports/runtime-verification/stage0452/com_results.json` with separate PASS/FAIL/BLOCKED groups: COM object, connection, Ping, Core delegation, SendMessage, GetHistory, GetState, SaySomething, ResetSession, persistence across reconnect and new process, session isolation (BLOCKED - single global CommonSettingsStorage key), error handling, Russian/Ukrainian dialogue, and GUI chat (BLOCKED/FAIL, unchanged). `Invoke-VerityAllTests.ps1` aggregates BSL-core, native GUI and COM results into `aggregate_results.json`; exits non-zero only on FAIL.
+`Invoke-VerityComTests.ps1` writes `reports/runtime-verification/stage046/com_results.json` with separate PASS/FAIL/BLOCKED groups: COM object, connection, Ping, Core delegation, legacy SendMessage/GetHistory/GetState/SaySomething/ResetSession, persistence, two-conversation isolation, reset isolation, migration status, error handling, extended RU/UK/Surzhyk/Unicode dialogue, expression mapping, user isolation (BLOCKED - no second authorized account), and GUI chat (BLOCKED/FAIL, unchanged).
+
+`Invoke-VerityAllTests.ps1` aggregates BSL-core, native GUI and COM results into `aggregate_results.json`; exits non-zero only on FAIL. Stage 046 result: 35 PASS, 2 FAIL (GUI), 2 BLOCKED (multi-user, GUI). Session-aware calls:
+```
+$id = $conn.VerityBridge_NewConversation()          # ConversationId=vc-N|Error=
+$r  = $conn.VerityBridge_SendMessageTo($id, 'Привет, Верити!')
+$h  = $conn.VerityBridge_GetHistoryFor($id)
+```
+Use `InvokeMember` exactly as in the harness; never direct common-module property access, late-bound property reads or `For` loops in the facade.

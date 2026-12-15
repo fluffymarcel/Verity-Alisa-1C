@@ -63,3 +63,10 @@ Stage 045.2 - native COM bridge:
 - COM invocation: `New-Object -ComObject V83.COMConnector`, then `$c.Connect('File="<path>";')`; call facade exports via `InvokeMember($name, [System.Reflection.BindingFlags]::InvokeMethod, $null, $conn, @())`.
 - PowerShell `$obj.Property` late binding returns blank on 1C COM structures; use `InvokeMember(..., GetProperty, ...)` or the method-call form.
 - Run `powershell -ExecutionPolicy Bypass -File tests\native\Invoke-VerityComTests.ps1` (writes `reports/runtime-verification/stage0452/com_results.json`); run `tests\native\Invoke-VerityAllTests.ps1` for the aggregate report (PASS/FAIL/BLOCKED; exits 1 on FAIL, GUI chat failures retained).
+
+Stage 046 - session isolation and final private deployment:
+- `VerityConversationCore` uses `SystemSettingsStorage` (per authenticated 1C user). Conversation IDs are generated internally (`vc-<counter>`) and validated against the user's registry before any read/write; caller-supplied IDs cannot address arbitrary keys. `Array.Delete` takes ONE argument on 8.3.27.1859; trim bounded history with a `While` loop.
+- Session-aware bridge exports: `VerityBridge_NewConversation`, `ListConversations`, `RestoreConversation`, `SendMessageTo`, `GetHistoryFor`, `GetStateFor`, `SaySomethingTo`, `ResetConversation`, `MigrationStatus`. Legacy exports operate on the active conversation for GUI compatibility.
+- `String(Boolean)` is locale-dependent in BSL; the facade emits explicit `true`/`false` strings.
+- Harness: `powershell -ExecutionPolicy Bypass -File tests\native\Invoke-VerityComTests.ps1 -OutDir ..\reports\runtime-verification\stage046`. Aggregate: `Invoke-VerityAllTests.ps1`.
+- Installer sources are tracked in `tools/install/` (`Install.ps1`, `Uninstall.ps1`, `README.md`) and copied into the private bundle; `.private-build/` stays git-ignored. Test idempotency only with disposable `-InstallDir`/`-InfobaseDir` and `-SkipShortcut`.

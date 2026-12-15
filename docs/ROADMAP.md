@@ -51,10 +51,20 @@ Initial ProgID investigation used wrong names; no execution path found at the ti
 
 A narrow `ExternalConnectionModule` facade delegates to the existing `VerityConversationCore` and returns delimited strings over COM. Verified through `V83.COMConnector`: Ping identity and Core delegation, SendMessage/GetHistory/GetState/SaySomething/ResetSession, six consecutive Russian/Ukrainian messages, input validation, and history persistence across same connection, new connection and new process. GUI chat automation remains a separate FAIL category. Session isolation is BLOCKED because the production Core uses one global `CommonSettingsStorage` key.
 
-## Planned
+## Current - Stage 046 (final private bundle, session isolation and deployment acceptance)
 
-**Stage 046 — Final Private Production Bundle** — only after real execution and reliability results are accepted: verify minimum stock components, separate runtime from development, preserve full recovery source, complete clean-machine installation and license activation, final private acceptance. NOT complete.
+Implemented: per-user conversation isolation in `VerityConversationCore` using `SystemSettingsStorage` (per authenticated 1C user), internally generated validated conversation IDs, active-session restore, safe legacy migration (legacy data preserved, never reassigned), and session-aware exports through the `ExternalConnectionModule` facade. Hardened tracked installer/uninstaller sources in `tools/install/` with idempotency and user-data preservation.
 
-## Known blockers
+Acceptance statuses (see `reports/runtime-verification/stage046/aggregate_results.json`):
+- Production BSL execution: **PASS** (35 aggregate PASS).
+- Russian/Ukrainian/Surzhyk dialogue and extended inputs: **PASS**.
+- Same-user conversation isolation and reset isolation: **PASS**.
+- Cross-connection and cross-process persistence: **PASS**.
+- Migration safety: **PASS** (legacy preserved, ownership ambiguity never assigned).
+- Native GUI startup, mascot and expression resources: **PASS**.
+- GUI text interaction: **FAIL** (unchanged UIA/clipboard limitation).
+- Multi-user isolation: **BLOCKED** (no second authorized account; storage is per-user by platform design, never simulated).
+- Clean-machine install/uninstall: **BLOCKED** (no usable isolated environment: Windows Sandbox absent, Hyper-V query denied, one inaccessible VirtualBox VM).
+- License activation: **BLOCKED** (owner action required; no credentials bundled).
 
-GUI chat text injection/visual update still fails; session-scoped persistence is not implemented; clean-machine installation and real license activation remain unverified. No public release.
+Final private bundle: `.private-build\VERITY-ALISA-1C-Offline-v0.1-stage046-final-private.zip` (local, git-ignored). Stage 046 is **not** fully accepted while deployment/licensing gates remain blocked. No public release.
