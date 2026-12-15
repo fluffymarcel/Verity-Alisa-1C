@@ -56,3 +56,10 @@ Stage 044: tests\native\Verify-BslCore.ps1 validates the separated BSL engine an
 Stage 045: no supported non-GUI BSL execution mechanism available (COMConnector absent, no /Execute option); see tests/native/README.md.
 
 Stage 045.1: V83.COMConnector is registered to the stock 8.3.27.1859 comcntr.dll; connection works, but exported common modules are not exposed through the connection object here.
+
+Stage 045.2 - native COM bridge:
+- Create narrow facade in `src/1c/Ext/ExternalConnectionModule.bsl`; register `<ExternalConnectionModule/>` in `src/1c/Configuration.xml`; load, CheckConfig and UpdateDBCfg all exit 0.
+- 'For' loops in ExternalConnectionModule fail module initialization on 8.3.27.1859; use 'While' loops instead.
+- COM invocation: `New-Object -ComObject V83.COMConnector`, then `$c.Connect('File="<path>";')`; call facade exports via `InvokeMember($name, [System.Reflection.BindingFlags]::InvokeMethod, $null, $conn, @())`.
+- PowerShell `$obj.Property` late binding returns blank on 1C COM structures; use `InvokeMember(..., GetProperty, ...)` or the method-call form.
+- Run `powershell -ExecutionPolicy Bypass -File tests\native\Invoke-VerityComTests.ps1` (writes `reports/runtime-verification/stage0452/com_results.json`); run `tests\native\Invoke-VerityAllTests.ps1` for the aggregate report (PASS/FAIL/BLOCKED; exits 1 on FAIL, GUI chat failures retained).

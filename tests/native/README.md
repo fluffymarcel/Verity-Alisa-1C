@@ -13,7 +13,21 @@ powershell -ExecutionPolicy Bypass -File tests\native\Export-TestResults.ps1
 ```
 Verifies the real `1cv8c.exe` process, platform version, VERITY window, foreground PID, UI controls and expression resources. Writes `results.json`. GUI chat submission remains blocked (reported as FAIL, not hidden).
 
-## Stage 045 limitation
-COMConnector ProgIDs are not registered and `1cv8.exe` exposes no `/Execute` option. No supported mechanism was found to execute the production BSL core without GUI input, so persistence across restarts and real BSL dialogue execution remain **unverified**. Static structure verification is not execution evidence.
+## Stage 045 limitation (superseded by 045.1/045.2)
+Initial ProgID investigation was wrong; `V83.COMConnector` is in fact registered to the stock 8.3.27.1859 comcntr.dll. `1cv8.exe` exposes no `/Execute` option.
 
-COM diagnostics: powershell -ExecutionPolicy Bypass -File tests\native\Invoke-VerityComTests.ps1 (writes com_results.json). Registration and connection PASS; module export access BLOCKED.
+## Stage 045.2 - production BSL over ExternalConnectionModule
+
+Direct `$conn.VerityConversationCore` returns null: exported common modules are not surfaced as connection-object properties. The documented COM entry point is the configuration's **ExternalConnectionModule**, whose exported functions are callable on the connection object. The facade in `src/1c/Ext/ExternalConnectionModule.bsl` delegates every dialogue operation to `VerityConversationCore` and returns delimited strings (no second engine, no arbitrary code, no shell/filesystem).
+
+COM syntax that works:
+```
+$c = New-Object -ComObject V83.COMConnector
+$conn = $c.Connect('File="C:\...\verity-com-test";')
+$ping = $conn.VerityBridge_Ping()
+$reply = $conn.GetType().InvokeMember('VerityBridge_SendMessage',
+   [System.Reflection.BindingFlags]::InvokeMethod, $null, $conn, @('Привет, Верити!'))
+```
+PowerShell late binding (`$obj.bridge`) returns blank on 1C COM structures; use `InvokeMember(..., GetProperty, ...)`. `'For'` loops in ExternalConnectionModule fail initialization on this platform; use `'While'`.
+
+`Invoke-VerityComTests.ps1` writes `reports/runtime-verification/stage0452/com_results.json` with separate PASS/FAIL/BLOCKED groups: COM object, connection, Ping, Core delegation, SendMessage, GetHistory, GetState, SaySomething, ResetSession, persistence across reconnect and new process, session isolation (BLOCKED - single global CommonSettingsStorage key), error handling, Russian/Ukrainian dialogue, and GUI chat (BLOCKED/FAIL, unchanged). `Invoke-VerityAllTests.ps1` aggregates BSL-core, native GUI and COM results into `aggregate_results.json`; exits non-zero only on FAIL.

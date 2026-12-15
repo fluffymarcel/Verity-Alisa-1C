@@ -39,22 +39,22 @@ Mascot verified in real 1C client; multiple native input mechanisms tested and f
 
 Conversation logic separated into VerityConversationCore with CommonSettingsStorage persistence; form wired to the core; static checks pass. Durable persistence across restart was NOT verified at that stage.
 
-## Current - Stage 045 (BSL integration testing and deployment acceptance)
+## Completed - Stage 045 (COMConnector investigation)
 
-COMConnector and /Execute unavailable; no supported non-GUI BSL execution path found. Static and native-startup tests retained; GUI failures remain visible. Clean-machine acceptance blocked.
+Initial ProgID investigation used wrong names; no execution path found at the time. Static and native-startup tests retained; GUI failures remained visible.
+
+## Completed - Stage 045.1 (COMConnector recovery)
+
+`V83.COMConnector` was already registered to the genuine stock 8.3.27.1859 `comcntr.dll`. Object creation and connection to an isolated disposable infobase pass. Direct access to a common module as a connection-object property returns null and is not the documented entry point; no fabricated execution was reported.
+
+## Completed - Stage 045.2 (ExternalConnectionModule facade and production BSL execution)
+
+A narrow `ExternalConnectionModule` facade delegates to the existing `VerityConversationCore` and returns delimited strings over COM. Verified through `V83.COMConnector`: Ping identity and Core delegation, SendMessage/GetHistory/GetState/SaySomething/ResetSession, six consecutive Russian/Ukrainian messages, input validation, and history persistence across same connection, new connection and new process. GUI chat automation remains a separate FAIL category. Session isolation is BLOCKED because the production Core uses one global `CommonSettingsStorage` key.
 
 ## Planned
 
-**Stage 046 - Final Private Production Bundle** — verify minimum stock components; separate runtime from development; preserve full recovery source.
-
-**Stage 043 — VERITY Character Experience** — finalize native presentation, complete expression/state mapping, reliable animations only if supported, user preferences.
-
-**Stage 044 — Local Persistence and Runtime Reliability** — conversation persistence, restoration, migrations, error handling, backup/recovery.
-
-**Stage 045 — Deployment Acceptance** — isolated Windows install/reinstall/uninstall, platform detection, licensing procedure, manual acceptance.
-
-**Stage 046 — Private Production Bundle** — final offline ZIP, integrity verification, installation and recovery docs, final private acceptance.
+**Stage 046 — Final Private Production Bundle** — only after real execution and reliability results are accepted: verify minimum stock components, separate runtime from development, preserve full recovery source, complete clean-machine installation and license activation, final private acceptance. NOT complete.
 
 ## Known blockers
 
-Manual chat interaction, Russian/Ukrainian reply verification, expression switching, session reset, clean-machine installation and real license activation remain unverified. No public release.
+GUI chat text injection/visual update still fails; session-scoped persistence is not implemented; clean-machine installation and real license activation remain unverified. No public release.
