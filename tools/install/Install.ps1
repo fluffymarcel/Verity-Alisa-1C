@@ -58,8 +58,17 @@ if (Test-Path $InstallDir) {
   Log 'Fresh installation (no previous VERITY directory)'
 }
 [System.IO.Directory]::CreateDirectory($InstallDir)|Out-Null
-Copy-Item "$root\Configuration\src\1c" "$InstallDir\src\1c" -Recurse -Force
-Copy-Item "$root\Assets\verity_expressions" "$InstallDir\Assets\verity_expressions" -Recurse -Force
+$configSrc = "$root\..\..\src\1c"
+if (-not (Test-Path $configSrc)) { $configSrc = "$root\Configuration\src\1c" }
+Copy-Item $configSrc "$InstallDir\src\1c" -Recurse -Force
+$assetsSrc = "$root\..\..\Assets\verity_expressions"
+if (-not (Test-Path $assetsSrc)) { $assetsSrc = "$root\Assets\verity_expressions" }
+if (-not (Test-Path $assetsSrc)) { $assetsSrc = "$root\..\Assets\verity_expressions" }
+[System.IO.Directory]::CreateDirectory("$InstallDir\Assets\verity_expressions") | Out-Null
+Copy-Item "$assetsSrc\*" "$InstallDir\Assets\verity_expressions" -Recurse -Force
+if (-not (Test-Path "$InstallDir\Assets\verity_expressions\verity.ico")) {
+  Copy-Item "$root\..\..\apps\desktop\icons\icon.ico" "$InstallDir\Assets\verity_expressions\verity.ico" -Force
+}
 Assert (Test-Path "$InstallDir\Assets\verity_expressions\verity.ico") 'Shortcut icon missing after deployment'
 $pictureOk = Test-Path "$InstallDir\src\1c\CommonPictures\VerityMascot\Ext\Picture\Picture.png"
 foreach($n in @('Idle','Happy','Smug','Confused','Suspicious','Offended','EvilGrin','Wholesome','Sleepy','Chaos','Genius','Shocked')){
