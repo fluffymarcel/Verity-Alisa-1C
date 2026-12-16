@@ -33,6 +33,7 @@ public class TN { public delegate bool EP(IntPtr h,IntPtr l);
 Add-Type -TypeDefinition $code
 $results=New-Object System.Collections.Generic.List[string]
 function Check($name,$ok,$detail){ $results.Add("$name | $(if($ok){'PASS'}else{'FAIL'}) | $detail") }
+function CheckStatus($name,$status,$detail){ $results.Add("$name | $status | $detail") }
 
 $vi=(Get-Item $ThinClient).VersionInfo.FileVersion
 Check 'platform_version' ($vi -like '8.3.27.*') $vi
@@ -47,18 +48,30 @@ $q=Get-Process -Id $p.Id -ErrorAction SilentlyContinue
 Check 'client_window' ($q -ne $null -and $q.MainWindowTitle -like '*VERITY*') ([string]$q.MainWindowTitle)
 Check 'foreground_pid' ([TN]::FgPid() -eq $target) ("fg=" + [TN]::FgPid() + " target=" + $target)
 $r=[TN]::R($best);$w=$r.Right-$r.Left;$h=$r.Bottom-$r.Top
-$bmp=New-Object System.Drawing.Bitmap($w,$h);$g=[System.Drawing.Graphics]::FromImage($bmp)
-$g.CopyFromScreen($r.Left,$r.Top,0,0,(New-Object System.Drawing.Size($w,$h)))
-$bmp.Save((Join-Path $OutDir 'native_startup.png'),[System.Drawing.Imaging.ImageFormat]::Png)
-$g.Dispose();$bmp.Dispose()
+if([TN]::FgPid() -eq $target){
+ $bmp=New-Object System.Drawing.Bitmap($w,$h);$g=[System.Drawing.Graphics]::FromImage($bmp)
+ $g.CopyFromScreen($r.Left,$r.Top,0,0,(New-Object System.Drawing.Size($w,$h)))
+ $bmp.Save((Join-Path $OutDir 'native_startup.png'),[System.Drawing.Imaging.ImageFormat]::Png)
+ $g.Dispose();$bmp.Dispose()
+ CheckStatus 'visual_capture' 'PASS' ("native_startup.png ${w}x${h}")
+} else {
+ Remove-Item (Join-Path $OutDir 'native_startup.png') -ErrorAction SilentlyContinue
+ CheckStatus 'visual_capture' 'BLOCKED' '1C window could not be brought to foreground; a screen copy would capture another application'
+}
 
 $root=[System.Windows.Automation.AutomationElement]::RootElement
 $cond=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ProcessIdProperty,[int]$target)
 $el=$root.FindFirst([System.Windows.Automation.TreeScope]::Subtree,$cond)
 $all=if($el){$el.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)}else{$null}
-function FindEl($name){foreach($e in $all){if($e.Current.Name -eq $name){return $e}}return $null}
+function FindEl($name){foreach($e in $all){if($e.Current.Name -eq $name -or $e.Current.Name -eq ($name + ':')){return $e}}return $null}
 $in=FindEl 'Your message:';$send=FindEl 'Send';$say=FindEl 'Скажи ещё что-нибудь';$hist=FindEl 'History:'
 Check 'ui_controls' ($in -and $send -and $say -and $hist) "input=$($in -ne $null) send=$($send -ne $null) say=$($say -ne $null) history=$($hist -ne $null)"
+$nav=@('Saved conversations','Conversation number','Open','Delete','Refresh list')
+$navOk=0;foreach($n in $nav){if(FindEl $n){$navOk++}}
+Check 'history_navigation_controls' ($navOk -eq $nav.Count) "$navOk/$($nav.Count) history navigation controls visible in UIA"
+$pref=@('Show VERITY mascot','Reply language (Auto or Russian)','Show timestamps in history','Show character status')
+$prefOk=0;foreach($n in $pref){if(FindEl $n){$prefOk++}}
+Check 'preference_controls' ($prefOk -eq $pref.Count) "$prefOk/$($pref.Count) persisted preference controls visible in UIA"
 $msgs=@('Привет, Верити!','Я тобі довіряю','А чому?','Ты сегодня какая-то подозрительно милая','И что ты собираешься делать дальше?')
 $sent=0
 foreach($m in $msgs){

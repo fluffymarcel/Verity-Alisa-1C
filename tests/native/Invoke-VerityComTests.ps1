@@ -41,7 +41,26 @@ function Parse-History {
         }
         $list.Add($d)
     }
-    return $list.ToArray()
+    # Comma keeps a one-element result an array instead of unrolling to a hashtable.
+    return ,$list.ToArray()
+}
+function Parse-Detailed {
+    param([string]$Text)
+    $list = New-Object System.Collections.Generic.List[object]
+    foreach ($rec in ($Text -split '~')) {
+        if ([string]::IsNullOrWhiteSpace($rec)) { continue }
+        $d = @{}
+        foreach ($field in ($rec -split ';')) {
+            $i = $field.IndexOf('=')
+            if ($i -gt 0) {
+                $v = $field.Substring($i+1).Replace('%3B',';').Replace('%7E','~').Replace('%7C','|')
+                $d[$field.Substring(0,$i)] = $v
+            }
+        }
+        $list.Add($d)
+    }
+    # Comma keeps a one-element result an array instead of unrolling to a hashtable.
+    return ,$list.ToArray()
 }
 
 $dll = "D:\Windows-Lib\1C\install\8.3.27.1859\bin\comcntr.dll"
@@ -88,10 +107,11 @@ try {
                 Add-Test 'get_state' 'PASS' 'state read through Core' $st
             } catch { Add-Test 'get_state' 'FAIL' $_.Exception.Message $null }
             try {
+                [void](B $conn 'VerityBridge_ResetSession' @())
                 $before = (Parse-History (B $conn 'VerityBridge_GetHistory' @())).Count
                 $say = Parse-KV (B $conn 'VerityBridge_SaySomething' @())
                 $after = (Parse-History (B $conn 'VerityBridge_GetHistory' @())).Count
-                Add-Test 'say_something' $(if($after -eq $before+1 -and $say['Reply'] -ne ''){'PASS'}else{'FAIL'}) 'SaySomething appended one entry' @{ before=$before; after=$after }
+                Add-Test 'say_something' $(if($before -eq 0 -and $after -eq 1 -and $say['Reply'] -ne ''){'PASS'}else{'FAIL'}) 'SaySomething appended one entry to a clean conversation' @{ before=$before; after=$after }
             } catch { Add-Test 'say_something' 'FAIL' $_.Exception.Message $null }
             try {
                 [void](B $conn 'VerityBridge_ResetSession' @())
@@ -213,6 +233,154 @@ try {
                 }
                 Add-Test 'expression_mapping' $(if($missing.Count -eq 0 -and $unmapped.Count -eq 0){'PASS'}else{'FAIL'}) 'BSL-selected expressions map to the 12 expression resources; GUI picture update tested separately' @{ pictures=$names.Count; missing=$missing; unmapped=$unmapped; mascotPresent=(Test-Path 'D:\Windows-Lib\1C\Verity_alisa\src\1c\CommonPictures\VerityMascot\Ext\Picture\Picture.png') }
             } catch { Add-Test 'expression_mapping' 'FAIL' $_.Exception.Message $null }
+
+            # ---------------- Stage 049: persistent character preferences ----------------
+            $pref0 = @{}
+            try {
+                $pref0 = Parse-KV (B $conn 'VerityBridge_LoadPreferences' @())
+                $ok = ($pref0.ContainsKey('ThemeMode') -and $pref0['ThemeMode'] -in @('Brainrot','Balanced','Calm') -and
+                       $pref0['LanguageMode'] -in @('Auto','Russian') -and
+                       $pref0['CharacterVisibility'] -in @('true','false') -and
+                       $pref0['ShowTimestamps'] -in @('true','false') -and
+                       $pref0['ShowStatus'] -in @('true','false'))
+                Add-Test 'preferences_defaults' $(if($ok){'PASS'}else{'FAIL'}) 'preference set readable with validated values' $pref0
+            } catch { Add-Test 'preferences_defaults' 'FAIL' $_.Exception.Message $null }
+
+            try {
+                $p1 = Parse-KV (B $conn 'VerityBridge_SavePreferences' @('Balanced',$false,$false,'Russian',$false,$false))
+                $ok = ($p1['ThemeMode'] -eq 'Balanced' -and $p1['ReducedMotion'] -eq 'false' -and
+                       $p1['CharacterVisibility'] -eq 'false' -and $p1['LanguageMode'] -eq 'Russian' -and
+                       $p1['ShowTimestamps'] -eq 'false' -and $p1['ShowStatus'] -eq 'false')
+                Add-Test 'preferences_save_restore' $(if($ok){'PASS'}else{'FAIL'}) 'save returns normalized stored values' $p1
+            } catch { Add-Test 'preferences_save_restore' 'FAIL' $_.Exception.Message $null }
+
+            try {
+                [void][System.Runtime.InteropServices.Marshal]::ReleaseComObject($conn); $conn = $null
+                [System.GC]::Collect(); [System.GC]::WaitForPendingFinalizers()
+                $conn = $connector.Connect('File="' + $TestBase + '";')
+                $p1r = Parse-KV (B $conn 'VerityBridge_LoadPreferences' @())
+                $ok = ($p1r['ThemeMode'] -eq 'Balanced' -and $p1r['CharacterVisibility'] -eq 'false' -and $p1r['LanguageMode'] -eq 'Russian')
+                Add-Test 'preferences_persistence_reconnect' $(if($ok){'PASS'}else{'FAIL'}) 'preferences survive a new COM connection' $p1r
+            } catch {
+                Add-Test 'preferences_persistence_reconnect' 'FAIL' $_.Exception.Message $null
+                if($null -eq $conn){try{$conn=$connector.Connect('File="' + $TestBase + '";')}catch{}}
+            }
+
+            try {
+                $p2 = Parse-KV (B $conn 'VerityBridge_SavePreferences' @('Hacker','yes','yes','Ukrainian','no','no'))
+                $ok = ($p2['ThemeMode'] -eq 'Brainrot' -and $p2['ReducedMotion'] -eq 'true' -and
+                       $p2['CharacterVisibility'] -eq 'true' -and $p2['LanguageMode'] -eq 'Auto' -and
+                       $p2['ShowTimestamps'] -eq 'false' -and $p2['ShowStatus'] -eq 'false')
+                Add-Test 'preferences_invalid_values' $(if($ok){'PASS'}else{'FAIL'}) 'unknown theme/language rejected; booleans coerced; no fake Ukrainian mode' $p2
+            } catch { Add-Test 'preferences_invalid_values' 'FAIL' $_.Exception.Message $null }
+
+            # ---------------- Stage 049: conversation history metadata ----------------
+            $idH1 = $null; $idH2 = $null
+            try {
+                $idH1 = (Parse-KV (B $conn 'VerityBridge_NewConversation' @()))['ConversationId']
+                $det0 = Parse-Detailed (B $conn 'VerityBridge_ListConversationsDetailed' @())
+                $rec0 = @($det0 | Where-Object { $_.id -eq $idH1 })[0]
+                $ok = ($rec0 -ne $null -and $rec0['title'] -eq 'Нова розмова' -and $rec0['count'] -eq '0' -and $rec0['active'] -eq 'true' -and $rec0['created'] -ne '')
+                Add-Test 'conversation_title_fallback' $(if($ok){'PASS'}else{'FAIL'}) 'empty conversation has fallback title, zero count, created timestamp' $rec0
+            } catch { Add-Test 'conversation_title_fallback' 'FAIL' $_.Exception.Message $null }
+
+            try {
+                $titleSource = 'Заголовок разговора для проверки ' + ('ж' * 80)
+                [void](B $conn 'VerityBridge_SendMessageTo' @($idH1,$titleSource))
+                $det1 = Parse-Detailed (B $conn 'VerityBridge_ListConversationsDetailed' @())
+                $rec1 = @($det1 | Where-Object { $_.id -eq $idH1 })[0]
+                $ok = ($rec1 -ne $null -and $rec1['title'].Length -le 63 -and $rec1['title'].StartsWith('Заголовок разговора') -and [int]$rec1['count'] -eq 2 -and $rec1['updated'] -ne '')
+                Add-Test 'conversation_title_derived' $(if($ok){'PASS'}else{'FAIL'}) 'title derived from first user message, truncated, 2 stored entries' $rec1
+            } catch { Add-Test 'conversation_title_derived' 'FAIL' $_.Exception.Message $null }
+
+            try {
+                [void](B $conn 'VerityBridge_RestoreConversation' @($idH1))
+                $det2 = Parse-Detailed (B $conn 'VerityBridge_ListConversationsDetailed' @())
+                $actives = @($det2 | Where-Object { $_.active -eq 'true' })
+                $recA = @($det2 | Where-Object { $_.id -eq $idH1 })[0]
+                $ok = ($actives.Count -eq 1 -and $recA['active'] -eq 'true')
+                Add-Test 'conversation_listing_active' $(if($ok){'PASS'}else{'FAIL'}) 'exactly one active conversation marker after restore' @{ active=$actives.Count; total=@($det2).Count }
+            } catch { Add-Test 'conversation_listing_active' 'FAIL' $_.Exception.Message $null }
+
+            try {
+                $hBefore = (Parse-History (B $conn 'VerityBridge_GetHistoryFor' @($idH1))).Count
+                $cont = Parse-KV (B $conn 'VerityBridge_SendMessageTo' @($idH1,'Продолжаем этот разговор'))
+                $hAfter = (Parse-History (B $conn 'VerityBridge_GetHistoryFor' @($idH1))).Count
+                $ok = ($cont['Error'] -eq '' -and $hAfter -eq $hBefore + 2)
+                Add-Test 'conversation_open_continue' $(if($ok){'PASS'}else{'FAIL'}) 'restored conversation continues and appends 2 entries' @{ before=$hBefore; after=$hAfter }
+            } catch { Add-Test 'conversation_open_continue' 'FAIL' $_.Exception.Message $null }
+
+            try {
+                $idH2 = (Parse-KV (B $conn 'VerityBridge_NewConversation' @()))['ConversationId']
+                $markerH2 = 'marker-H2-' + [guid]::NewGuid().ToString('N')
+                [void](B $conn 'VerityBridge_SendMessageTo' @($idH2,$markerH2))
+                $del = Parse-KV (B $conn 'VerityBridge_DeleteConversation' @($idH1))
+                $h1 = B $conn 'VerityBridge_GetHistoryFor' @($idH1)
+                $h2 = B $conn 'VerityBridge_GetHistoryFor' @($idH2)
+                $det3 = Parse-Detailed (B $conn 'VerityBridge_ListConversationsDetailed' @())
+                $ok = ($del['Deleted'] -eq 'true' -and $del['Error'] -eq '' -and
+                       [string]::IsNullOrWhiteSpace($h1) -and
+                       $h2.Contains($markerH2) -and
+                       -not ($det3 | Where-Object { $_.id -eq $idH1 }) -and
+                       ($det3 | Where-Object { $_.id -eq $idH2 }))
+                Add-Test 'conversation_delete' $(if($ok){'PASS'}else{'FAIL'}) 'targeted deletion clears only the selected conversation' @{ deleted=$del['Deleted']; h1Empty=[string]::IsNullOrWhiteSpace($h1); unrelatedIntact=$h2.Contains($markerH2) }
+            } catch { Add-Test 'conversation_delete' 'FAIL' $_.Exception.Message $null }
+
+            try {
+                $baddel = Parse-KV (B $conn 'VerityBridge_DeleteConversation' @('vc-99999999'))
+                $ok = ($baddel['Deleted'] -eq 'false' -and $baddel['Error'] -eq 'InvalidConversationId')
+                Add-Test 'conversation_delete_invalid' $(if($ok){'PASS'}else{'FAIL'}) 'unregistered ID cannot be deleted' $baddel
+            } catch { Add-Test 'conversation_delete_invalid' 'FAIL' $_.Exception.Message $null }
+
+            try {
+                [void](B $conn 'VerityBridge_RestoreConversation' @($idH2))
+                $delActive = Parse-KV (B $conn 'VerityBridge_DeleteConversation' @($idH2))
+                $newActive = $delActive['NewActiveId']
+                $ok = ($delActive['Deleted'] -eq 'true' -and -not [string]::IsNullOrWhiteSpace($newActive))
+                if ($ok) {
+                    $stNew = Parse-KV (B $conn 'VerityBridge_GetStateFor' @($newActive))
+                    $ok = ($stNew['Error'] -eq '' -and $stNew['Mood'] -ne '')
+                }
+                Add-Test 'conversation_delete_active_switch' $(if($ok){'PASS'}else{'FAIL'}) 'deleting the active conversation selects a valid active replacement' @{ newActive=$newActive }
+            } catch { Add-Test 'conversation_delete_active_switch' 'FAIL' $_.Exception.Message $null }
+
+            # ---------------- Stage 049: character state ----------------
+            try {
+                $idE = (Parse-KV (B $conn 'VerityBridge_NewConversation' @()))['ConversationId']
+                $stE = Parse-KV (B $conn 'VerityBridge_GetStateFor' @($idE))
+                $ok = ($stE['Mood'] -eq 'Idle' -and $stE['Expression'] -eq 'Idle' -and $stE['Error'] -eq '')
+                Add-Test 'expression_default_state' $(if($ok){'PASS'}else{'FAIL'}) 'new conversation starts Idle/Idle' $stE
+            } catch { Add-Test 'expression_default_state' 'FAIL' $_.Exception.Message $null }
+
+            try {
+                $sentE = Parse-KV (B $conn 'VerityBridge_SendMessageTo' @($idE,'Ты сегодня очень милая'))
+                $stE2 = Parse-KV (B $conn 'VerityBridge_GetStateFor' @($idE))
+                $ok = ($sentE['Reply'] -ne '' -and $stE2['Expression'] -eq $sentE['Expression'] -and $stE2['Mood'] -eq $sentE['Mood'] -and $stE2['Expression'] -ne '')
+                Add-Test 'expression_state_restored' $(if($ok){'PASS'}else{'FAIL'}) 'stored state matches the generated reply after send' @{ mood=$stE2['Mood']; expression=$stE2['Expression'] }
+            } catch { Add-Test 'expression_state_restored' 'FAIL' $_.Exception.Message $null }
+
+            # ---------------- Stage 049: language preference behaviour ----------------
+            try {
+                [void](B $conn 'VerityBridge_SavePreferences' @('Brainrot',$false,$true,'Russian',$true,$true))
+                $tags = @('Bro','No cap','Sigma mode','NPC energy','Rizz','Skibidi','Actually','Whatever','Trust me','Okay')
+                $violations = @()
+                for ($i = 1; $i -le 14; $i++) {
+                    $lr = Parse-KV (B $conn 'VerityBridge_SendMessageTo' @($idE,'Расскажи что-нибудь про ауру и калькулятор'))
+                    foreach ($tg in $tags) { if ($lr['Reply'] -like ('*' + $tg + '*')) { $violations += $tg } }
+                }
+                for ($i = 1; $i -le 6; $i++) {
+                    $sp = Parse-KV (B $conn 'VerityBridge_SaySomethingTo' @($idE))
+                    foreach ($tg in $tags) { if ($sp['Reply'] -like ('*' + $tg + '*')) { $violations += $tg } }
+                }
+                Add-Test 'language_mode_russian' $(if($violations.Count -eq 0){'PASS'}else{'FAIL'}) 'Russian mode produces no English slang tags across 14 replies and 6 spontaneous phrases' @{ violations=@($violations | Sort-Object -Unique) }
+            } catch { Add-Test 'language_mode_russian' 'FAIL' $_.Exception.Message $null }
+
+            try {
+                $rest = Parse-KV (B $conn 'VerityBridge_SavePreferences' @($pref0['ThemeMode'],($pref0['ReducedMotion'] -eq 'true'),($pref0['CharacterVisibility'] -eq 'true'),$pref0['LanguageMode'],($pref0['ShowTimestamps'] -eq 'true'),($pref0['ShowStatus'] -eq 'true')))
+                $ok = ($rest['ThemeMode'] -eq $pref0['ThemeMode'] -and $rest['LanguageMode'] -eq $pref0['LanguageMode'] -and
+                       $rest['CharacterVisibility'] -eq $pref0['CharacterVisibility'] -and $rest['ShowTimestamps'] -eq $pref0['ShowTimestamps'])
+                Add-Test 'preferences_restored_after_tests' $(if($ok){'PASS'}else{'FAIL'}) 'original preferences restored after the suite' $rest
+            } catch { Add-Test 'preferences_restored_after_tests' 'FAIL' $_.Exception.Message $null }
         }
     }
     Add-Test 'gui_chat_automation' 'BLOCKED' 'UIA/SendInput/clipboard text injection still fails; COM BSL PASS is not GUI PASS.' $null
