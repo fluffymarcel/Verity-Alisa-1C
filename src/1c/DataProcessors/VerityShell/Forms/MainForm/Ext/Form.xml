@@ -11,6 +11,7 @@
 	</AutoCommandBar>
 	<Events>
 		<Event name="OnCreateAtServer">OnCreateAtServer</Event>
+		<Event name="OnOpen">OnOpen</Event>
 	</Events>
 	<ChildItems>
 		<UsualGroup name="HeaderGroup" id="1">
@@ -26,20 +27,29 @@
 			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="HeaderGroupExtendedTooltip" id="24"/>
 			<ChildItems>
-				<PictureDecoration name="MascotPicture" id="3">
-					<ToolTip>
-						<v8:item>
-							<v8:lang>en</v8:lang>
-							<v8:content>Bright-yellow spherical mascot with oval dark eyes and an oversized toothy grin</v8:content>
-						</v8:item>
-					</ToolTip>
-					<Picture>
-						<xr:Ref>CommonPicture.VerityMascot</xr:Ref>
-						<xr:LoadTransparent>false</xr:LoadTransparent>
-					</Picture>
-					<ContextMenu name="MascotPictureContextMenu" id="25"/>
-					<ExtendedTooltip name="MascotPictureExtendedTooltip" id="26"/>
-				</PictureDecoration>
+				<UsualGroup name="MascotBox" id="78">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="MascotBoxExtendedTooltip" id="79"/>
+					<ChildItems>
+						<PictureDecoration name="MascotPicture" id="3">
+							<ToolTip>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Bright-yellow spherical mascot with oval dark eyes and an oversized toothy grin</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Picture>
+								<xr:Ref>CommonPicture.VerityMascot</xr:Ref>
+								<xr:LoadTransparent>false</xr:LoadTransparent>
+							</Picture>
+							<ContextMenu name="MascotPictureContextMenu" id="25"/>
+							<ExtendedTooltip name="MascotPictureExtendedTooltip" id="26"/>
+						</PictureDecoration>
+					</ChildItems>
+				</UsualGroup>
 				<UsualGroup name="TitleGroup" id="5">
 					<Group>Vertical</Group>
 					<Behavior>Usual</Behavior>
@@ -65,9 +75,29 @@
 									<v8:content>LOCAL VERITY ENGINE - OFFLINE</v8:content>
 								</v8:item>
 							</Title>
-							<ContextMenu name="PoweredByContextMenu" id="30"/>
+							<ContextMenu name="PoweredByContextMenu" id="53"/>
 							<ExtendedTooltip name="PoweredByExtendedTooltip" id="31"/>
 						</LabelDecoration>
+						<UsualGroup name="StatusBox" id="80">
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="StatusBoxExtendedTooltip" id="81"/>
+							<ChildItems>
+								<LabelDecoration name="CharacterStatus" id="50">
+									<DataPath>CharacterStatus</DataPath>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>en</v8:lang>
+											<v8:content>Character State</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="CharacterStatusContextMenu" id="51"/>
+									<ExtendedTooltip name="CharacterStatusExtendedTooltip" id="52"/>
+								</LabelDecoration>
+							</ChildItems>
+						</UsualGroup>
 					</ChildItems>
 				</UsualGroup>
 			</ChildItems>
@@ -156,6 +186,101 @@
 					</Title>
 					<CommandName>Form.Command.NewConversation</CommandName>
 				</Button>
+				<LabelDecoration name="ErrorLabel" id="54">
+					<DataPath>LastError</DataPath>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Status message</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ErrorLabelContextMenu" id="55"/>
+					<ExtendedTooltip name="ErrorLabelExtendedTooltip" id="56"/>
+				</LabelDecoration>
+				<UsualGroup name="HistoryGroup" id="57">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Conversation History</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>WeakSeparation</Representation>
+					<ExtendedTooltip name="HistoryGroupExtendedTooltip" id="58"/>
+					<ChildItems>
+						<InputField name="ConversationList" id="59">
+							<DataPath>ConversationList</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Saved conversations</v8:content>
+								</v8:item>
+							</Title>
+							<ReadOnly>true</ReadOnly>
+							<MultiLine>true</MultiLine>
+							<Height>7</Height>
+						</InputField>
+						<InputField name="ConversationNumber" id="60">
+							<DataPath>ConversationNumber</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Conversation number</v8:content>
+								</v8:item>
+							</Title>
+						</InputField>
+						<Button name="OpenConversationButton" id="61">
+							<Title>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Open</v8:content>
+								</v8:item>
+							</Title>
+							<CommandName>Form.Command.OpenConversation</CommandName>
+						</Button>
+						<Button name="DeleteConversationButton" id="62">
+							<Title>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Delete</v8:content>
+								</v8:item>
+							</Title>
+							<CommandName>Form.Command.DeleteConversation</CommandName>
+						</Button>
+						<Button name="RefreshConversationsButton" id="63">
+							<Title>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Refresh list</v8:content>
+								</v8:item>
+							</Title>
+							<CommandName>Form.Command.RefreshConversations</CommandName>
+						</Button>
+						<Button name="DiagnosticsButton" id="64">
+							<Title>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Diagnostics</v8:content>
+								</v8:item>
+							</Title>
+							<CommandName>Form.Command.Diagnostics</CommandName>
+						</Button>
+						<InputField name="DiagnosticsInfo" id="65">
+							<DataPath>DiagnosticsInfo</DataPath>
+							<Visible>false</Visible>
+							<Title>
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>Diagnostics</v8:content>
+								</v8:item>
+							</Title>
+							<ReadOnly>true</ReadOnly>
+							<MultiLine>true</MultiLine>
+							<Height>5</Height>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
 			</ChildItems>
 		</UsualGroup>
 		<UsualGroup name="SettingsGroup" id="13">
@@ -187,7 +312,7 @@
 					<ContextMenu name="UIThemeModeContextMenu" id="33"/>
 					<ExtendedTooltip name="UIThemeModeExtendedTooltip" id="34"/>
 					<Events>
-						<Event name="OnChange">UIThemeModeOnChange</Event>
+						<Event name="OnChange">PreferencesOnChange</Event>
 					</Events>
 				</InputField>
 				<CheckBoxField name="ReducedMotion" id="18">
@@ -208,7 +333,78 @@
 					<ContextMenu name="ReducedMotionContextMenu" id="35"/>
 					<ExtendedTooltip name="ReducedMotionExtendedTooltip" id="36"/>
 					<Events>
-						<Event name="OnChange">ReducedMotionOnChange</Event>
+						<Event name="OnChange">PreferencesOnChange</Event>
+					</Events>
+				</CheckBoxField>
+				<CheckBoxField name="CharacterVisibility" id="66">
+					<DataPath>CharacterVisibility</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Show VERITY mascot</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Hides or restores the mascot picture; dialogue keeps working</v8:content>
+						</v8:item>
+					</ToolTip>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="CharacterVisibilityContextMenu" id="67"/>
+					<ExtendedTooltip name="CharacterVisibilityExtendedTooltip" id="68"/>
+					<Events>
+						<Event name="OnChange">PreferencesOnChange</Event>
+					</Events>
+				</CheckBoxField>
+				<InputField name="LanguageMode" id="69">
+					<DataPath>LanguageMode</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Reply language (Auto or Russian)</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Auto keeps English slang tags; Russian disables them. Ukrainian/Surzhyk are not offered because the engine does not synthesize them.</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ContextMenu name="LanguageModeContextMenu" id="70"/>
+					<ExtendedTooltip name="LanguageModeExtendedTooltip" id="71"/>
+					<Events>
+						<Event name="OnChange">PreferencesOnChange</Event>
+					</Events>
+				</InputField>
+				<CheckBoxField name="ShowTimestamps" id="72">
+					<DataPath>ShowTimestamps</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Show timestamps in history</v8:content>
+						</v8:item>
+					</Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ShowTimestampsContextMenu" id="73"/>
+					<ExtendedTooltip name="ShowTimestampsExtendedTooltip" id="74"/>
+					<Events>
+						<Event name="OnChange">PreferencesOnChange</Event>
+					</Events>
+				</CheckBoxField>
+				<CheckBoxField name="ShowStatus" id="75">
+					<DataPath>ShowStatus</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Show character status</v8:content>
+						</v8:item>
+					</Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ShowStatusContextMenu" id="76"/>
+					<ExtendedTooltip name="ShowStatusExtendedTooltip" id="77"/>
+					<Events>
+						<Event name="OnChange">PreferencesOnChange</Event>
 					</Events>
 				</CheckBoxField>
 			</ChildItems>
@@ -271,6 +467,90 @@
 			</Type>
 			<MainAttribute>true</MainAttribute>
 		</Attribute>
+		<Attribute name="CharacterVisibility" id="7">
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="LanguageMode" id="8">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>20</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ShowTimestamps" id="9">
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ShowStatus" id="10">
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="CharacterStatus" id="11">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>200</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ConversationList" id="12">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>100000</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ConversationNumber" id="13">
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="MascotExpression" id="14">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>30</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="SendBusy" id="15">
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="LastError" id="16">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>500</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="DiagnosticsInfo" id="17">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>2000</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="SendMessage" id="1">
@@ -299,6 +579,42 @@
 				</v8:item>
 			</Title>
 			<Action>NewConversationExecute</Action>
+		</Command>
+		<Command name="OpenConversation" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Open</v8:content>
+				</v8:item>
+			</Title>
+			<Action>OpenConversationExecute</Action>
+		</Command>
+		<Command name="DeleteConversation" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Delete</v8:content>
+				</v8:item>
+			</Title>
+			<Action>DeleteConversationExecute</Action>
+		</Command>
+		<Command name="RefreshConversations" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Refresh list</v8:content>
+				</v8:item>
+			</Title>
+			<Action>RefreshConversationsExecute</Action>
+		</Command>
+		<Command name="Diagnostics" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Diagnostics</v8:content>
+				</v8:item>
+			</Title>
+			<Action>DiagnosticsExecute</Action>
 		</Command>
 	</Commands>
 </Form>

@@ -5,7 +5,18 @@
 // Every clause is self-contained and grammatically complete.
 // Languages: Russian, Ukrainian, Surzhyk, English only.
 
-Function GenerateReply(UserInput, SessionState) Export
+Function GenerateReply(UserInput, SessionState, LanguageMode) Export
+
+	If LanguageMode = Undefined Then
+		LanguageMode = "Auto";
+	EndIf;
+	// Stage 049: "Russian" suppresses English slang tags. Ukrainian and Surzhyk
+	// synthesis is not implemented by this engine, so those modes are never
+	// offered as working preferences.
+	EnglishTags = True;
+	If LanguageMode = "Russian" Then
+		EnglishTags = False;
+	EndIf;
 
 	If SessionState = Undefined Then
 		SessionState = New Structure;
@@ -53,7 +64,7 @@ Function GenerateReply(UserInput, SessionState) Export
 	EndIf;
 
 	If IsBlankString(ReplyText) Then
-		ReplyText = ComposeSafe(Persona, SessionState, CleanInput);
+		ReplyText = ComposeSafe(Persona, SessionState, CleanInput, EnglishTags);
 	EndIf;
 
 	SessionState.Mood = Mood;
@@ -68,7 +79,11 @@ Function GenerateReply(UserInput, SessionState) Export
 
 EndFunction
 
-Function GetRandomPhrase(SessionState) Export
+Function GetRandomPhrase(SessionState, LanguageMode = "Auto") Export
+	EnglishTags = True;
+	If LanguageMode = "Russian" Then
+		EnglishTags = False;
+	EndIf;
 	If SessionState = Undefined Then
 		SessionState = New Structure;
 		SessionState.Insert("TurnCount", 0);
@@ -79,7 +94,7 @@ Function GetRandomPhrase(SessionState) Export
 	Personas = New Array;
 	Personas.Add("Yandere"); Personas.Add("Tsundere"); Personas.Add("Brainrot"); Personas.Add("Wholesome");
 	Persona = Personas[RandomNumber(0, Personas.Count() - 1, SessionState.TurnCount + 17)];
-	ReplyText = ComposeSafe(Persona, SessionState, "");
+	ReplyText = ComposeSafe(Persona, SessionState, "", EnglishTags);
 	Result = New Structure;
 	Result.Insert("Reply", ReplyText);
 	Result.Insert("Mood", Persona);
@@ -96,9 +111,9 @@ Function GetRandomPhrase(SessionState) Export
 EndFunction
 
 // Bounded validation: regenerate malformed output up to 3 times.
-Function ComposeSafe(Persona, SessionState, CleanInput)
+Function ComposeSafe(Persona, SessionState, CleanInput, EnglishTags)
 	For Attempt = 1 To 3 Do
-		Text = Compose(Persona, SessionState, CleanInput);
+		Text = Compose(Persona, SessionState, CleanInput, EnglishTags);
 		If IsValid(Text) Then
 			SessionState.RecentPhrases.Add(Text);
 			If SessionState.RecentPhrases.Count() > 8 Then
@@ -125,7 +140,7 @@ Function IsValid(Text)
 EndFunction
 
 // Grammar-aware composition: only complete clauses are joined.
-Function Compose(Persona, SessionState, CleanInput)
+Function Compose(Persona, SessionState, CleanInput, EnglishTags)
 
 	BaseSeed = SessionState.TurnCount * 37 + 101;
 	Ack = PickPart(GetAck(Persona, CleanInput), BaseSeed + 1);
@@ -134,7 +149,13 @@ Function Compose(Persona, SessionState, CleanInput)
 	OtherAction = PickPart(GetOtherActions(), BaseSeed + 4);
 	SelfAction = PickPart(GetSelfActions(), BaseSeed + 5);
 	Detail = PickPart(GetDetails(), BaseSeed + 6);
-	Slang = PickPart(GetSlang(), BaseSeed + 7);
+	// Russian mode replaces the English slang clause with a neutral Russian one;
+	// otherwise slang keeps leaking into skeletons 2/4/5 even when tags are off.
+	If EnglishTags Then
+		Slang = PickPart(GetSlang(), BaseSeed + 7);
+	Else
+		Slang = PickPart(GetNeutralClauses(), BaseSeed + 7);
+	EndIf;
 	Crude = PickPart(GetCrude(), BaseSeed + 8);
 	Ending = PickPart(GetEndings(Persona), BaseSeed + 9);
 
@@ -159,7 +180,7 @@ Function Compose(Persona, SessionState, CleanInput)
 		Text = Detail + ". " + Ack + " " + Other + " " + OtherAction + ". " + Ending;
 	EndIf;
 
-	If RandomNumber(1, 3, SessionState.TurnCount + 5) = 1 Then
+	If EnglishTags And RandomNumber(1, 3, SessionState.TurnCount + 5) = 1 Then
 		Text = Text + " " + PickPart(GetEnglishTags(), BaseSeed + 10);
 	EndIf;
 
@@ -243,6 +264,17 @@ Function GetSlang()
 	A = New Array;
 	A.Add("Sigma mode включён."); A.Add("No cap."); A.Add("NPC energy у конкурента.");
 	A.Add("Rizz у меня на нуле. Аура на максимуме."); A.Add("Skibidi-режим активирован.");
+	Return A;
+EndFunction
+
+// Russian-mode replacement for GetSlang(): no English words at all.
+Function GetNeutralClauses()
+	A = New Array;
+	A.Add("Сленг не в моём вкусе.");
+	A.Add("Без лишних слов.");
+	A.Add("Говорю спокойно.");
+	A.Add("Скажу прямо.");
+	A.Add("Формулирую аккуратно.");
 	Return A;
 EndFunction
 
