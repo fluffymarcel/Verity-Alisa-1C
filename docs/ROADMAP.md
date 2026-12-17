@@ -74,11 +74,18 @@ Final private bundle: `.private-build\VERITY-ALISA-1C-Offline-v0.1-stage046-fina
 Introduced `VerityConversationController` common module for shared workflow orchestration across native MainForm and COM bridge; added persistent character preferences (`VerityPreferences` in SystemSettingsStorage); added "New Conversation" navigation command; configuration validates successfully with CheckConfig 0 / UpdateDBCfg 0.
 Unified test runner reports 46 PASS, 4 GUI FAIL, 5 BLOCKED, 1 NOT RUN. Private bundle: `.private-build\VERITY-ALISA-1C-Offline-v0.1-stage048-shell.zip`. No public release.
 
-## Current - Stage 050 (Final Deployment Acceptance & Release Engineering)
+## Completed - Stage 049.1 (persistent character preferences and conversation history)
 
-Final deployment acceptance, multi-user inspection hardening, installer lifecycle validation, and private release engineering.
-Unified test runner reports 100 PASS, 4 GUI FAIL, 5 BLOCKED, 1 NOT RUN. Private bundle: `.private-build\VERITY-ALISA-1C-Offline-v0.1-stage050-final.zip`. No public release.
+Published commits `892fbe3` and `6536570`. Full preference set (theme, reduced motion, mascot visibility, Auto/Russian language, timestamps, status) persisted in `VerityPreferences`; detailed conversation list, open/continue, delete with confirmation, newest-first summaries, 13 expression resources and client-side expression mapping. Unified runner reported 100 PASS with unchanged GUI BLOCKED/FAIL gates.
+
+## Completed - Stage 050 (Final Deployment Acceptance & Release Engineering)
+
+Published commit `ed03c53`. Full production regression repeated (100 PASS, 4 GUI FAIL, 5 BLOCKED, 1 NOT RUN), installer idempotency and license diagnostics retained. Clean-machine install, second authenticated 1C user, and license activation remained separate blocked gates; no production-readiness claim was made.
+
+## Current - Stage 051 (Product Polish, Runtime Reliability & Release Hardening)
+
+Actual repository HEAD started at `ed03c53`. Reconciled history rather than replaying completed stages. Fixed a demonstrated visual defect: Stage 049 assigned 512×512 expression artwork to a 128×128 mascot slot, producing a cropped/oversized mascot; expression artwork is now downsampled from the existing images to the native 128×128 resource size, with a real static size assertion. Removed duplicated client-side history rendering in favour of one authoritative server view refresh after send/say. Unified runner: 102 PASS, 4 GUI FAIL, 5 BLOCKED, 1 NOT RUN. Private bundle: `.private-build\VERITY-ALISA-1C-Offline-v0.1-stage051-polished.zip`. No public release.
 
 ## Planned
 
-**Stage 051 — Production Cloud Gateway Integration (Optional)** — optional external provider adapters (DeepSeek/Kimi) with secure credential management.
+**Stage 052 — Release Stabilization and Final Acceptance** — resolve remaining environment-owned gates with an isolated Windows environment and a genuine license; no production-readiness claim until those gates pass.
