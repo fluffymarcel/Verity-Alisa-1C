@@ -35,6 +35,7 @@ Add 'form_history_navigation' ($f -match 'Procedure OpenConversationExecute' -an
 Add 'form_delete_confirmation' ($f -match 'DoQueryBox' -and $f -match 'QuestionDialogMode\.YesNo' -and $f -match 'DialogReturnCode\.Yes') 'modal confirmation before deletion'
 Add 'form_duplicate_submission_guard' ($f -match 'ThisObject\.SendBusy' -and $f -match 'Items\.SendButton\.Enabled = False') 're-entrancy guard around send'
 Add 'form_no_false_success' ($f -match 'генерация не удалась' -and $f -match 'ElsIf IsBlankString\(Res\.Reply\)') 'failed generation is not rendered as a successful reply'
+Add 'form_single_view_refresh' (-not ($f -match 'AppendToHistory|RefreshHistoryListClient')) 'view uses one authoritative refresh from server state'
 Add 'form_preferences_applied' ($f -match 'Items\.MascotBox\.Visible = Prefs\.CharacterVisibility' -and $f -match 'Items\.StatusBox\.Visible = Prefs\.ShowStatus') 'visibility preferences drive real controls'
 Add 'form_preference_input_validation' ($f -match 'Function ValidatePreferenceInput' -and $f -match 'Check\.ThemeValid' -and $f -match 'Check\.LanguageValid') 'invalid theme/language input is not silently saved and does not overwrite the field'
 Add 'form_visibility_property' (-not ($f -match '\.Visibility\b')) 'English script uses Visible for form items (Visibility is not a field)'
@@ -84,6 +85,15 @@ try {
   $itemRefs = @([regex]::Matches($f, 'Items\.(\w+)') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
   $badItems = @($itemRefs | Where-Object { $itemNames -notcontains $_ })
   Add 'form_items_exist' ($badItems.Count -eq 0) ("refs=" + $itemRefs.Count + " missing=" + ($badItems -join ','))
+
+  Add-Type -AssemblyName System.Drawing
+  $badSize = @()
+  foreach ($pic in (Get-ChildItem (Join-Path $src 'CommonPictures') -Recurse -Filter 'Picture.png')) {
+    $im = [Drawing.Image]::FromFile($pic.FullName)
+    if ($im.Width -gt 128 -or $im.Height -gt 128) { $badSize += $pic.Directory.Name }
+    $im.Dispose()
+  }
+  Add 'expression_artwork_size' ($badSize.Count -eq 0) ('oversized=' + ($badSize -join ','))
 
   $dataRefs = @([regex]::Matches($f, 'ThisObject\.(\w+)') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
   $badAttrs = @($dataRefs | Where-Object { $attrNames -notcontains $_ -and $_ -notin @('DiagnosticsInfo') })
