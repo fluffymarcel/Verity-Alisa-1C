@@ -49,14 +49,7 @@ Procedure SendMessageExecute(Command)
 	Else
 		ThisObject.LastError = "";
 		ThisObject.UserMessage = "";
-		ThisObject.ChatBubbleUser = "USER: " + UserText;
-		AppendToHistory(ThisObject.ChatBubbleUser);
-		ThisObject.ChatBubbleVerity = "VERITY: " + Res.Reply;
-		AppendToHistory(ThisObject.ChatBubbleVerity);
-		ThisObject.CharacterStatus = "Настроение: " + Res.Mood + "  ·  Выражение: " + Res.Expression;
-		ThisObject.MascotExpression = Res.Expression;
-		SetMascotExpressionClient(Res.Expression);
-		RefreshHistoryListClient();
+		ApplyViewAtClient(GetConversationViewServer());
 	EndIf;
 	ThisObject.SendBusy = False;
 	Items.SendButton.Enabled = True;
@@ -76,12 +69,7 @@ Procedure SaySomethingExecute(Command)
 		ThisObject.LastError = "Не удалось получить реплику VERITY";
 	Else
 		ThisObject.LastError = "";
-		ThisObject.ChatBubbleVerity = "VERITY: " + Res.Reply;
-		AppendToHistory(ThisObject.ChatBubbleVerity);
-		ThisObject.CharacterStatus = "Настроение: " + Res.Mood + "  ·  Выражение: " + Res.Expression;
-		ThisObject.MascotExpression = Res.Expression;
-		SetMascotExpressionClient(Res.Expression);
-		RefreshHistoryListClient();
+		ApplyViewAtClient(GetConversationViewServer());
 	EndIf;
 	ThisObject.SendBusy = False;
 	Items.SendButton.Enabled = True;
@@ -391,25 +379,6 @@ Procedure ApplyViewAtClient(View)
 	EndIf;
 	Items.MascotBox.Visible = ThisObject.CharacterVisibility;
 	Items.StatusBox.Visible = ThisObject.ShowStatus;
-EndProcedure
-
-&AtClient
-Procedure AppendToHistory(Text)
-	Line = Text;
-	If ThisObject.ShowTimestamps Then
-		Line = "[" + Format(CurrentDate(), "DF=HH:mm:ss") + "] " + Text;
-	EndIf;
-	If IsBlankString(ThisObject.ChatHistory) Then
-		ThisObject.ChatHistory = Line;
-	Else
-		ThisObject.ChatHistory = ThisObject.ChatHistory + Chars.LF + Line;
-	EndIf;
-EndProcedure
-
-&AtClient
-Procedure RefreshHistoryListClient()
-	View = GetConversationViewServer();
-	ThisObject.ConversationList = View.ListText;
 EndProcedure
 
 &AtClient
