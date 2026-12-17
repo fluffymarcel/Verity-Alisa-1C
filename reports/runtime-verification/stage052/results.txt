@@ -1,0 +1,11 @@
+platform_version | PASS | 8.3.27.1859
+client_window | PASS | VERITY ALISA AI
+foreground_pid | PASS | fg=25856 target=25856
+visual_capture | PASS | native_startup.png 1150x596
+ui_controls | PASS | input=True send=True say=True history=True
+history_navigation_controls | PASS | 5/5 history navigation controls visible in UIA
+preference_controls | PASS | 4/4 persisted preference controls visible in UIA
+chat_submissions | FAIL | 0/5 (UIA SetValue may not reach 1C form attribute)
+history_nonempty | FAIL | ValuePattern unavailable
+expression_resources | PASS | missing=
+expression_bindings | PASS | 12

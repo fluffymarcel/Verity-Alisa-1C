@@ -1,0 +1,81 @@
+{
+    "bundle":  "D:\\Windows-Lib\\1C\\Verity_alisa\\.private-build\\VERITY-ALISA-1C-Offline-v0.1-stage052-release.zip",
+    "size_bytes":  1026121484,
+    "size_mb":  978.59,
+    "sha256":  "2fafeb87a941f09860b86ceecf86f9416e4316670dd43772f1df1d9d015afbf0",
+    "zip_entries":  153,
+    "manifest_files":  152,
+    "uncompressed_bytes":  1029661694,
+    "checks":  [
+                   {
+                       "name":  "zip_extract",
+                       "status":  "PASS",
+                       "detail":  "ExtractToDirectory succeeded"
+                   },
+                   {
+                       "name":  "zip_no_directory_entries",
+                       "status":  "PASS",
+                       "detail":  "entries=153"
+                   },
+                   {
+                       "name":  "manifest_present",
+                       "status":  "PASS",
+                       "detail":  "lines=152 parsed=152"
+                   },
+                   {
+                       "name":  "manifest_hashes",
+                       "status":  "PASS",
+                       "detail":  "matched=152 mismatch=0 missing=0"
+                   },
+                   {
+                       "name":  "manifest_matches_zip_entries",
+                       "status":  "PASS",
+                       "detail":  "extra_on_disk=0 manifest_not_in_zip=0 extra=[]"
+                   },
+                   {
+                       "name":  "expression_png_128",
+                       "status":  "PASS",
+                       "detail":  "pictures=13 expressions=12 mascot=1 bad="
+                   },
+                   {
+                       "name":  "mascot_png_128",
+                       "status":  "PASS",
+                       "detail":  "128x128"
+                   },
+                   {
+                       "name":  "mascot_master_preserved",
+                       "status":  "PASS",
+                       "detail":  "canonical master + v0.2.0 originals remain in repository"
+                   },
+                   {
+                       "name":  "configuration_matches_repo",
+                       "status":  "PASS",
+                       "detail":  "repo_files=81 pkg_files=81 onlyRepo=0 onlyPkg=0 contentDiff=0"
+                   },
+                   {
+                       "name":  "scripts_match_repo",
+                       "status":  "PASS",
+                       "detail":  "mismatched="
+                   },
+                   {
+                       "name":  "stock_installer_byte_identical",
+                       "status":  "PASS",
+                       "detail":  "distro_files=45 pkg_files=45 onlyPkg=0 onlyDistro=0 hashMismatch=0"
+                   },
+                   {
+                       "name":  "no_local_artifacts_or_secrets",
+                       "status":  "PASS",
+                       "detail":  "matches="
+                   },
+                   {
+                       "name":  "required_entries_present",
+                       "status":  "PASS",
+                       "detail":  "missing="
+                   },
+                   {
+                       "name":  "packaged_single_view_refresh",
+                       "status":  "PASS",
+                       "detail":  "ApplyViewAtClient(GetConversationViewServer()) occurrences=7 duplicateLocalFunctions=False"
+                   }
+               ]
+}

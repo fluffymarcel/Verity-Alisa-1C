@@ -44,3 +44,9 @@ Use `InvokeMember` exactly as in the harness; never direct common-module propert
 `Inspect-NativeWindow.ps1` proves the managed form has **zero child HWNDs**; `Your message:` is a UIA `Edit` that cannot receive `SetFocus`, rejects `TextPattern`, and `ValuePattern.SetValue` does not reach the form attribute. `Invoke-GuiTextPatternProbe.ps1` documents the failure. `Invoke-GuiFormOrchestrationTest.ps1` verifies foreground PID before any input and reports BLOCKED when the 1C window cannot be brought forward — no input is ever sent to another application. GUI text interaction is therefore FAIL/BLOCKED and is not implied by COM BSL PASS.
 
 `Run-AllNativeTests.ps1` is the unified runner (PASS / FAIL / BLOCKED / NOT RUN). Stage 047 result: 44 PASS, 4 FAIL (GUI), 5 BLOCKED, 1 NOT RUN.
+
+## Stage 051 polish + Stage 052 regression baseline
+
+Stage 051 added static checks `form_single_view_refresh` (only `ApplyViewAtClient(GetConversationViewServer())` refresh path; no local duplicate history functions) and `expression_artwork_size` (all 13 `Picture.png` resources are 128x128). Stage 052 re-ran the unified runner into `reports/runtime-verification/stage052`: 102 PASS, 4 FAIL (GUI input), 5 BLOCKED, 1 NOT RUN — identical to the Stage 051 baseline. GUI text entry via UIA remains FAIL/BLOCKED; COM BSL PASS is not a GUI PASS.
+
+Stage 052 also verified the private bundle (`reports/runtime-verification/stage052/bundle-verification.json`, 14/14 PASS) and ran a disposable installer lifecycle (`reports/runtime-verification/stage052/installer-lifecycle.json`: 19 PASS, 0 FAIL, 3 BLOCKED — clean machine, second authenticated user, license activation; 1 NOT RUN — real Desktop shortcut path). See `reports/STAGE_052_RELEASE.md`.

@@ -1,0 +1,285 @@
+{
+    "timestamp":  "2026-12-17T13:07:42.3678238+02:00",
+    "bundle":  "C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\lifecycle\\bundle052-extracted",
+    "platform":  "D:\\Windows-Lib\\1C\\install\\8.3.27.1859\\bin\\1cv8.exe",
+    "disposableRoot":  "C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\lifecycle\\run",
+    "totals":  {
+                   "pass":  19,
+                   "fail":  0,
+                   "blocked":  3,
+                   "notRun":  1
+               },
+    "results":  [
+                    {
+                        "name":  "fresh_install_stage052",
+                        "status":  "PASS",
+                        "detail":  "install from verified Stage 052 bundle into disposable dirs",
+                        "evidence":  {
+                                         "tail":  [
+                                                      "2026-12-17T13:06:49.4669524+02:00 1cv8 exited with code 0: DESIGNER /F C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\lifecycle\\run\\base /CheckConfig /DisableStartupDialogs /DisableStartupMessages /Out C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\lifecycle\\run\\app\\checkconfig.log\r",
+                                                      "2026-12-17T13:06:49.4709412+02:00 Running 1cv8 DESIGNER /F C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\lifecycle\\run\\base /UpdateDBCfg /DisableStartupDialogs /DisableStartupMessages /Out C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\lifecycle\\run\\app\\updatedb.log\r",
+                                                      "2026-12-17T13:06:51.5242115+02:00 1cv8 exited with code 0: DESIGNER /F C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\lifecycle\\run\\base /UpdateDBCfg /DisableStartupDialogs /DisableStartupMessages /Out C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\lifecycle\\run\\app\\updatedb.log\r",
+                                                      "2026-12-17T13:06:51.6006158+02:00 Shortcut created: C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\lifecycle\\run\\desktop\\VERITY ALISA AI.lnk\r",
+                                                      "2026-12-17T13:06:51.6066287+02:00 Installation complete. LICENSE_STATE=owner-action-required BSL_BRIDGE=skipped LOG=C:\\Users\\roman\\AppData\\Local\\Temp\\verity-install-20261217_130641-10756.log\r",
+                                                      ""
+                                                  ],
+                                         "report":  "Platform=D:\\Windows-Lib\\1C\\install\\8.3.27.1859\\bin\\1cv8.exe\nVersion=8.3.27.1859\nInfobase=C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\lifecycle\\run\\base\nLicenseState=owner-action-required\nBSLBridge=skipped\nTime=2026-12-17T13:06:51.6036156+02:00\nInstallLog=C:\\Users\\roman\\AppData\\Local\\Temp\\verity-install-20261217_130641-10756.log",
+                                         "exit":  0
+                                     }
+                    },
+                    {
+                        "name":  "fresh_install_deployed_config_matches",
+                        "status":  "PASS",
+                        "detail":  "deployed src/1c identical to repository; 13 pictures present",
+                        "evidence":  {
+                                         "repoTreeHash":  "2788491ca2851a7e3783abf20aaec83009f2fc8510919b030447da974c5e6b45",
+                                         "picturesPresent":  true,
+                                         "treeHashMatches":  true
+                                     }
+                    },
+                    {
+                        "name":  "fresh_install_license_report",
+                        "status":  "PASS",
+                        "detail":  "unactivated environment reported owner-action-required; diagnostics explicitly skipped",
+                        "evidence":  {
+                                         "bslBridge":  true,
+                                         "licenseState":  true
+                                     }
+                    },
+                    {
+                        "name":  "fresh_install_shortcut",
+                        "status":  "PASS",
+                        "detail":  "disposable shortcut points at stock platform, infobase and bundled icon",
+                        "evidence":  {
+                                         "shortcut":  {
+                                                          "target":  "D:\\Windows-Lib\\1C\\install\\8.3.27.1859\\bin\\1cv8.exe",
+                                                          "arguments":  "ENTERPRISE /F \"C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\lifecycle\\run\\base\"",
+                                                          "icon":  "C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\lifecycle\\run\\app\\Assets\\verity_expressions\\verity.ico,0"
+                                                      },
+                                         "path":  "C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\lifecycle\\run\\desktop\\VERITY ALISA AI.lnk"
+                                     }
+                    },
+                    {
+                        "name":  "bundle_directory_not_written",
+                        "status":  "PASS",
+                        "detail":  "installer writes its log to %TEMP%, not the extracted bundle",
+                        "evidence":  {
+                                         "logExists":  true,
+                                         "newEntries":  [
+
+                                                        ],
+                                         "log":  "C:\\Users\\roman\\AppData\\Local\\Temp\\verity-install-20261217_130641-10756.log"
+                                     }
+                    },
+                    {
+                        "name":  "fresh_infobase_created",
+                        "status":  "PASS",
+                        "detail":  "disposable file infobase created by stock platform",
+                        "evidence":  {
+                                         "base":  "C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\lifecycle\\run\\base"
+                                     }
+                    },
+                    {
+                        "name":  "seed_user_data",
+                        "status":  "PASS",
+                        "detail":  "conversation, message and preferences written through production COM bridge",
+                        "evidence":  {
+                                         "historyCount":  2,
+                                         "conversationId":  "vc-1",
+                                         "pref":  {
+                                                      "ReducedMotion":  "true",
+                                                      "ThemeMode":  "Calm",
+                                                      "ShowStatus":  "true",
+                                                      "LanguageMode":  "Russian",
+                                                      "ShowTimestamps":  "true",
+                                                      "CharacterVisibility":  "true"
+                                                  },
+                                         "sendError":  ""
+                                     }
+                    },
+                    {
+                        "name":  "repeat_install_idempotent",
+                        "status":  "PASS",
+                        "detail":  "second install of identical bundle: no backup created, config hash matches",
+                        "evidence":  {
+                                         "identicalMsg":  true,
+                                         "previousBackupExists":  false,
+                                         "exit":  0
+                                     }
+                    },
+                    {
+                        "name":  "repeat_install_preserves_user_data",
+                        "status":  "PASS",
+                        "detail":  "existing infobase conversation, history and all six preferences survive reinstall",
+                        "evidence":  {
+                                         "count":  "2",
+                                         "title":  "lifecycle-t1-preserve-marker-052",
+                                         "historyHasMarker":  true,
+                                         "prefs":  {
+                                                       "ReducedMotion":  "true",
+                                                       "ThemeMode":  "Calm",
+                                                       "ShowStatus":  "true",
+                                                       "LanguageMode":  "Russian",
+                                                       "ShowTimestamps":  "true",
+                                                       "CharacterVisibility":  "true"
+                                                   },
+                                         "conversations":  1
+                                     }
+                    },
+                    {
+                        "name":  "upgrade_fixture_stage048_install",
+                        "status":  "PASS",
+                        "detail":  "previous Stage 048 bundle configuration deployed into disposable dirs and initialized synchronously; expression picture is 512x512 (pre-fix state)",
+                        "evidence":  {
+                                         "expressionIdleSize":  "512x512",
+                                         "bracketExpected":  "512x512",
+                                         "synchronousStepsOk":  true,
+                                         "note":  "Stage 048 zip has no Stage 050/051 successor; its old installer used non-waiting \u0026 1cv8 and a manifest referencing archived install.log"
+                                     }
+                    },
+                    {
+                        "name":  "upgrade_fixture_seeded",
+                        "status":  "PASS",
+                        "detail":  "Stage 048 configuration live via COM bridge; user conversation created with preserved marker message",
+                        "evidence":  {
+                                         "historyHasMarker":  true,
+                                         "stage048Exports":  "no preference or detailed-history exports (added later in Stage 049.1)",
+                                         "conversationId":  "vc-2",
+                                         "sendError":  ""
+                                     }
+                    },
+                    {
+                        "name":  "upgrade_from_stage048_preserves_data",
+                        "status":  "PASS",
+                        "detail":  "Stage 052 installer over Stage 048 install: one .previous backup of 512px config, upgraded 128px config, existing conversation preserved, new preferences round-trip",
+                        "evidence":  {
+                                         "messageCount":  "2",
+                                         "title":  "lifecycle-upgrade-preserve-marker-052",
+                                         "exit":  0,
+                                         "prefsValidated":  true,
+                                         "previousBackup":  true,
+                                         "prefsAfterSave":  {
+                                                                "ReducedMotion":  "true",
+                                                                "ThemeMode":  "Calm",
+                                                                "ShowStatus":  "true",
+                                                                "LanguageMode":  "Russian",
+                                                                "ShowTimestamps":  "true",
+                                                                "CharacterVisibility":  "true"
+                                                            },
+                                         "upgradedExpressionSize":  "128x128",
+                                         "prefsRoundTrip":  true,
+                                         "reportLicenseOwnerAction":  true,
+                                         "previousExpressionSize":  "512x512",
+                                         "conversationCount":  1,
+                                         "prefsAfterUpgradeDefault":  {
+                                                                          "ReducedMotion":  "false",
+                                                                          "ThemeMode":  "Brainrot",
+                                                                          "ShowStatus":  "true",
+                                                                          "LanguageMode":  "Auto",
+                                                                          "ShowTimestamps":  "true",
+                                                                          "CharacterVisibility":  "true"
+                                                                      },
+                                         "historyHasMarker":  true,
+                                         "upgradedTreeMatchesRepo":  true
+                                     }
+                    },
+                    {
+                        "name":  "uninstall_preserves_infobase",
+                        "status":  "PASS",
+                        "detail":  "default uninstall removes app dir and its matching shortcut; infobase moved to preserved location",
+                        "evidence":  {
+                                         "appRemoved":  true,
+                                         "preserved":  "C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\lifecycle\\run\\preserved\\VERITY-ALISA-AI-Infobase-preserved-20261217_130725",
+                                         "shortcutRemoved":  true,
+                                         "preservedHasBase":  true,
+                                         "exit":  0
+                                     }
+                    },
+                    {
+                        "name":  "uninstall_refuses_unrelated_paths",
+                        "status":  "PASS",
+                        "detail":  "uninstall leaves a non-VERITY directory and an unrelated shortcut untouched",
+                        "evidence":  {
+                                         "leftUntouchedMessage":  true,
+                                         "foreignShortcutIntact":  true,
+                                         "decoyIntact":  true,
+                                         "exit":  0
+                                     }
+                    },
+                    {
+                        "name":  "reinstall_after_uninstall",
+                        "status":  "PASS",
+                        "detail":  "fresh installation after uninstall recreates clean app dir, infobase, shortcut and empty conversation list",
+                        "evidence":  {
+                                         "report":  "Platform=D:\\Windows-Lib\\1C\\install\\8.3.27.1859\\bin\\1cv8.exe\nVersion=8.3.27.1859\nInfobase=C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\lifecycle\\run\\base\nLicenseState=owner-action-required\nBSLBridge=PASS\nTime=2026-12-17T13:07:40.6325574+02:00\nInstallLog=C:\\Users\\roman\\AppData\\Local\\Temp\\verity-install-20261217_130725-26984.log",
+                                         "conversationCount":  0,
+                                         "configMatches":  true,
+                                         "exit":  0
+                                     }
+                    },
+                    {
+                        "name":  "installer_diagnostics_bsl_bridge",
+                        "status":  "PASS",
+                        "detail":  "installer-run COM bridge suite on disposable copy reports PASS",
+                        "evidence":  {
+                                         "licenseOwnerAction":  true,
+                                         "bslBridgePass":  true
+                                     }
+                    },
+                    {
+                        "name":  "uninstall_confirm_moves_infobase",
+                        "status":  "PASS",
+                        "detail":  "-ConfirmRemoveInfobase moves infobase to recoverable base.removed-* folder (no permanent delete); earlier preserved copy untouched",
+                        "evidence":  {
+                                         "removedFolder":  "C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\lifecycle\\run\\base.removed-20261217_130741",
+                                         "preservedCount":  1,
+                                         "exit":  0
+                                     }
+                    },
+                    {
+                        "name":  "license_diagnostics_unactivated",
+                        "status":  "PASS",
+                        "detail":  "license diagnostic reports owner-action-required without credentials; bundled scripts contain no machine-specific paths",
+                        "evidence":  {
+                                         "credentialsBundled":  false,
+                                         "licenseFilesFound":  0,
+                                         "platformInstalledDefault":  false,
+                                         "scriptsClean":  true,
+                                         "state":  "owner-action-required"
+                                     }
+                    },
+                    {
+                        "name":  "license_diagnostics_explicit_platform",
+                        "status":  "PASS",
+                        "detail":  "explicit -PlatformExe lets the diagnostic report the stock 8.3.27.x client on non-standard install paths",
+                        "evidence":  {
+                                         "clientVersion":  "8.3.27.1859",
+                                         "platformInstalled":  true
+                                     }
+                    },
+                    {
+                        "name":  "clean_machine_install",
+                        "status":  "BLOCKED",
+                        "detail":  "no usable isolated clean Windows environment (Windows Sandbox absent, Hyper-V query denied, one inaccessible VirtualBox VM); disposable-directory lifecycle tests do not substitute",
+                        "evidence":  null
+                    },
+                    {
+                        "name":  "second_authenticated_user_data_preservation",
+                        "status":  "BLOCKED",
+                        "detail":  "no second authenticated 1C user safely provisioned; per-user persistence during upgrade not simulated",
+                        "evidence":  null
+                    },
+                    {
+                        "name":  "license_activation",
+                        "status":  "BLOCKED",
+                        "detail":  "genuine 1C license activation is an owner action; no credentials, activation files or protection changes present",
+                        "evidence":  null
+                    },
+                    {
+                        "name":  "default_desktop_shortcut_path",
+                        "status":  "NOT RUN",
+                        "detail":  "shortcut creation/removal was exercised through -ShortcutPath in a disposable folder; the real user Desktop was intentionally not modified",
+                        "evidence":  null
+                    }
+                ]
+}
