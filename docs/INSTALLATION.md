@@ -62,13 +62,7 @@ The run log is written under `%TEMP%\verity-install-*.log`; the extracted packag
 
 ## 4. No-artwork mode
 
-The public package omits all mascot, expression and icon artwork because redistribution rights are not yet verified. The configuration retains its 13 `CommonPictures` metadata objects, but excludes:
-
-- `src/1c/CommonPictures/*/Ext/Picture.xml`
-- `src/1c/CommonPictures/*/Ext/Picture/*`
-- `assets/` image payloads and `apps/desktop/icons/` binaries
-
-Removing only PNG files breaks `LoadConfigFromFiles`; removing the whole `Ext/Picture*` artwork layer allows the configuration to load, validate and run. The chat controls and BSL logic work normally; pictures simply have no image payload. No replacement artwork is generated.
+The public package omits the entire 1C picture payload layer and every image/icon binary. The managed form uses the native text fallback `VERITY · artwork not installed`; expression switching catches missing-picture errors and does not interrupt the conversation. Character visibility remains controlled by the existing preference. No images are generated or downloaded.
 
 ## 5. Manual Designer installation
 

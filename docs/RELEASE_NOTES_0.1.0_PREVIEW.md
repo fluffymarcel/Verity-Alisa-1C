@@ -41,10 +41,9 @@ See `INSTALL.md` and `docs/INSTALLATION.md`. The installer never bundles, downlo
 ## Known limitations and blockers
 
 - **Not published:** project code license missing; artwork redistribution rights unresolved; owner release authorization absent.
-- Dialogue generation is deterministic/procedural, not an LLM/neural network; no external provider calls, TTS, audio or speech recognition.
-- Automated GUI text input via UI Automation remains FAIL/BLOCKED; GUI behavior is not claimed as automated evidence.
-- Clean-machine isolated install/uninstall, second authenticated 1C user isolation and genuine license activation remain BLOCKED.
-- Experimental Rust/Tauri desktop shell is source-only and not release-ready; icon assets are excluded and a full installer build is not supported from this package.
+- Artwork-free runtime uses guarded picture switching and a native text fallback. The optional-pack validator uses test fixtures only; no approved asset package is distributed.
+- Native GUI screenshot shows the neutral fallback; UIA chat-submission/history-value failures remain.
+- Installer lifecycle on the extracted Stage 054 package: 5/5 PASS; clean-machine, second-user and genuine-license gates are still blocked.
 
 ## Defect reporting and license
 

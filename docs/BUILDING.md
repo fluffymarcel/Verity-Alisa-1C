@@ -78,6 +78,10 @@ Stage 052 regression baseline: **102 PASS, 4 FAIL (GUI text input), 5 BLOCKED, 1
 
 - Installation: `docs/INSTALLATION.md`
 - Distribution/licensing blockers: `docs/DISTRIBUTION.md`
+- Preview release readiness checklist: `docs/PREVIEW_READINESS_CHECKLIST.md`
+- Optional artwork pack architecture: `docs/OPTIONAL_ARTWORK_PACK.md`
+- Project license decision: `reports/PROJECT_LICENSE_DECISION.md`
+- Artwork rights register: `reports/ARTWORK_RIGHTS_REGISTER.md`
 - Third-party dependency notes: `THIRD_PARTY_NOTICES.md`
 - Audit evidence: `reports/PUBLIC_DISTRIBUTION_AUDIT.md`
 - Release notes: `docs/RELEASE_NOTES_0.1.0_PREVIEW.md`
