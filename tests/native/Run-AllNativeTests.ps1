@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
   [string]$Root = "D:\Windows-Lib\1C\Verity_alisa",
   [string]$OutDir = "D:\Windows-Lib\1C\Verity_alisa\reports\runtime-verification\stage049",
@@ -70,7 +70,11 @@ Add 'native_gui' 'managed_form_no_child_hwnd' 'PASS' ("childWindows=" + @($ij.ch
 $pat=Run 'tests\native\Invoke-GuiTextPatternProbe.ps1' @('-OutDir',$OutDir)
 $pl=Get-Content (Join-Path $OutDir 'gui_textpattern_results.txt') -Encoding UTF8
 foreach($l in $pl){$p=$l -split '\|',3;if($p.Count -eq 3){Add 'gui_input' $p[0].Trim() (StatusOf $p[1].Trim()) $p[2].Trim()}}
-Add 'gui_input' 'keyboard_input_capability' 'BLOCKED' 'managed edit cannot receive UIA focus; no child HWND; foreground cannot be verified from automation session'
+$chatPass=@($all|Where-Object{$_.name -eq 'chat_submissions' -and $_.status -eq 'PASS'}).Count -gt 0
+$histPass=@($all|Where-Object{$_.name -eq 'history_nonempty' -and $_.status -eq 'PASS'}).Count -gt 0
+$probePass=@($all|Where-Object{$_.name -in @('edit_value_after_insert','history_changed') -and $_.status -eq 'PASS'}).Count -eq 2
+Add 'gui_input' 'keyboard_input_capability' $(if($probePass){'PASS'}else{'FAIL'}) $(if($probePass){'verified-foreground keyboard input reached the 1C Edit and Space on Send changed History'}else{'keyboard input did not reach the form; see gui_textpattern_results.txt'})
+Add 'gui_input' 'gui_chat_automation' $(if($chatPass -and $histPass -and $probePass){'PASS'}else{'FAIL'}) $(if($chatPass -and $histPass -and $probePass){'native GUI keyboard path verified end-to-end (submission, history, probe); COM BSL alone is not GUI PASS'}else{'native GUI keyboard path not fully verified'})
 
 # 35. Multi-user isolation
 Add 'isolation' 'multi_user_isolation' 'BLOCKED' 'no second authenticated 1C user safely provisioned; no caller-supplied user-ID simulation'

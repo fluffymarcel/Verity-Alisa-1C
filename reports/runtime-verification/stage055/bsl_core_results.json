@@ -1,0 +1,262 @@
+﻿[
+    {
+        "name":  "core_module_exists",
+        "status":  "PASS",
+        "detail":  ""
+    },
+    {
+        "name":  "core_exports",
+        "status":  "PASS",
+        "detail":  "18"
+    },
+    {
+        "name":  "core_persistence",
+        "status":  "PASS",
+        "detail":  "SystemSettingsStorage (per authenticated user)"
+    },
+    {
+        "name":  "core_session_isolation",
+        "status":  "PASS",
+        "detail":  "namespaced conversation IDs validated by Core"
+    },
+    {
+        "name":  "core_migration",
+        "status":  "PASS",
+        "detail":  "legacy preserved, never reassigned"
+    },
+    {
+        "name":  "core_engine_call",
+        "status":  "PASS",
+        "detail":  "real production engine"
+    },
+    {
+        "name":  "core_history_metadata",
+        "status":  "PASS",
+        "detail":  "title/created/updated/count/active summary fields"
+    },
+    {
+        "name":  "core_title_from_first_message",
+        "status":  "PASS",
+        "detail":  "derived title, no summarizer"
+    },
+    {
+        "name":  "core_delete_validation",
+        "status":  "PASS",
+        "detail":  "delete gated by registered user conversation ID"
+    },
+    {
+        "name":  "core_bounded_context",
+        "status":  "PASS",
+        "detail":  "active history bounded to 24 entries"
+    },
+    {
+        "name":  "core_language_passthrough",
+        "status":  "PASS",
+        "detail":  "language preference reaches the engine"
+    },
+    {
+        "name":  "form_calls_core",
+        "status":  "PASS",
+        "detail":  "send/say/history via controller"
+    },
+    {
+        "name":  "form_no_engine_duplicate",
+        "status":  "PASS",
+        "detail":  "no duplicated generation"
+    },
+    {
+        "name":  "mascot_binding",
+        "status":  "PASS",
+        "detail":  "12"
+    },
+    {
+        "name":  "expression_fallback",
+        "status":  "PASS",
+        "detail":  "unknown expression falls back to Idle"
+    },
+    {
+        "name":  "form_history_navigation",
+        "status":  "PASS",
+        "detail":  "new/open/delete/refresh handlers"
+    },
+    {
+        "name":  "form_delete_confirmation",
+        "status":  "PASS",
+        "detail":  "modal confirmation before deletion"
+    },
+    {
+        "name":  "form_duplicate_submission_guard",
+        "status":  "PASS",
+        "detail":  "re-entrancy guard around send"
+    },
+    {
+        "name":  "form_no_false_success",
+        "status":  "PASS",
+        "detail":  "failed generation is not rendered as a successful reply"
+    },
+    {
+        "name":  "form_single_view_refresh",
+        "status":  "PASS",
+        "detail":  "view uses one authoritative refresh from server state"
+    },
+    {
+        "name":  "form_preferences_applied",
+        "status":  "PASS",
+        "detail":  "visibility preferences drive real controls"
+    },
+    {
+        "name":  "form_preference_input_validation",
+        "status":  "PASS",
+        "detail":  "invalid theme/language input is not silently saved and does not overwrite the field"
+    },
+    {
+        "name":  "form_visibility_property",
+        "status":  "PASS",
+        "detail":  "English script uses Visible for form items (Visibility is not a field)"
+    },
+    {
+        "name":  "form_diagnostics",
+        "status":  "PASS",
+        "detail":  "diagnostics read real Core state"
+    },
+    {
+        "name":  "controller_module_exists",
+        "status":  "PASS",
+        "detail":  ""
+    },
+    {
+        "name":  "controller_exports",
+        "status":  "PASS",
+        "detail":  "23"
+    },
+    {
+        "name":  "controller_preferences",
+        "status":  "PASS",
+        "detail":  "preferences persistence"
+    },
+    {
+        "name":  "controller_delegation",
+        "status":  "PASS",
+        "detail":  "delegates to conversation core with language mode"
+    },
+    {
+        "name":  "controller_preference_validation",
+        "status":  "PASS",
+        "detail":  "allowed-value validation with safe defaults"
+    },
+    {
+        "name":  "controller_language_honesty",
+        "status":  "PASS",
+        "detail":  "only Auto/Russian offered; Ukrainian/Surzhyk not faked"
+    },
+    {
+        "name":  "controller_history_api",
+        "status":  "PASS",
+        "detail":  "history API shared by form and bridge"
+    },
+    {
+        "name":  "engine_language_mode",
+        "status":  "PASS",
+        "detail":  "Russian mode suppresses English slang tags"
+    },
+    {
+        "name":  "engine_slang_gating",
+        "status":  "PASS",
+        "detail":  "Russian mode replaces the slang clause, not just the trailing tag"
+    },
+    {
+        "name":  "engine_spontaneous_language",
+        "status":  "PASS",
+        "detail":  "spontaneous phrases honour the language mode"
+    },
+    {
+        "name":  "controller_say_language",
+        "status":  "PASS",
+        "detail":  "say-something passes the stored language mode"
+    },
+    {
+        "name":  "engine_personalities",
+        "status":  "PASS",
+        "detail":  "six personalities preserved"
+    },
+    {
+        "name":  "bridge_history_api",
+        "status":  "PASS",
+        "detail":  "detailed list and delete exposed over COM"
+    },
+    {
+        "name":  "bridge_preferences_api",
+        "status":  "PASS",
+        "detail":  "preferences exposed over COM"
+    },
+    {
+        "name":  "bridge_while_loops",
+        "status":  "PASS",
+        "detail":  "ExternalConnectionModule avoids For loops (platform constraint)"
+    },
+    {
+        "name":  "config_registration",
+        "status":  "PASS",
+        "detail":  "Core, Controller and ExternalConnectionModule registered"
+    },
+    {
+        "name":  "config_script_variant",
+        "status":  "PASS",
+        "detail":  "English script variant"
+    },
+    {
+        "name":  "expression_resources",
+        "status":  "PASS",
+        "detail":  ""
+    },
+    {
+        "name":  "mascot_resource",
+        "status":  "PASS",
+        "detail":  "base mascot picture"
+    },
+    {
+        "name":  "form_items_exist",
+        "status":  "PASS",
+        "detail":  "refs=7 missing="
+    },
+    {
+        "name":  "expression_artwork_size",
+        "status":  "PASS",
+        "detail":  "oversized="
+    },
+    {
+        "name":  "form_attributes_exist",
+        "status":  "PASS",
+        "detail":  "refs=17 missing="
+    },
+    {
+        "name":  "form_commands_exist",
+        "status":  "PASS",
+        "detail":  "refs=DeleteConversation,Diagnostics,NewConversation,OpenConversation,RefreshConversations,SaySomething,SendMessage missing="
+    },
+    {
+        "name":  "form_commands_have_handlers",
+        "status":  "PASS",
+        "detail":  "actions=7 missing="
+    },
+    {
+        "name":  "form_events_have_handlers",
+        "status":  "PASS",
+        "detail":  "events=OnCreateAtServer,OnOpen,PreferencesOnChange missing="
+    },
+    {
+        "name":  "form_datapaths_exist",
+        "status":  "PASS",
+        "detail":  "datapaths=15 missing="
+    },
+    {
+        "name":  "form_picture_refs_exist",
+        "status":  "PASS",
+        "detail":  "pictures=12 missing="
+    },
+    {
+        "name":  "form_no_duplicate_items",
+        "status":  "PASS",
+        "detail":  ""
+    }
+]

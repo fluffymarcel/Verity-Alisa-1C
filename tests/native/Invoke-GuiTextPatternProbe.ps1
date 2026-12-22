@@ -2,37 +2,85 @@
 param(
   [string]$Infobase = "D:\1C-Infobases\VERITY-ALISA-LOADTEST-003",
   [string]$ThinClient = "D:\Windows-Lib\1C\install\8.3.27.1859\bin\1cv8c.exe",
-  [string]$OutDir = "D:\Windows-Lib\1C\Verity_alisa\reports\runtime-verification\stage047"
+  [string]$OutDir = "D:\Windows-Lib\1C\Verity_alisa\reports\runtime-verification\stage055",
+  [int]$StartupTimeoutSeconds = 90
 )
+$ErrorActionPreference='Stop'
 [System.IO.Directory]::CreateDirectory($OutDir)|Out-Null
-Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes,System.Drawing
-$proc=Start-Process -FilePath $ThinClient -ArgumentList @("ENTERPRISE","/F",$Infobase,"/DisableStartupDialogs","/DisableStartupMessages") -PassThru
-for($i=0;$i -lt 30;$i++){Start-Sleep -Seconds 1;$q=Get-Process -Id $proc.Id -ErrorAction SilentlyContinue;if($q -and $q.MainWindowHandle -ne 0){break}}
-Start-Sleep -Seconds 3
-$root=[System.Windows.Automation.AutomationElement]::RootElement
-$cond=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ProcessIdProperty,[int]$proc.Id)
-$form=$root.FindFirst([System.Windows.Automation.TreeScope]::Subtree,$cond)
-$all=$form.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)
-function Find($name){foreach($e in $all){if($e.Current.Name -eq $name){return $e}}return $null}
-$in=Find 'Your message:'; $send=Find 'Send'; $hist=Find 'History:'
-$results=@()
-function Check($n,$ok,$d){$script:results += "$n | $(if($ok){'PASS'}else{'FAIL'}) | $d"}
-Check 'form_ready' ($null -ne $form) ("pid=" + $proc.Id)
-$before='';try{$before=$hist.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value}catch{}
-$method='none'
+. (Join-Path $PSScriptRoot 'VerityGuiInput.ps1')
+
+$results=New-Object System.Collections.Generic.List[string]
+function Check($name,$ok,$detail){ $results.Add("$name | $(if($ok){'PASS'}else{'FAIL'}) | $detail") }
+$failure=$null;$target=[uint32]0;$mainHwnd=[long]0;$mainWindowDesc=''
+$p=Start-Process -FilePath $ThinClient -ArgumentList @("ENTERPRISE","/F",$Infobase,"/DisableStartupDialogs","/DisableStartupMessages") -PassThru
+$target=[uint32]$p.Id
 try{
-  $tp=$in.GetCurrentPattern([System.Windows.Automation.TextPattern]::Pattern)
-  $tp.DocumentRange.InsertText('Stage047 TextPattern probe', $false)
-  $method='TextPattern.InsertText'
-}catch{$method='TextPattern failed: ' + $_.Exception.Message}
-$in.SetFocus();Start-Sleep -Milliseconds 300
-$val='';try{$val=$in.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value}catch{}
-Check 'edit_value_after_insert' ($val -like '*Stage047*') ("method=$method value=" + $val)
-try{$send.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke();Start-Sleep -Milliseconds 1200}catch{}
-$after='';try{$after=$hist.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value}catch{}
-Check 'history_changed' ($after.Length -ne $before.Length) ("before=" + $before.Length + " after=" + $after.Length)
-$rect=$proc.MainWindowHandle
+  $deadline=(Get-Date).AddSeconds($StartupTimeoutSeconds)
+  do{
+    $q=Get-Process -Id $target -ErrorAction SilentlyContinue
+    if($q -and $q.MainWindowHandle -ne 0 -and $q.MainWindowTitle -like '*VERITY*'){break}
+    Start-Sleep -Milliseconds 300
+  }while((Get-Date) -lt $deadline)
+  $q=Get-Process -Id $target -ErrorAction SilentlyContinue
+  $win=Get-VerityMainWindow -TargetPid $target
+  $mainHwnd=$win.Hwnd
+  if($mainHwnd -ne 0){$mainWindowDesc=[VerityGuiInput]::Desc($mainHwnd)}
+  [void](Set-VerityMainForeground -TargetPid $target -TargetHwnd $mainHwnd)
+
+  $treeDeadline=(Get-Date).AddSeconds(25);$all=$null;$edit=$null;$send=$null;$hist=$null
+  do{
+    $all=Get-VerityUiaControls -TargetPid $target
+    $edit=Find-VerityEdit -All $all -Name 'Your message'
+    $send=Find-VerityButton -All $all -Name 'Send'
+    $hist=Find-VerityEdit -All $all -Name 'History'
+    if($edit -and $send -and $hist){break}
+    Start-Sleep -Milliseconds 250
+  }while((Get-Date) -lt $treeDeadline)
+  Check 'form_ready' ($q -ne $null -and $q.MainWindowTitle -like '*VERITY*' -and $edit -and $send -and $hist) ("pid=$target mainHwnd=$mainHwnd input=$($edit -ne $null) send=$($send -ne $null) history=$($hist -ne $null)")
+  if(-not($edit -and $send -and $hist)){throw 'target UIA controls were not found'}
+
+  $histBefore=Read-VerityValue $hist;if($null -eq $histBefore){$histBefore=''}
+  $probeText='Stage055 keyboard probe'
+  $val='';$inputDetail='not attempted';$typingOk=$false
+  try{
+    if(-not (Set-VerityFocus -Element $edit -TargetPid $target -TargetHwnd $mainHwnd -What 'message edit')){throw 'foreground/focus not verified for the message Edit'}
+    if(-not (Clear-VerityText -Element $edit -TargetPid $target -TargetHwnd $mainHwnd -Phase 'probe:clear')){throw 'input field did not clear before probe typing'}
+    $typeResult=Send-VerityText -Text $probeText -TargetPid $target -TargetHwnd $mainHwnd -Phase 'probe:type'
+    $inputDetail="method=SendInput unicode called=$($typeResult.SendInputCalled) returned=$($typeResult.Returned)/$($typeResult.Requested) error=$($typeResult.LastError) notes=$($typeResult.Notes)"
+    if(-not $typeResult.SendInputCalled){throw "typing preflight refused: $($typeResult.Notes)"}
+    if($typeResult.Returned -ne $typeResult.Requested){throw "typing SendInput returned $($typeResult.Returned)/$($typeResult.Requested) error=$($typeResult.LastError) notes=$($typeResult.Notes)"}
+    $val=Wait-VerityValue -Element $edit -Expected $probeText -TimeoutMs 3000
+    if($null -eq $val){$val=''}
+    $typingOk=($val -eq $probeText)
+  }catch{$inputDetail += '; error=' + $_.Exception.Message}
+  Check 'edit_value_after_insert' $typingOk ("$inputDetail value=[$val]")
+
+  $lenBefore=$histBefore.Length
+  $after=$histBefore;$historyDetail='not attempted'
+  try{
+    if(-not $typingOk){throw 'Send skipped because typing did not complete'}
+    $sendBtn=Find-VerityButton -All (Get-VerityUiaControls -TargetPid $target) -Name 'Send'
+    $sendResult=Invoke-VerityButton -Button $sendBtn -TargetPid $target -TargetHwnd $mainHwnd -Name 'Send'
+    $historyDetail="activation=Space on UIA-focused Send called=$($sendResult.SendInputCalled) returned=$($sendResult.Returned)/$($sendResult.Requested) error=$($sendResult.LastError) notes=$($sendResult.Notes)"
+    if(-not $sendResult.SendInputCalled){throw "Send preflight refused: $($sendResult.Notes)"}
+    if($sendResult.Returned -ne $sendResult.Requested){throw "Send SendInput returned $($sendResult.Returned)/$($sendResult.Requested) error=$($sendResult.LastError) notes=$($sendResult.Notes)"}
+    $after=Wait-VerityHistory -TargetPid $target -Predicate { param($v) $v.Length -ne $lenBefore } -TimeoutMs 8000
+  }catch{$historyDetail += '; error=' + $_.Exception.Message}
+  Check 'history_changed' ($after.Length -ne $lenBefore) ("before=$lenBefore after=$($after.Length); $historyDetail")
+}
+catch{
+  $failure=$_.Exception.Message
+  Check 'test_execution' $false $failure
+}
+finally{
+  $proc2=Get-Process -Id $target -ErrorAction SilentlyContinue
+  if($proc2){$proc2.CloseMainWindow()|Out-Null;Start-Sleep -Milliseconds 1500;if(-not $proc2.HasExited){Stop-Process -Id $target -Force}}
+}
 [System.IO.File]::WriteAllLines((Join-Path $OutDir 'gui_textpattern_results.txt'),$results,(New-Object System.Text.UTF8Encoding($false)))
+$detail=[pscustomobject][ordered]@{
+  timestamp=(Get-Date -Format o);infobase=$Infobase;targetProcessId=$target;mainWindow=$mainWindowDesc;
+  inputMethod='UIA SetFocus + SendInput unicode typing + Space activation on focused Send; failed input is not retried';
+  failure=$failure;inputCalls=@([VerityGuiInput]::Calls);results=@($results)
+}
+[System.IO.File]::WriteAllText((Join-Path $OutDir 'gui_textpattern.json'),($detail|ConvertTo-Json -Depth 8),(New-Object System.Text.UTF8Encoding($false)))
 $results | ForEach-Object { $_ }
-$proc.CloseMainWindow()|Out-Null;Start-Sleep -Seconds 2
-if(-not $proc.HasExited){Stop-Process -Id $proc.Id -Force}

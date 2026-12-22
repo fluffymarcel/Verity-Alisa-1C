@@ -1,0 +1,144 @@
+{
+  "generated": "2026-12-22T16:28:28.6087832+02:00",
+  "source": "disposable infobase copies of VERITY-ALISA-LOADTEST-003; Windows PowerShell 5.1; platform 8.3.27.1859",
+  "fullRuns": 6,
+  "perCharRuns": 8,
+  "totalRuns": 14,
+  "totalCalls": 994,
+  "allCallsReturnedRequested": true,
+  "zeroReturns": 0,
+  "partialReturns": 0,
+  "nonzeroLastError": 0,
+  "nonEmptyNotes": 0,
+  "focusActiveForegroundRootMatched": 994,
+  "modifierStateCleanBeforeAndAfter": 994,
+  "inputSizes": [
+    40
+  ],
+  "cbSizes": [
+    40
+  ],
+  "harnessIntegrity": [
+    "Medium(8192)"
+  ],
+  "targetIntegrity": [
+    "Medium(8192)"
+  ],
+  "harnessSessions": [
+    1
+  ],
+  "targetSessions": [
+    1
+  ],
+  "harnessDesktops": [
+    "Default"
+  ],
+  "targetDesktops": [
+    "Default"
+  ],
+  "inputDesktops": [
+    "Default"
+  ],
+  "sendInputZeroReproduced": false,
+  "classification": "unclassified; no UIPI/integrity/session/desktop/INPUT-size/modifier cause observed",
+  "runs": [
+    {
+      "file": "input-diag-full-1.json",
+      "kind": "multichar",
+      "calls": 11,
+      "zeroReturns": 0,
+      "partialOrNotes": 0
+    },
+    {
+      "file": "input-diag-full-2.json",
+      "kind": "multichar",
+      "calls": 11,
+      "zeroReturns": 0,
+      "partialOrNotes": 0
+    },
+    {
+      "file": "input-diag-full-3.json",
+      "kind": "multichar",
+      "calls": 11,
+      "zeroReturns": 0,
+      "partialOrNotes": 0
+    },
+    {
+      "file": "input-diag-full-4.json",
+      "kind": "multichar",
+      "calls": 11,
+      "zeroReturns": 0,
+      "partialOrNotes": 0
+    },
+    {
+      "file": "input-diag-full-5.json",
+      "kind": "multichar",
+      "calls": 11,
+      "zeroReturns": 0,
+      "partialOrNotes": 0
+    },
+    {
+      "file": "input-diag-full-6.json",
+      "kind": "multichar",
+      "calls": 11,
+      "zeroReturns": 0,
+      "partialOrNotes": 0
+    },
+    {
+      "file": "input-diag-perchar-1.json",
+      "kind": "per-char",
+      "calls": 116,
+      "zeroReturns": 0,
+      "partialOrNotes": 0
+    },
+    {
+      "file": "input-diag-perchar-2.json",
+      "kind": "per-char",
+      "calls": 116,
+      "zeroReturns": 0,
+      "partialOrNotes": 0
+    },
+    {
+      "file": "input-diag-perchar-3.json",
+      "kind": "per-char",
+      "calls": 116,
+      "zeroReturns": 0,
+      "partialOrNotes": 0
+    },
+    {
+      "file": "input-diag-perchar-4.json",
+      "kind": "per-char",
+      "calls": 116,
+      "zeroReturns": 0,
+      "partialOrNotes": 0
+    },
+    {
+      "file": "input-diag-perchar-5.json",
+      "kind": "per-char",
+      "calls": 116,
+      "zeroReturns": 0,
+      "partialOrNotes": 0
+    },
+    {
+      "file": "input-diag-perchar-6.json",
+      "kind": "per-char",
+      "calls": 116,
+      "zeroReturns": 0,
+      "partialOrNotes": 0
+    },
+    {
+      "file": "input-diag-perchar-7.json",
+      "kind": "per-char",
+      "calls": 116,
+      "zeroReturns": 0,
+      "partialOrNotes": 0
+    },
+    {
+      "file": "input-diag-perchar-8.json",
+      "kind": "per-char",
+      "calls": 116,
+      "zeroReturns": 0,
+      "partialOrNotes": 0
+    }
+  ]
+}

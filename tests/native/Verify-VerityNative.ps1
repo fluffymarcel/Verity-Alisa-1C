@@ -2,35 +2,14 @@
 param(
   [string]$Infobase = "D:\1C-Infobases\VERITY-ALISA-LOADTEST-003",
   [string]$ThinClient = "D:\Windows-Lib\1C\install\8.3.27.1859\bin\1cv8c.exe",
-  [string]$OutDir = "D:\Windows-Lib\1C\Verity_alisa\reports\runtime-verification\stage042"
+  [string]$OutDir = "D:\Windows-Lib\1C\Verity_alisa\reports\runtime-verification\stage055",
+  [int]$StartupTimeoutSeconds = 90
 )
-$ErrorActionPreference='Continue'
+$ErrorActionPreference='Stop'
 [System.IO.Directory]::CreateDirectory($OutDir)|Out-Null
-Add-Type -AssemblyName System.Drawing,UIAutomationClient,UIAutomationTypes
-$code=@'
-using System;using System.Collections.Generic;using System.Runtime.InteropServices;
-public class TN { public delegate bool EP(IntPtr h,IntPtr l);
- [DllImport("user32.dll")] public static extern bool EnumWindows(EP cb,IntPtr l);
- [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h,out uint p);
- [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
- [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h,out RECT r);
- [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h,IntPtr a,int x,int y,int cx,int cy,uint f);
- [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
- [DllImport("user32.dll")] public static extern bool BringWindowToTop(IntPtr h);
- [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h,int n);
- [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
- [DllImport("user32.dll")] public static extern bool AttachThreadInput(uint a,uint b,bool f);
- [DllImport("kernel32.dll")] public static extern uint GetCurrentThreadId();
- [DllImport("user32.dll")] public static extern void SwitchToThisWindow(IntPtr h,bool alt);
- public struct RECT{public int Left,Top,Right,Bottom;}
- public static IntPtr TOP=new IntPtr(-1);
- public static List<IntPtr> Wins(uint p){var r=new List<IntPtr>();EnumWindows((h,l)=>{uint q;GetWindowThreadProcessId(h,out q);if(q==p&&IsWindowVisible(h))r.Add(h);return true;},IntPtr.Zero);return r;}
- public static void Force(IntPtr h){IntPtr fg=GetForegroundWindow();uint p;uint ft=GetWindowThreadProcessId(fg,out p);uint me=GetCurrentThreadId();AttachThreadInput(me,ft,true);ShowWindow(h,9);SetWindowPos(h,TOP,0,0,0,0,0x2|0x1|0x40);BringWindowToTop(h);SwitchToThisWindow(h,true);SetForegroundWindow(h);AttachThreadInput(me,ft,false);}
- public static uint FgPid(){uint p;GetWindowThreadProcessId(GetForegroundWindow(),out p);return p;}
- public static RECT R(IntPtr h){RECT r;GetWindowRect(h,out r);return r;}
-}
-'@
-Add-Type -TypeDefinition $code
+Add-Type -AssemblyName System.Drawing
+. (Join-Path $PSScriptRoot 'VerityGuiInput.ps1')
+
 $results=New-Object System.Collections.Generic.List[string]
 function Check($name,$ok,$detail){ $results.Add("$name | $(if($ok){'PASS'}else{'FAIL'}) | $detail") }
 function CheckStatus($name,$status,$detail){ $results.Add("$name | $status | $detail") }
@@ -39,63 +18,134 @@ $vi=(Get-Item $ThinClient).VersionInfo.FileVersion
 Check 'platform_version' ($vi -like '8.3.27.*') $vi
 $p=Start-Process -FilePath $ThinClient -ArgumentList @("ENTERPRISE","/F",$Infobase,"/DisableStartupDialogs","/DisableStartupMessages") -PassThru
 $target=[uint32]$p.Id
-for($i=0;$i -lt 30;$i++){Start-Sleep -Seconds 1;$q=Get-Process -Id $p.Id -ErrorAction SilentlyContinue;if($q -and $q.MainWindowHandle -ne 0){break}}
-Start-Sleep -Seconds 4
-$best=[IntPtr]::Zero;$ba=0
-foreach($hw in [TN]::Wins($target)){$r=[TN]::R($hw);$a=($r.Right-$r.Left)*($r.Bottom-$r.Top);if($a -gt $ba){$ba=$a;$best=$hw}}
-for($i=0;$i -lt 10;$i++){[TN]::Force($best);Start-Sleep -Milliseconds 150;if([TN]::FgPid() -eq $target){break}}
-$q=Get-Process -Id $p.Id -ErrorAction SilentlyContinue
-Check 'client_window' ($q -ne $null -and $q.MainWindowTitle -like '*VERITY*') ([string]$q.MainWindowTitle)
-Check 'foreground_pid' ([TN]::FgPid() -eq $target) ("fg=" + [TN]::FgPid() + " target=" + $target)
-$r=[TN]::R($best);$w=$r.Right-$r.Left;$h=$r.Bottom-$r.Top
-if([TN]::FgPid() -eq $target){
- $bmp=New-Object System.Drawing.Bitmap($w,$h);$g=[System.Drawing.Graphics]::FromImage($bmp)
- $g.CopyFromScreen($r.Left,$r.Top,0,0,(New-Object System.Drawing.Size($w,$h)))
- $bmp.Save((Join-Path $OutDir 'native_startup.png'),[System.Drawing.Imaging.ImageFormat]::Png)
- $g.Dispose();$bmp.Dispose()
- CheckStatus 'visual_capture' 'PASS' ("native_startup.png ${w}x${h}")
-} else {
- Remove-Item (Join-Path $OutDir 'native_startup.png') -ErrorAction SilentlyContinue
- CheckStatus 'visual_capture' 'BLOCKED' '1C window could not be brought to foreground; a screen copy would capture another application'
-}
+$mainHwnd=[long]0
+$mainWindowDesc=''
+$perMessage=@();$setupErrors=@();$freshOk=$false;$failure=$null
 
-$root=[System.Windows.Automation.AutomationElement]::RootElement
-$cond=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ProcessIdProperty,[int]$target)
-$el=$root.FindFirst([System.Windows.Automation.TreeScope]::Subtree,$cond)
-$all=if($el){$el.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)}else{$null}
-function FindEl($name){foreach($e in $all){if($e.Current.Name -eq $name -or $e.Current.Name -eq ($name + ':')){return $e}}return $null}
-$in=FindEl 'Your message:';$send=FindEl 'Send';$say=FindEl 'Скажи ещё что-нибудь';$hist=FindEl 'History:'
-Check 'ui_controls' ($in -and $send -and $say -and $hist) "input=$($in -ne $null) send=$($send -ne $null) say=$($say -ne $null) history=$($hist -ne $null)"
-$nav=@('Saved conversations','Conversation number','Open','Delete','Refresh list')
-$navOk=0;foreach($n in $nav){if(FindEl $n){$navOk++}}
-Check 'history_navigation_controls' ($navOk -eq $nav.Count) "$navOk/$($nav.Count) history navigation controls visible in UIA"
-$pref=@('Show VERITY mascot','Reply language (Auto or Russian)','Show timestamps in history','Show character status')
-$prefOk=0;foreach($n in $pref){if(FindEl $n){$prefOk++}}
-Check 'preference_controls' ($prefOk -eq $pref.Count) "$prefOk/$($pref.Count) persisted preference controls visible in UIA"
-$msgs=@('Привет, Верити!','Я тобі довіряю','А чому?','Ты сегодня какая-то подозрительно милая','И что ты собираешься делать дальше?')
-$sent=0
-foreach($m in $msgs){
- if(-not $in -or -not $send){break}
- try{
-  $in.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($m)
-  $send.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
-  Start-Sleep -Milliseconds 700
-  $sent++
- }catch{}
+try {
+  $deadline=(Get-Date).AddSeconds($StartupTimeoutSeconds)
+  do{
+    $q=Get-Process -Id $target -ErrorAction SilentlyContinue
+    if($q -and $q.MainWindowHandle -ne 0 -and $q.MainWindowTitle -like '*VERITY*'){break}
+    Start-Sleep -Milliseconds 300
+  }while((Get-Date) -lt $deadline)
+  $q=Get-Process -Id $target -ErrorAction SilentlyContinue
+  $win=Get-VerityMainWindow -TargetPid $target
+  $mainHwnd=$win.Hwnd
+  if($mainHwnd -ne 0){$mainWindowDesc=[VerityGuiInput]::Desc($mainHwnd)}
+  $fgOk=Set-VerityMainForeground -TargetPid $target -TargetHwnd $mainHwnd
+  Check 'client_window' ($q -ne $null -and $q.MainWindowTitle -like '*VERITY*' -and $mainHwnd -ne 0) ([string]$q.MainWindowTitle)
+  $fgHwnd=[VerityGuiInput]::Fg()
+  Check 'foreground_pid' ($fgOk) ("fg=" + [VerityGuiInput]::FgPid() + " target=" + $target + " fgWindow=[" + [VerityGuiInput]::Desc($fgHwnd) + "]")
+
+  $r=[VerityGuiInput]::R($mainHwnd);$w=$r.Right-$r.Left;$h=$r.Bottom-$r.Top
+  if($fgOk -and $w -gt 100 -and $h -gt 100){
+    $bmp=New-Object System.Drawing.Bitmap($w,$h);$g=[System.Drawing.Graphics]::FromImage($bmp)
+    $g.CopyFromScreen($r.Left,$r.Top,0,0,(New-Object System.Drawing.Size($w,$h)))
+    $bmp.Save((Join-Path $OutDir 'native_startup.png'),[System.Drawing.Imaging.ImageFormat]::Png)
+    $g.Dispose();$bmp.Dispose()
+    CheckStatus 'visual_capture' 'PASS' ("native_startup.png ${w}x${h}")
+  } else {
+    Remove-Item (Join-Path $OutDir 'native_startup.png') -ErrorAction SilentlyContinue
+    CheckStatus 'visual_capture' 'BLOCKED' '1C window could not be brought to foreground; a screen copy would capture another application'
+  }
+
+  $treeDeadline=(Get-Date).AddSeconds(25);$all=$null;$in=$null;$send=$null;$say=$null;$hist=$null
+  do{
+    $all=Get-VerityUiaControls -TargetPid $target
+    $in=Find-VerityEdit -All $all -Name 'Your message'
+    $send=Find-VerityButton -All $all -Name 'Send'
+    $say=Find-VerityButton -All $all -Name 'Скажи ещё что-нибудь'
+    $hist=Find-VerityEdit -All $all -Name 'History'
+    if($in -and $send -and $hist){break}
+    Start-Sleep -Milliseconds 250
+  }while((Get-Date) -lt $treeDeadline)
+  function FindEl($name){foreach($e in $all){if($e.Current.Name -eq $name -or $e.Current.Name -eq ($name + ':')){return $e}}return $null}
+  Check 'ui_controls' ($in -and $send -and $say -and $hist) "input=$($in -ne $null) send=$($send -ne $null) say=$($say -ne $null) history=$($hist -ne $null)"
+  $nav=@('Saved conversations','Conversation number','Open','Delete','Refresh list')
+  $navOk=0;foreach($n in $nav){if(FindEl $n){$navOk++}}
+  Check 'history_navigation_controls' ($navOk -eq $nav.Count) "$navOk/$($nav.Count) history navigation controls visible in UIA"
+  $pref=@('Show VERITY mascot','Reply language (Auto or Russian)','Show timestamps in history','Show character status')
+  $prefOk=0;foreach($n in $pref){if(FindEl $n){$prefOk++}}
+  Check 'preference_controls' ($prefOk -eq $pref.Count) "$prefOk/$($pref.Count) persisted preference controls visible in UIA"
+
+  # Start a fresh active conversation so each harness run is self-contained and idempotent.
+  try{
+    $newBtn=Find-VerityButton -All (Get-VerityUiaControls -TargetPid $target) -Name 'New Conversation'
+    $rNew=Invoke-VerityButton -Button $newBtn -TargetPid $target -TargetHwnd $mainHwnd -Name 'New Conversation'
+    if(-not $rNew.SendInputCalled){throw "New Conversation preflight refused: $($rNew.Notes)"}
+    if($rNew.Returned -ne $rNew.Requested){throw "New Conversation SendInput returned $($rNew.Returned)/$($rNew.Requested) error=$($rNew.LastError) notes=$($rNew.Notes)"}
+    $fresh=Wait-VerityHistory -TargetPid $target -Predicate { param($v) $v.Length -eq 0 } -TimeoutMs 6000
+    $freshOk=($fresh.Length -eq 0)
+    if(-not $freshOk){$setupErrors += "history not empty after New Conversation (len=$($fresh.Length))"}
+  }catch{$setupErrors += $_.Exception.Message}
+
+  $msgs=@('Привет, Верити!','Я тобі довіряю','А чому?','Ты сегодня какая-то подозрительно милая','И что ты собираешься делать дальше?')
+  $sent=0;$lastSent='';$submissionErrors=@();$mi=0
+  foreach($m in $msgs){
+    $mi++;$lastError='';$typeDiag=''
+    try{
+      $all=Get-VerityUiaControls -TargetPid $target
+      $edit=Find-VerityEdit -All $all -Name 'Your message'
+      if(-not $edit){throw 'message Edit not found'}
+      if(-not (Set-VerityFocus -Element $edit -TargetPid $target -TargetHwnd $mainHwnd -What 'message edit')){throw 'foreground not verified for message edit'}
+      if(-not (Clear-VerityText -Element $edit -TargetPid $target -TargetHwnd $mainHwnd -Phase "message[$mi]:clear")){throw 'input did not clear before typing'}
+      $typeResult=Send-VerityText -Text $m -TargetPid $target -TargetHwnd $mainHwnd -Phase "message[$mi]:type"
+      $typeDiag="sendInputCalled=$($typeResult.SendInputCalled) returned=$($typeResult.Returned)/$($typeResult.Requested) error=$($typeResult.LastError) notes=$($typeResult.Notes)"
+      if(-not $typeResult.SendInputCalled){throw "typing preflight refused: $($typeResult.Notes)"}
+      if($typeResult.Returned -ne $typeResult.Requested){throw "typing SendInput returned $($typeResult.Returned)/$($typeResult.Requested) error=$($typeResult.LastError) notes=$($typeResult.Notes)"}
+      $readBack=Wait-VerityValue -Element $edit -Expected $m -TimeoutMs 3000
+      if($readBack -ne $m){throw "edit readback mismatch: got [$readBack]"}
+      $histBefore=Read-VerityValue (Find-VerityEdit -All (Get-VerityUiaControls -TargetPid $target) -Name 'History')
+      if($null -eq $histBefore){$histBefore=''}
+      $lenBefore=$histBefore.Length
+      $sendBtn=Find-VerityButton -All (Get-VerityUiaControls -TargetPid $target) -Name 'Send'
+      $sendResult=Invoke-VerityButton -Button $sendBtn -TargetPid $target -TargetHwnd $mainHwnd -Name 'Send'
+      if(-not $sendResult.SendInputCalled){throw "Send preflight refused: $($sendResult.Notes)"}
+      if($sendResult.Returned -ne $sendResult.Requested){throw "Send SendInput returned $($sendResult.Returned)/$($sendResult.Requested) error=$($sendResult.LastError) notes=$($sendResult.Notes)"}
+      $newHist=Wait-VerityHistory -TargetPid $target -Predicate { param($v) $v.Length -gt $lenBefore -and $v -match [regex]::Escape($m) } -TimeoutMs 8000
+      if($newHist.Length -le $lenBefore){throw "history did not grow (before=$lenBefore after=$($newHist.Length))"}
+      if($newHist -notmatch ('USER:\s*' + [regex]::Escape($m))){throw 'history lacks USER line for submitted message'}
+      $sent++;$lastSent=$m
+    }catch{
+      $lastError=$_.Exception.Message
+      $submissionErrors += "msg[$mi] error=$lastError"
+      $perMessage += [pscustomobject][ordered]@{index=$mi;passed=$false;typeDiagnostic=$typeDiag;error=$lastError}
+      break
+    }
+    $perMessage += [pscustomobject][ordered]@{index=$mi;passed=$true;typeDiagnostic=$typeDiag;error=''}
+  }
+  $subDetail="$sent/$($msgs.Count) messages persisted via verified-foreground keyboard input (freshConversation=$freshOk)"
+  if($setupErrors.Count -gt 0){$subDetail += '; setup=' + ($setupErrors -join ' | ')}
+  if($submissionErrors.Count -gt 0){$subDetail += '; ' + ($submissionErrors -join ' | ')}
+  Check 'chat_submissions' ($sent -eq $msgs.Count) $subDetail
+  $v=Read-VerityValue (Find-VerityEdit -All (Get-VerityUiaControls -TargetPid $target) -Name 'History')
+  if($null -eq $v){$v=''}
+  $hasSent=($lastSent -ne '' -and $v.Contains($lastSent))
+  Check 'history_nonempty' ($v.Length -gt 20 -and $hasSent) "len=$($v.Length) containsLastSent=$hasSent via Edit ValuePattern"
+
+  # Static expression mapping inventory
+  $src="D:\Windows-Lib\1C\Verity_alisa\src\1c"
+  $names=@('Idle','Happy','Smug','Confused','Suspicious','Offended','EvilGrin','Wholesome','Sleepy','Chaos','Genius','Shocked')
+  $missing=@();foreach($n in $names){if(-not(Test-Path "$src\CommonPictures\VerityExpression$n\Ext\Picture\Picture.png")){$missing+=$n}}
+  Check 'expression_resources' ($missing.Count -eq 0) "missing=$($missing -join ',')"
+  $m=[System.IO.File]::ReadAllText("$src\DataProcessors\VerityShell\Forms\MainForm\Ext\Form\Module.bsl",(New-Object System.Text.UTF8Encoding($false)))
+  Check 'expression_bindings' (([regex]::Matches($m,'Items\.MascotPicture\.Picture = PictureLib\.VerityExpression').Count) -eq 12) ([string]([regex]::Matches($m,'Items\.MascotPicture\.Picture = PictureLib\.VerityExpression').Count))
 }
-Check 'chat_submissions' ($sent -eq $msgs.Count) "$sent/$($msgs.Count) (UIA SetValue may not reach 1C form attribute)"
-if($hist){
- try{ $v=$hist.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value; Check 'history_nonempty' ($v.Length -gt 20) "len=$($v.Length)" }catch{ Check 'history_nonempty' $false 'ValuePattern unavailable' }
+catch{
+  $failure=$_.Exception.Message
+  Check 'test_execution' $false $failure
 }
-# static expression mapping inventory
-$src="D:\Windows-Lib\1C\Verity_alisa\src\1c"
-$names=@('Idle','Happy','Smug','Confused','Suspicious','Offended','EvilGrin','Wholesome','Sleepy','Chaos','Genius','Shocked')
-$missing=@();foreach($n in $names){if(-not(Test-Path "$src\CommonPictures\VerityExpression$n\Ext\Picture\Picture.png")){$missing+=$n}}
-Check 'expression_resources' ($missing.Count -eq 0) "missing=$($missing -join ',')"
-$m=[System.IO.File]::ReadAllText("$src\DataProcessors\VerityShell\Forms\MainForm\Ext\Form\Module.bsl",(New-Object System.Text.UTF8Encoding($false)))
-Check 'expression_bindings' (([regex]::Matches($m,'Items\.MascotPicture\.Picture = PictureLib\.VerityExpression').Count) -eq 12) ([string]([regex]::Matches($m,'Items\.MascotPicture\.Picture = PictureLib\.VerityExpression').Count))
+finally{
+  $proc2=Get-Process -Id $target -ErrorAction SilentlyContinue
+  if($proc2){$proc2.CloseMainWindow()|Out-Null;Start-Sleep -Milliseconds 1500;if(-not $proc2.HasExited){Stop-Process -Id $target -Force}}
+}
 
 [System.IO.File]::WriteAllLines((Join-Path $OutDir 'results.txt'),$results,(New-Object System.Text.UTF8Encoding($false)))
+$detail=[pscustomobject][ordered]@{
+  timestamp=(Get-Date -Format o);infobase=$Infobase;targetProcessId=$target;mainWindow=$mainWindowDesc;
+  inputMethod='UIA SetFocus (requires foreground/active VERITY window of target PID) + SendInput Unicode/KEYBDINPUT + Space activation on focused button; failed input is not retried';
+  freshConversation=$freshOk;setupErrors=@($setupErrors);failure=$failure;perMessage=@($perMessage);inputCalls=@([VerityGuiInput]::Calls);results=@($results)
+}
+[System.IO.File]::WriteAllText((Join-Path $OutDir 'results.json'),($detail|ConvertTo-Json -Depth 8),(New-Object System.Text.UTF8Encoding($false)))
 $results | ForEach-Object { $_ }
-$p.CloseMainWindow()|Out-Null;Start-Sleep -Seconds 2
-if(-not $p.HasExited){Stop-Process -Id $p.Id -Force}

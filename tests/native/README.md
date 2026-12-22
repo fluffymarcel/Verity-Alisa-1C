@@ -11,7 +11,15 @@ Validates that `VerityConversationCore` is registered, exports five methods, cal
 powershell -ExecutionPolicy Bypass -File tests\native\Verify-VerityNative.ps1
 powershell -ExecutionPolicy Bypass -File tests\native\Export-TestResults.ps1
 ```
-Verifies the real `1cv8c.exe` process, platform version, VERITY window, foreground PID, UI controls and expression resources. Writes `results.json`. GUI chat submission remains blocked (reported as FAIL, not hidden).
+Verifies the real `1cv8c.exe` process, platform version, VERITY window, foreground PID, UI controls and expression resources. Writes `results.json`. Since Stage 055, chat submission, history rendering, Edit input and history change are verified through the real form with verified-foreground Unicode `SendInput` and keyboard activation; failed input is recorded and not retried.
+
+## Stage 055 - native GUI input reliability
+```
+powershell -ExecutionPolicy Bypass -File tests\native\Verify-VerityNative.ps1
+powershell -ExecutionPolicy Bypass -File tests\native\Invoke-GuiTextPatternProbe.ps1
+powershell -ExecutionPolicy Bypass -File tests\native\Invoke-GuiKeyboardTest.ps1 -Infobase <disposable-infobase-copy>
+```
+All GUI scripts share `tests/native/VerityGuiInput.ps1`, which selects real UIA `ControlType.Edit`/`Button` controls, verifies target foreground ownership and GUI-thread focus/active state before every `SendInput`, records before/after diagnostics, and stops on refused/zero/partial input without automatic retry. The optional keyboard lifecycle test covers message submission, duplicates, ordering, Unicode, assistant replies, new/restored conversations and empty-input guard. Stage 055 unified result: **108 PASS / 0 FAIL / 3 BLOCKED / 1 NOT RUN**. See `reports/STAGE_055_GUI_RELIABILITY.md`.
 
 ## Stage 045 limitation (superseded by 045.1/045.2)
 Initial ProgID investigation was wrong; `V83.COMConnector` is in fact registered to the stock 8.3.27.1859 comcntr.dll. `1cv8.exe` exposes no `/Execute` option.

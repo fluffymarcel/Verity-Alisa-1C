@@ -383,7 +383,7 @@ try {
             } catch { Add-Test 'preferences_restored_after_tests' 'FAIL' $_.Exception.Message $null }
         }
     }
-    Add-Test 'gui_chat_automation' 'BLOCKED' 'UIA/SendInput/clipboard text injection still fails; COM BSL PASS is not GUI PASS.' $null
+    # GUI chat automation is verified by the native GUI keyboard tests in Run-AllNativeTests.ps1, not by this COM suite.
 }
 catch { Add-Test 'harness' 'FAIL' $_.Exception.Message $null }
 finally {
