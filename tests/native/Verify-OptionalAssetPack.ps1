@@ -1,0 +1,21 @@
+[CmdletBinding()]
+param([string]$Root='',[string]$OutFile='')
+$ErrorActionPreference='Stop'
+if([string]::IsNullOrWhiteSpace($Root)){$Root=Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path))}
+$validator=Join-Path $Root 'tools\assets\Validate-OptionalAssetPack.ps1'
+$names=@('VerityMascot','VerityExpressionIdle','VerityExpressionHappy','VerityExpressionSmug','VerityExpressionConfused','VerityExpressionSuspicious','VerityExpressionOffended','VerityExpressionEvilGrin','VerityExpressionWholesome','VerityExpressionSleepy','VerityExpressionChaos','VerityExpressionGenius','VerityExpressionShocked')
+$base=Join-Path $env:TEMP ('verity-artpack-tests-'+[guid]::NewGuid().ToString('N'))
+$results=New-Object System.Collections.Generic.List[object]
+function Add-Result([string]$n,[string]$s,[string]$d){$results.Add([pscustomobject]@{name=$n;status=$s;detail=$d})}
+function Run-Validator([string]$dir){$p=Start-Process powershell.exe -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File',('"'+$validator+'"'),'-PackagePath',('"'+$dir+'"')) -Wait -PassThru -NoNewWindow;return $p.ExitCode}
+function Write-Manifest([string]$dir,[string]$rights){$assets=New-Object System.Collections.Generic.List[object];$sum=New-Object System.Collections.Generic.List[string];foreach($f in (Get-ChildItem (Join-Path $dir 'payload') -Recurse -File|Sort-Object FullName)){$rel=$f.FullName.Substring($dir.TrimEnd('\').Length+1)-replace '\\','/';$hash=(Get-FileHash $f.FullName -Algorithm SHA256).Hash.ToLowerInvariant();$assets.Add([pscustomobject]@{path=$rel;bytes=$f.Length;sha256=$hash});$sum.Add("$hash  $rel")};$manifest=[pscustomobject]@{schema=1;packageType='verity-artwork';rightsStatus=$rights;permissionEvidence='fixture-only evidence marker; no redistribution authorized';assets=@($assets.ToArray())};$mp=Join-Path $dir 'manifest.json';$json=$manifest|ConvertTo-Json -Depth 5;[IO.File]::WriteAllText($mp,$json,(New-Object Text.UTF8Encoding($false)));$sum.Add(((Get-FileHash $mp -Algorithm SHA256).Hash.ToLowerInvariant()+'  manifest.json'));[IO.File]::WriteAllText((Join-Path $dir 'SHA256SUMS.txt'),(($sum|Sort-Object)-join "`n")+"`n",(New-Object Text.UTF8Encoding($false)))}
+try{
+  Add-Type -AssemblyName System.Drawing
+  $valid=Join-Path $base 'valid';$cp=Join-Path $valid 'payload\src\1c\CommonPictures';New-Item -ItemType Directory -Force $cp|Out-Null
+  foreach($n in $names){$d=Join-Path $cp $n;New-Item -ItemType Directory -Force (Join-Path $d 'Ext\Picture')|Out-Null;[IO.File]::WriteAllText((Join-Path $d 'Ext\Picture.xml'),'<?xml version="1.0" encoding="UTF-8"?><Fixture/>',(New-Object Text.UTF8Encoding($false)));$bmp=New-Object Drawing.Bitmap 128,128;$bmp.Save((Join-Path $d 'Ext\Picture\Picture.png'),[Drawing.Imaging.ImageFormat]::Png);$bmp.Dispose()}
+  Write-Manifest $valid 'VERIFIED';$code=Run-Validator $valid;Add-Result 'valid_complete_fixture' $(if($code -eq 0){'PASS'}else{'FAIL'}) "exit=$code"
+  $bad=Join-Path $base 'rights';Copy-Item $valid $bad -Recurse;Write-Manifest $bad 'UNVERIFIED';$code=Run-Validator $bad;Add-Result 'unverified_rights_rejected' $(if($code -ne 0){'PASS'}else{'FAIL'}) "exit=$code"
+  $incomplete=Join-Path $base 'incomplete';Copy-Item $valid $incomplete -Recurse;Remove-Item (Join-Path $incomplete 'payload\src\1c\CommonPictures\VerityMascot\Ext\Picture\Picture.png');$code=Run-Validator $incomplete;Add-Result 'incomplete_pack_rejected' $(if($code -ne 0){'PASS'}else{'FAIL'}) "exit=$code"
+  $tampered=Join-Path $base 'tampered';Copy-Item $valid $tampered -Recurse;Add-Content (Join-Path $tampered 'payload\src\1c\CommonPictures\VerityMascot\Ext\Picture.xml') '<tampered/>';$code=Run-Validator $tampered;Add-Result 'tampered_payload_rejected' $(if($code -ne 0){'PASS'}else{'FAIL'}) "exit=$code"
+} catch {Add-Result 'asset_fixture_runner' 'FAIL' $_.Exception.Message} finally {if(Test-Path $base){[IO.Directory]::Delete($base,$true)}}
+$result=[pscustomobject]@{timestamp=(Get-Date -Format o);summary=[pscustomobject]@{PASS=@($results|? status -eq PASS).Count;FAIL=@($results|? status -eq FAIL).Count};tests=@($results.ToArray())};$result|ConvertTo-Json -Depth 6;if($OutFile){[IO.File]::WriteAllText([IO.Path]::GetFullPath($OutFile),($result|ConvertTo-Json -Depth 6),(New-Object Text.UTF8Encoding($false)))};if($result.summary.FAIL){exit 1}

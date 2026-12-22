@@ -38,7 +38,7 @@
 							<ToolTip>
 								<v8:item>
 									<v8:lang>en</v8:lang>
-									<v8:content>Bright-yellow spherical mascot with oval dark eyes and an oversized toothy grin</v8:content>
+									<v8:content>Optional character artwork; omitted in the artwork-free source package</v8:content>
 								</v8:item>
 							</ToolTip>
 							<Picture>
@@ -48,6 +48,17 @@
 							<ContextMenu name="MascotPictureContextMenu" id="25"/>
 							<ExtendedTooltip name="MascotPictureExtendedTooltip" id="26"/>
 						</PictureDecoration>
+						<LabelDecoration name="MascotFallback" id="82">
+							<Visible>false</Visible>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>en</v8:lang>
+									<v8:content>VERITY · artwork not installed</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="MascotFallbackContextMenu" id="83"/>
+							<ExtendedTooltip name="MascotFallbackExtendedTooltip" id="84"/>
+						</LabelDecoration>
 					</ChildItems>
 				</UsualGroup>
 				<UsualGroup name="TitleGroup" id="5">

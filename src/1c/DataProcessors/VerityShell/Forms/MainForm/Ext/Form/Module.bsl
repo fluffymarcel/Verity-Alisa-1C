@@ -19,6 +19,8 @@ EndProcedure
 
 &AtClient
 Procedure OnOpen(Cancel)
+	Items.MascotFallback.Visible = False;
+	Items.MascotPicture.Visible = True;
 	SetMascotExpressionClient(ThisObject.MascotExpression);
 EndProcedure
 
@@ -374,6 +376,8 @@ Procedure ApplyViewAtClient(View)
 	ThisObject.CharacterStatus = View.StatusText;
 	ThisObject.ConversationList = View.ListText;
 	ThisObject.MascotExpression = View.Expression;
+	Items.MascotFallback.Visible = False;
+	Items.MascotPicture.Visible = False;
 	If ThisObject.CharacterVisibility Then
 		SetMascotExpressionClient(View.Expression);
 	EndIf;
@@ -383,31 +387,46 @@ EndProcedure
 
 &AtClient
 Procedure SetMascotExpressionClient(ExprName)
-	If ExprName = "Happy" Then
-		Items.MascotPicture.Picture = PictureLib.VerityExpressionHappy;
-	ElsIf ExprName = "Smug" Then
-		Items.MascotPicture.Picture = PictureLib.VerityExpressionSmug;
-	ElsIf ExprName = "Confused" Then
-		Items.MascotPicture.Picture = PictureLib.VerityExpressionConfused;
-	ElsIf ExprName = "Suspicious" Then
-		Items.MascotPicture.Picture = PictureLib.VerityExpressionSuspicious;
-	ElsIf ExprName = "Offended" Then
-		Items.MascotPicture.Picture = PictureLib.VerityExpressionOffended;
-	ElsIf ExprName = "EvilGrin" Then
-		Items.MascotPicture.Picture = PictureLib.VerityExpressionEvilGrin;
-	ElsIf ExprName = "Wholesome" Then
-		Items.MascotPicture.Picture = PictureLib.VerityExpressionWholesome;
-	ElsIf ExprName = "Sleepy" Then
-		Items.MascotPicture.Picture = PictureLib.VerityExpressionSleepy;
-	ElsIf ExprName = "Chaos" Then
-		Items.MascotPicture.Picture = PictureLib.VerityExpressionChaos;
-	ElsIf ExprName = "Genius" Then
-		Items.MascotPicture.Picture = PictureLib.VerityExpressionGenius;
-	ElsIf ExprName = "Shocked" Then
-		Items.MascotPicture.Picture = PictureLib.VerityExpressionShocked;
-	Else
-		Items.MascotPicture.Picture = PictureLib.VerityExpressionIdle;
-	EndIf;
+	Items.MascotFallback.Visible = False;
+	Items.MascotPicture.Visible = True;
+	Try
+		If ExprName = "Happy" Then
+			Items.MascotPicture.Picture = PictureLib.VerityExpressionHappy;
+		ElsIf ExprName = "Smug" Then
+			Items.MascotPicture.Picture = PictureLib.VerityExpressionSmug;
+		ElsIf ExprName = "Confused" Then
+			Items.MascotPicture.Picture = PictureLib.VerityExpressionConfused;
+		ElsIf ExprName = "Suspicious" Then
+			Items.MascotPicture.Picture = PictureLib.VerityExpressionSuspicious;
+		ElsIf ExprName = "Offended" Then
+			Items.MascotPicture.Picture = PictureLib.VerityExpressionOffended;
+		ElsIf ExprName = "EvilGrin" Then
+			Items.MascotPicture.Picture = PictureLib.VerityExpressionEvilGrin;
+		ElsIf ExprName = "Wholesome" Then
+			Items.MascotPicture.Picture = PictureLib.VerityExpressionWholesome;
+		ElsIf ExprName = "Sleepy" Then
+			Items.MascotPicture.Picture = PictureLib.VerityExpressionSleepy;
+		ElsIf ExprName = "Chaos" Then
+			Items.MascotPicture.Picture = PictureLib.VerityExpressionChaos;
+		ElsIf ExprName = "Genius" Then
+			Items.MascotPicture.Picture = PictureLib.VerityExpressionGenius;
+		ElsIf ExprName = "Shocked" Then
+			Items.MascotPicture.Picture = PictureLib.VerityExpressionShocked;
+		Else
+			Items.MascotPicture.Picture = PictureLib.VerityExpressionIdle;
+		EndIf;
+		If Items.MascotPicture.Picture.Width = 0 Then
+			Items.MascotPicture.Visible = False;
+			Items.MascotFallback.Visible = True;
+		Else
+			Items.MascotPicture.Visible = True;
+			Items.MascotFallback.Visible = False;
+		EndIf;
+	Except
+		// Artwork is optional. Keep the native form usable when the asset pack is absent or incomplete.
+		Items.MascotPicture.Visible = False;
+		Items.MascotFallback.Visible = True;
+	EndTry;
 EndProcedure
 
 #endregion
