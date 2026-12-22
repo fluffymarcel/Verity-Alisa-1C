@@ -1,0 +1,50 @@
+{
+    "timestamp":  "2026-12-22T10:30:13.8747438+02:00",
+    "state":  "owner-action-required",
+    "findings":  [
+                     {
+                         "check":  "timestamp",
+                         "value":  "2026-12-22T10:30:13.8044181+02:00"
+                     },
+                     {
+                         "check":  "platform_installed",
+                         "value":  false
+                     },
+                     {
+                         "check":  "client_version",
+                         "value":  null
+                     },
+                     {
+                         "check":  "license_files_found",
+                         "value":  0
+                     },
+                     {
+                         "check":  "hardware_key_detected",
+                         "value":  "NOT RUN (requires platform diagnostic utility and owner authorization)"
+                     },
+                     {
+                         "check":  "software_license_detected",
+                         "value":  "unknown"
+                     },
+                     {
+                         "check":  "license_state",
+                         "value":  "owner-action-required"
+                     },
+                     {
+                         "check":  "activation_paths",
+                         "value":  "hardware key|software license wizard|eligible Developer-Community license (temporary, non-commercial)"
+                     },
+                     {
+                         "check":  "credentials_bundled",
+                         "value":  false
+                     },
+                     {
+                         "check":  "protection_dll_modified",
+                         "value":  false
+                     },
+                     {
+                         "check":  "hosts_redirects",
+                         "value":  false
+                     }
+                 ]
+}

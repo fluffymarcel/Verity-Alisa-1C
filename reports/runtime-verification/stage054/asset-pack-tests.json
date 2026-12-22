@@ -1,0 +1,29 @@
+{
+    "timestamp":  "2026-12-22T09:57:31.6342080+02:00",
+    "summary":  {
+                    "PASS":  4,
+                    "FAIL":  0
+                },
+    "tests":  [
+                  {
+                      "name":  "valid_complete_fixture",
+                      "status":  "PASS",
+                      "detail":  "exit=0"
+                  },
+                  {
+                      "name":  "unverified_rights_rejected",
+                      "status":  "PASS",
+                      "detail":  "exit=1"
+                  },
+                  {
+                      "name":  "incomplete_pack_rejected",
+                      "status":  "PASS",
+                      "detail":  "exit=1"
+                  },
+                  {
+                      "name":  "tampered_payload_rejected",
+                      "status":  "PASS",
+                      "detail":  "exit=1"
+                  }
+              ]
+}

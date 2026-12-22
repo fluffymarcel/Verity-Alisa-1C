@@ -1,0 +1,454 @@
+{
+    "timestamp":  "2026-12-22T10:29:20.0696585+02:00",
+    "platform":  "8.3.27.1859",
+    "testBase":  "C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\verity-com-test",
+    "bridge":  "ExternalConnectionModule -\u003e VerityConversationCore",
+    "tests":  [
+                  {
+                      "name":  "com_object",
+                      "status":  "PASS",
+                      "detail":  "V83.COMConnector created",
+                      "evidence":  {
+                                       "sha256":  "5957EB33B8B3E74C005DFADEB70D89DF17854A2EE70FE1ED49811D11BC0C6791"
+                                   }
+                  },
+                  {
+                      "name":  "com_connection",
+                      "status":  "PASS",
+                      "detail":  "connected to disposable file infobase",
+                      "evidence":  {
+                                       "testbase":  "C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\verity-com-test"
+                                   }
+                  },
+                  {
+                      "name":  "bridge_ping",
+                      "status":  "PASS",
+                      "detail":  "ExternalConnectionModule reached",
+                      "evidence":  {
+                                       "coreExpression":  "Happy",
+                                       "platform":  "8.3.27.1859",
+                                       "bridge":  "verity-external-bridge-v1",
+                                       "coreMood":  "Tsundere",
+                                       "configuration":  "VerityAlisaAI",
+                                       "coreAvailable":  "true"
+                                   }
+                  },
+                  {
+                      "name":  "core_delegation",
+                      "status":  "PASS",
+                      "detail":  "Ping read live Core state",
+                      "evidence":  {
+                                       "pingMood":  "Tsundere",
+                                       "stateMood":  "Tsundere"
+                                   }
+                  },
+                  {
+                      "name":  "send_message",
+                      "status":  "PASS",
+                      "detail":  "legacy SendMessage delegated",
+                      "evidence":  {
+                                       "Reply":  "Rizz у меня на нуле. Аура на максимуме.. калькулятор забывает про меня. Я фармлю ауру. Я шарик с характером..",
+                                       "Error":  "",
+                                       "ConversationId":  "vc-90",
+                                       "Mood":  "Happy",
+                                       "Expression":  "Happy"
+                                   }
+                  },
+                  {
+                      "name":  "get_history",
+                      "status":  "PASS",
+                      "detail":  "history roles/ordering",
+                      "evidence":  {
+                                       "count":  24
+                                   }
+                  },
+                  {
+                      "name":  "get_state",
+                      "status":  "PASS",
+                      "detail":  "state read through Core",
+                      "evidence":  {
+                                       "Reply":  "",
+                                       "Mood":  "Happy",
+                                       "Expression":  "Happy"
+                                   }
+                  },
+                  {
+                      "name":  "say_something",
+                      "status":  "PASS",
+                      "detail":  "SaySomething appended one entry to a clean conversation",
+                      "evidence":  {
+                                       "before":  0,
+                                       "after":  1
+                                   }
+                  },
+                  {
+                      "name":  "reset_session",
+                      "status":  "PASS",
+                      "detail":  "active session reset",
+                      "evidence":  {
+                                       "after":  0,
+                                       "mood":  "Idle"
+                                   }
+                  },
+                  {
+                      "name":  "persistence_reconnect",
+                      "status":  "PASS",
+                      "detail":  "same/new connection and new process",
+                      "evidence":  {
+                                       "reconnect":  true,
+                                       "process":  true,
+                                       "same":  true
+                                   }
+                  },
+                  {
+                      "name":  "session_isolation",
+                      "status":  "PASS",
+                      "detail":  "two conversations isolated and restored after reconnect",
+                      "evidence":  {
+                                       "idA":  "vc-91",
+                                       "aHasB":  false,
+                                       "errB":  "",
+                                       "listOk":  true,
+                                       "bHasA":  false,
+                                       "list":  "vc-1~vc-2~vc-3~vc-4~vc-5~vc-6~vc-7~vc-8~vc-9~vc-10~vc-11~vc-12~vc-13~vc-14~vc-15~vc-16~vc-17~vc-20~vc-21~vc-22~vc-25~vc-26~vc-27~vc-30~vc-31~vc-32~vc-35~vc-36~vc-37~vc-40~vc-41~vc-42~vc-45~vc-46~vc-47~vc-50~vc-51~vc-52~vc-55~vc-56~vc-57~vc-60~vc-61~vc-62~vc-65~vc-66~vc-67~vc-70~vc-71~vc-72~vc-75~vc-76~vc-77~vc-80~vc-81~vc-82~vc-85~vc-86~vc-87~vc-90~vc-91~vc-92~",
+                                       "idB":  "vc-92",
+                                       "restored":  true,
+                                       "restoredFlag":  "true",
+                                       "aHasA":  true,
+                                       "errA":  "",
+                                       "bHasB":  true
+                                   }
+                  },
+                  {
+                      "name":  "session_reset_isolation",
+                      "status":  "PASS",
+                      "detail":  "reset affects only target conversation",
+                      "evidence":  {
+                                       "archive":  "reset clears target history; no separate archive implemented",
+                                       "aCleared":  true,
+                                       "mood":  "Idle",
+                                       "bIntact":  true
+                                   }
+                  },
+                  {
+                      "name":  "user_isolation",
+                      "status":  "BLOCKED",
+                      "detail":  "SystemSettingsStorage is per authenticated 1C user by platform design, but no second authorized infobase user was provisioned; isolation was not simulated with a caller-supplied string.",
+                      "evidence":  {
+                                       "simulated":  false,
+                                       "storage":  "SystemSettingsStorage"
+                                   }
+                  },
+                  {
+                      "name":  "migration_status",
+                      "status":  "PASS",
+                      "detail":  "legacy data preserved; ownership ambiguity never assigned",
+                      "evidence":  {
+                                       "Status":  "no-legacy-data"
+                                   }
+                  },
+                  {
+                      "name":  "error_handling",
+                      "status":  "PASS",
+                      "detail":  "invalid ID, blank and long input handled safely",
+                      "evidence":  {
+                                       "blank":  {
+                                                     "Reply":  "",
+                                                     "Error":  "",
+                                                     "ConversationId":  "vc-92",
+                                                     "Mood":  "Idle",
+                                                     "Expression":  "Idle"
+                                                 },
+                                       "longOk":  true,
+                                       "invalid":  {
+                                                       "Reply":  "",
+                                                       "Error":  "InvalidConversationId",
+                                                       "ConversationId":  "",
+                                                       "Mood":  "Idle",
+                                                       "Expression":  "Idle"
+                                                   }
+                                   }
+                  },
+                  {
+                      "name":  "dialogue_extended",
+                      "status":  "PASS",
+                      "detail":  "RU/UK/Surzhyk/Unicode/punctuation/empty through production BSL",
+                      "evidence":  [
+                                       {
+                                           "input":  "Привет, Верити!",
+                                           "reply":  "Ну, спасибо. Я всё отрицаю. Ч-что. Я не ревную. Просто веду список. Спасибо. Я всё отрицаю.",
+                                           "mood":  "Happy",
+                                           "expression":  "Happy",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "Ты сегодня какая-то подозрительно милая.",
+                                           "reply":  "Ну, спасибо. Я всё отрицаю. Ч-что. Я не ревную. Просто веду список. Спасибо. Я всё отрицаю.",
+                                           "mood":  "Happy",
+                                           "expression":  "Happy",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "А почему?",
+                                           "reply":  "Это запрос на ауру. Принято. Брат. Я не ревную. Просто веду список. И вот теперь ты в моей таблице.",
+                                           "mood":  "Genius",
+                                           "expression":  "Genius",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "Что ты задумала?",
+                                           "reply":  "Интересно. Очень даже. Брат. Я не ревную. Просто веду список. И вот теперь ты в моей таблице.",
+                                           "mood":  "Intellectual",
+                                           "expression":  "Genius",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "Привіт, Вериті!",
+                                           "reply":  "Ну, спасибо. Я всё отрицаю. Ч-что. Я не ревную. Просто веду список. Спасибо. Я всё отрицаю.",
+                                           "mood":  "Happy",
+                                           "expression":  "Happy",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "Я тобі довіряю.",
+                                           "reply":  "Это запрос на ауру. Принято. Брат. Я не ревную. Просто веду список. И вот теперь ты в моей таблице.",
+                                           "mood":  "Chaos",
+                                           "expression":  "Chaos",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "А чому?",
+                                           "reply":  "Это запрос на ауру. Принято. Брат. Я не ревную. Просто веду список. И вот теперь ты в моей таблице.",
+                                           "mood":  "Chaos",
+                                           "expression":  "Chaos",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "Що ти задумала?",
+                                           "reply":  "Это запрос на ауру. Принято. Брат. Я не ревную. Просто веду список. И вот теперь ты в моей таблице.",
+                                           "mood":  "Chaos",
+                                           "expression":  "Chaos",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "Привіт, Верити, як справи?!",
+                                           "reply":  "Ну, спасибо. Я всё отрицаю. Ч-что. Я не ревную. Просто веду список. Спасибо. Я всё отрицаю.",
+                                           "mood":  "Happy",
+                                           "expression":  "Happy",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "Класно! 😊",
+                                           "reply":  "Это запрос на ауру. Принято. Брат. Я не ревную. Просто веду список. И вот теперь ты в моей таблице.",
+                                           "mood":  "Chaos",
+                                           "expression":  "Chaos",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "   ",
+                                           "reply":  "",
+                                           "mood":  "Idle",
+                                           "expression":  "Idle",
+                                           "ok":  true
+                                       },
+                                       {
+                                           "input":  "",
+                                           "reply":  "",
+                                           "mood":  "Idle",
+                                           "expression":  "Idle",
+                                           "ok":  true
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "expression_mapping",
+                      "status":  "PASS",
+                      "detail":  "BSL-selected expressions map to the 12 expression resources; GUI picture update tested separately",
+                      "evidence":  {
+                                       "pictures":  12,
+                                       "mascotPresent":  true,
+                                       "missing":  [
+
+                                                   ],
+                                       "unmapped":  [
+
+                                                    ]
+                                   }
+                  },
+                  {
+                      "name":  "preferences_defaults",
+                      "status":  "PASS",
+                      "detail":  "preference set readable with validated values",
+                      "evidence":  {
+                                       "ReducedMotion":  "false",
+                                       "ThemeMode":  "Brainrot",
+                                       "ShowStatus":  "true",
+                                       "LanguageMode":  "Auto",
+                                       "ShowTimestamps":  "true",
+                                       "CharacterVisibility":  "true"
+                                   }
+                  },
+                  {
+                      "name":  "preferences_save_restore",
+                      "status":  "PASS",
+                      "detail":  "save returns normalized stored values",
+                      "evidence":  {
+                                       "ReducedMotion":  "false",
+                                       "ThemeMode":  "Balanced",
+                                       "ShowStatus":  "false",
+                                       "LanguageMode":  "Russian",
+                                       "ShowTimestamps":  "false",
+                                       "CharacterVisibility":  "false"
+                                   }
+                  },
+                  {
+                      "name":  "preferences_persistence_reconnect",
+                      "status":  "PASS",
+                      "detail":  "preferences survive a new COM connection",
+                      "evidence":  {
+                                       "ReducedMotion":  "false",
+                                       "ThemeMode":  "Balanced",
+                                       "ShowStatus":  "false",
+                                       "LanguageMode":  "Russian",
+                                       "ShowTimestamps":  "false",
+                                       "CharacterVisibility":  "false"
+                                   }
+                  },
+                  {
+                      "name":  "preferences_invalid_values",
+                      "status":  "PASS",
+                      "detail":  "unknown theme/language rejected; booleans coerced; no fake Ukrainian mode",
+                      "evidence":  {
+                                       "ReducedMotion":  "true",
+                                       "ThemeMode":  "Brainrot",
+                                       "ShowStatus":  "false",
+                                       "LanguageMode":  "Auto",
+                                       "ShowTimestamps":  "false",
+                                       "CharacterVisibility":  "true"
+                                   }
+                  },
+                  {
+                      "name":  "conversation_title_fallback",
+                      "status":  "PASS",
+                      "detail":  "empty conversation has fallback title, zero count, created timestamp",
+                      "evidence":  {
+                                       "updated":  "22.12.2026 08:29:19",
+                                       "id":  "vc-93",
+                                       "created":  "22.12.2026 08:29:19",
+                                       "count":  "0",
+                                       "active":  "true",
+                                       "title":  "Нова розмова"
+                                   }
+                  },
+                  {
+                      "name":  "conversation_title_derived",
+                      "status":  "PASS",
+                      "detail":  "title derived from first user message, truncated, 2 stored entries",
+                      "evidence":  {
+                                       "updated":  "22.12.2026 08:29:19",
+                                       "id":  "vc-93",
+                                       "created":  "22.12.2026 08:29:19",
+                                       "count":  "2",
+                                       "active":  "true",
+                                       "title":  "Заголовок разговора для проверки жжжжжжжжжжжжжжжжжжжжжжжжжжж..."
+                                   }
+                  },
+                  {
+                      "name":  "conversation_listing_active",
+                      "status":  "PASS",
+                      "detail":  "exactly one active conversation marker after restore",
+                      "evidence":  {
+                                       "active":  1,
+                                       "total":  63
+                                   }
+                  },
+                  {
+                      "name":  "conversation_open_continue",
+                      "status":  "PASS",
+                      "detail":  "restored conversation continues and appends 2 entries",
+                      "evidence":  {
+                                       "before":  2,
+                                       "after":  4
+                                   }
+                  },
+                  {
+                      "name":  "conversation_delete",
+                      "status":  "PASS",
+                      "detail":  "targeted deletion clears only the selected conversation",
+                      "evidence":  {
+                                       "h1Empty":  true,
+                                       "deleted":  "true",
+                                       "unrelatedIntact":  true
+                                   }
+                  },
+                  {
+                      "name":  "conversation_delete_invalid",
+                      "status":  "PASS",
+                      "detail":  "unregistered ID cannot be deleted",
+                      "evidence":  {
+                                       "Error":  "InvalidConversationId",
+                                       "NewActiveId":  "",
+                                       "ConversationId":  "vc-99999999",
+                                       "Deleted":  "false"
+                                   }
+                  },
+                  {
+                      "name":  "conversation_delete_active_switch",
+                      "status":  "PASS",
+                      "detail":  "deleting the active conversation selects a valid active replacement",
+                      "evidence":  {
+                                       "newActive":  "vc-92"
+                                   }
+                  },
+                  {
+                      "name":  "expression_default_state",
+                      "status":  "PASS",
+                      "detail":  "new conversation starts Idle/Idle",
+                      "evidence":  {
+                                       "Reply":  "",
+                                       "Error":  "",
+                                       "ConversationId":  "vc-95",
+                                       "Mood":  "Idle",
+                                       "Expression":  "Idle"
+                                   }
+                  },
+                  {
+                      "name":  "expression_state_restored",
+                      "status":  "PASS",
+                      "detail":  "stored state matches the generated reply after send",
+                      "evidence":  {
+                                       "expression":  "Happy",
+                                       "mood":  "Happy"
+                                   }
+                  },
+                  {
+                      "name":  "language_mode_russian",
+                      "status":  "PASS",
+                      "detail":  "Russian mode produces no English slang tags across 14 replies and 6 spontaneous phrases",
+                      "evidence":  {
+                                       "violations":  [
+
+                                                      ]
+                                   }
+                  },
+                  {
+                      "name":  "preferences_restored_after_tests",
+                      "status":  "PASS",
+                      "detail":  "original preferences restored after the suite",
+                      "evidence":  {
+                                       "ReducedMotion":  "false",
+                                       "ThemeMode":  "Brainrot",
+                                       "ShowStatus":  "true",
+                                       "LanguageMode":  "Auto",
+                                       "ShowTimestamps":  "true",
+                                       "CharacterVisibility":  "true"
+                                   }
+                  },
+                  {
+                      "name":  "gui_chat_automation",
+                      "status":  "BLOCKED",
+                      "detail":  "UIA/SendInput/clipboard text injection still fails; COM BSL PASS is not GUI PASS.",
+                      "evidence":  null
+                  }
+              ]
+}

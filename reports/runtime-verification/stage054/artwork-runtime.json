@@ -1,0 +1,39 @@
+{
+    "timestamp":  "2026-12-22T09:57:26.2251175+02:00",
+    "summary":  {
+                    "PASS":  6,
+                    "FAIL":  0
+                },
+    "tests":  [
+                  {
+                      "name":  "all_known_moods_dispatch",
+                      "status":  "PASS",
+                      "detail":  "known expressions retain their PictureLib dispatch"
+                  },
+                  {
+                      "name":  "picture_assignment_guarded",
+                      "status":  "PASS",
+                      "detail":  "picture assignments are guarded; failure hides picture and reveals fallback"
+                  },
+                  {
+                      "name":  "fallback_control_declared",
+                      "status":  "PASS",
+                      "detail":  "neutral native fallback exists"
+                  },
+                  {
+                      "name":  "visibility_independent",
+                      "status":  "PASS",
+                      "detail":  "character visibility/status controls remain wired"
+                  },
+                  {
+                      "name":  "conversation_pipeline_untouched",
+                      "status":  "PASS",
+                      "detail":  "send, restore and preference paths remain present"
+                  },
+                  {
+                      "name":  "no_image_substitution",
+                      "status":  "PASS",
+                      "detail":  "no synthetic/downloaded image fallback"
+                  }
+              ]
+}
