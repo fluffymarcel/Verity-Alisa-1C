@@ -105,6 +105,18 @@ function Invoke-Platform([string[]]$platformArgs) {
   $p = Start-Process -FilePath $Script:SelectedPlatformExe -ArgumentList ($quoted -join ' ') -Wait -PassThru
   Log ("1cv8 exited with code " + $p.ExitCode + ": " + ($platformArgs -join ' '))
   Assert ($p.ExitCode -eq 0) ("1C step failed with exit code " + $p.ExitCode + ": " + ($platformArgs -join ' '))
+  if ($platformArgs -contains '/CheckConfig') {
+    $checkLog = $platformArgs[$platformArgs.IndexOf('/Out') + 1]
+    if (Test-Path -LiteralPath $checkLog) {
+      $checkBytes = [IO.File]::ReadAllBytes($checkLog)
+      $checkText = if ($checkBytes.Length -ge 3 -and $checkBytes[0] -eq 0xEF -and $checkBytes[1] -eq 0xBB -and $checkBytes[2] -eq 0xBF) {
+        [Text.Encoding]::UTF8.GetString($checkBytes, 3, $checkBytes.Length - 3)
+      } else {
+        [Text.Encoding]::Default.GetString($checkBytes)
+      }
+      Assert (-not ($checkText -match '(?im)^.*(ошиб|Помил|error|fail).*$')) "1C CheckConfig reported validation errors in $checkLog"
+    }
+  }
 }
 
 Log 'VERITY ALISA AI public source installation started'

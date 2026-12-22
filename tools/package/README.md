@@ -14,11 +14,13 @@ From the repository root, after the intended files are tracked by Git:
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\package\New-PublicSourcePackage.ps1
 ```
 
-Default output:
+Default Stage 054 output:
 
 ```text
-dist\VERITY-ALISA-AI-v0.1.0-preview-source.zip
+dist\VERITY-ALISA-AI-v0.1.1-preview-source.zip
 ```
+
+Stage 053 archive `dist\VERITY-ALISA-AI-v0.1.0-preview-source.zip` is intentionally preserved. Stage 054 adds the artwork-free runtime fallback, optional asset-pack validator/docs, license/artwork decision records and new tests.
 
 The builder uses a fixed entry timestamp, sorted archive entries and one top-level directory. Building twice from identical tracked content must produce the same SHA-256. It refuses to build if an included text file contains a known owner-machine path or a probable secret pattern.
 

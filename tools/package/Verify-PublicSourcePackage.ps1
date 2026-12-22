@@ -69,10 +69,12 @@ try {
   $required = @(
     'README.md','INSTALL.md','CHANGELOG.md','CONTRIBUTING.md','SECURITY.md','THIRD_PARTY_NOTICES.md',
     'docs/INSTALLATION.md','docs/BUILDING.md','docs/DISTRIBUTION.md','docs/ROADMAP.md',
-    'docs/RELEASE_NOTES_0.1.0_PREVIEW.md','reports/PUBLIC_DISTRIBUTION_AUDIT.md',
+    'docs/RELEASE_NOTES_0.1.0_PREVIEW.md','docs/OPTIONAL_ARTWORK_PACK.md','docs/PREVIEW_READINESS_CHECKLIST.md','reports/PUBLIC_DISTRIBUTION_AUDIT.md',
+    'reports/PROJECT_LICENSE_DECISION.md','reports/ARTWORK_RIGHTS_REGISTER.md',
     'src/1c/Configuration.xml','tools/install/Install.ps1','tools/install/Uninstall.ps1',
     'tools/install/Diagnose-License.ps1','tools/install/README.md',
     'tools/package/New-PublicSourcePackage.ps1','tools/package/Verify-PublicSourcePackage.ps1','tools/package/README.md',
+    'tools/assets/Validate-OptionalAssetPack.ps1','tools/assets/README.md','tests/native/Verify-ArtworkFreeRuntime.ps1','tests/native/Verify-OptionalAssetPack.ps1',
     'PUBLIC_PACKAGE_MANIFEST.json','SHA256SUMS.txt'
   )
   $missing = @($required | Where-Object { -not (Has-File $_) })
@@ -94,7 +96,7 @@ try {
   $cpMissing = @($commonPictures | Where-Object { -not (Has-File "src/1c/CommonPictures/$_.xml") })
   Add-Check 'common_picture_metadata_present' ($cpMissing.Count -eq 0) ($cpMissing -join ', ')
 
-  $forbiddenPaths = @($all | Where-Object { $_ -match '(?i)(^|/)(\.git|node_modules|target|dist|release|\.private-build|runtime-verification|tests|old|active|prompts|Installer)(/|$)' })
+  $forbiddenPaths = @($all | Where-Object { $_ -match '(?i)(^|/)(\.git|node_modules|target|dist|release|\.private-build|runtime-verification|old|active|prompts|Installer)(/|$)' -or ($_ -match '^tests/' -and $_ -notmatch '^tests/native/(Verify-ArtworkFreeRuntime|Verify-OptionalAssetPack)\.ps1$') })
   Add-Check 'no_private_or_machine_artifact_directories' ($forbiddenPaths.Count -eq 0) ($forbiddenPaths -join ', ')
 
   $machinePattern = '(?i)(' + ('D:\\Windows-' + 'Lib') + '|' + ('C:\\Users\\' + 'roman') + '|' + ('1C-' + 'Infobases') + '|' + ('AppData\\Local\\Temp\\' + 'opencode') + '|' + ('\.private-' + 'build\\') + ')'

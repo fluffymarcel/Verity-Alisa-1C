@@ -34,9 +34,9 @@ $exclusionRules = @(
   [pscustomobject]@{ Reason='artwork/icon binary omitted pending redistribution-rights review'; Pattern='\.(png|ico|jpe?g|gif|webp|bmp|tiff?)$' }
   [pscustomobject]@{ Reason='1C CommonPicture payload omitted for no-artwork configuration mode'; Pattern='^src/1c/CommonPictures/[^/]+/Ext/Picture(\.xml|/.*)$' }
   [pscustomobject]@{ Reason='runtime verification logs and screenshots omitted'; Pattern='^reports/runtime-verification/' }
-  [pscustomobject]@{ Reason='internal release/project/environment reports omitted'; Pattern='^reports/(?!ASSET_REGISTER\.md$|PUBLIC_DISTRIBUTION_AUDIT\.md$).*$' }
+  [pscustomobject]@{ Reason='internal release/project/environment reports omitted'; Pattern='^reports/(?!ASSET_REGISTER\.md$|PUBLIC_DISTRIBUTION_AUDIT\.md$|PROJECT_LICENSE_DECISION\.md$|ARTWORK_RIGHTS_REGISTER\.md$).*$' }
   [pscustomobject]@{ Reason='environment-specific bootstrap and prompt files omitted'; Pattern='^(CODEX_BOOTSTRAP_AND_EXECUTE\.md|CODEX_FIRST_MESSAGE\.md|START_WITH_CODEX\.md|Initialize-VerityProject\.ps1|Install-VerityPrompt\.ps1|VERITY_PROMPT_001_ENVIRONMENT_AUDIT\.md|tools/(Initialize-VerityProject|Install-VerityPrompt|Start-VerityCodex|Inspect-Verity1CEnvironment|Sync-Verity1C)\.ps1)$' }
-  [pscustomobject]@{ Reason='machine-bound native test harness omitted'; Pattern='^tests/' }
+  [pscustomobject]@{ Reason='machine-bound native test harness omitted'; Pattern='^tests/(?!native/(Verify-ArtworkFreeRuntime|Verify-OptionalAssetPack)\.ps1$).*' }
   [pscustomobject]@{ Reason='repository automation, agent metadata and internal planning omitted'; Pattern='^(\.github/.*|\.gitignore$|AGENTS\.md|PACKAGE_MANIFEST\.json|active/.*|old/.*|prompts/.*|docs/INDEX\.md|docs/CODEX_WORKFLOW\.md|docs/ADR/0002-private-1c-offline-bundle\.md|tools/validate-repo\.ps1)$' }
 )
 
