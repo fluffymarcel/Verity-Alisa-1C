@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-12-22T09:11:00.7764940+02:00",
+  "package": "VERITY-ALISA-AI-v0.1.0-preview-source.zip",
+  "sha256": "3d29dcd083f7978d2ab6a6deb960b8bcd9721c2e74509acf699dee606a3bddfc",
+  "bytes": 253618,
+  "buildA": "3d29dcd083f7978d2ab6a6deb960b8bcd9721c2e74509acf699dee606a3bddfc",
+  "buildB": "3d29dcd083f7978d2ab6a6deb960b8bcd9721c2e74509acf699dee606a3bddfc",
+  "reproducible": true,
+  "entries": 130,
+  "sourceFiles": 128,
+  "omittedFiles": 139
+}

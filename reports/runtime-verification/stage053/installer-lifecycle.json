@@ -1,0 +1,38 @@
+﻿{
+    "summary":  {
+                    "PASS":  6,
+                    "FAIL":  0
+                },
+    "tests":  [
+                  {
+                      "name":  "fresh_auto_discovery_from_package",
+                      "status":  "PASS",
+                      "detail":  "exit=0"
+                  },
+                  {
+                      "name":  "platformexe_override",
+                      "status":  "PASS",
+                      "detail":  "exit=0"
+                  },
+                  {
+                      "name":  "identical_reinstall_no_backup",
+                      "status":  "PASS",
+                      "detail":  "backup=False"
+                  },
+                  {
+                      "name":  "changed_install_backup",
+                      "status":  "PASS",
+                      "detail":  "exit=0 backup=True"
+                  },
+                  {
+                      "name":  "missing_platform_actionable_exit_2",
+                      "status":  "PASS",
+                      "detail":  "exit=2 appCreated=False"
+                  },
+                  {
+                      "name":  "uninstall_infobase_preserved",
+                      "status":  "PASS",
+                      "detail":  "exit=0 preservedDirs=1 appRemoved=True"
+                  }
+              ]
+}

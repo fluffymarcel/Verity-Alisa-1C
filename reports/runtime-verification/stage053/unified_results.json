@@ -1,0 +1,854 @@
+{
+    "timestamp":  "2026-12-22T09:09:16.1498691+02:00",
+    "platform":  "8.3.27.1859",
+    "summary":  {
+                    "PASS":  102,
+                    "FAIL":  4,
+                    "BLOCKED":  5,
+                    "NOT RUN":  1
+                },
+    "layers":  [
+                   {
+                       "layer":  "static_metadata",
+                       "PASS":  52,
+                       "FAIL":  0,
+                       "BLOCKED":  0,
+                       "NOT RUN":  0
+                   },
+                   {
+                       "layer":  "bsl_execution",
+                       "PASS":  23,
+                       "FAIL":  0,
+                       "BLOCKED":  1,
+                       "NOT RUN":  0
+                   },
+                   {
+                       "layer":  "persistence",
+                       "PASS":  12,
+                       "FAIL":  0,
+                       "BLOCKED":  2,
+                       "NOT RUN":  0
+                   },
+                   {
+                       "layer":  "native_process",
+                       "PASS":  7,
+                       "FAIL":  0,
+                       "BLOCKED":  0,
+                       "NOT RUN":  0
+                   },
+                   {
+                       "layer":  "gui_input",
+                       "PASS":  2,
+                       "FAIL":  4,
+                       "BLOCKED":  1,
+                       "NOT RUN":  0
+                   },
+                   {
+                       "layer":  "visual_rendering",
+                       "PASS":  2,
+                       "FAIL":  0,
+                       "BLOCKED":  0,
+                       "NOT RUN":  0
+                   },
+                   {
+                       "layer":  "deployment",
+                       "PASS":  2,
+                       "FAIL":  0,
+                       "BLOCKED":  1,
+                       "NOT RUN":  1
+                   },
+                   {
+                       "layer":  "packaging",
+                       "PASS":  2,
+                       "FAIL":  0,
+                       "BLOCKED":  0,
+                       "NOT RUN":  0
+                   }
+               ],
+    "tests":  [
+                  {
+                      "group":  "static",
+                      "name":  "core_module_exists",
+                      "status":  "PASS",
+                      "detail":  "",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "core_exports",
+                      "status":  "PASS",
+                      "detail":  "18",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "core_persistence",
+                      "status":  "PASS",
+                      "detail":  "SystemSettingsStorage (per authenticated user)",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "core_session_isolation",
+                      "status":  "PASS",
+                      "detail":  "namespaced conversation IDs validated by Core",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "core_migration",
+                      "status":  "PASS",
+                      "detail":  "legacy preserved, never reassigned",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "core_engine_call",
+                      "status":  "PASS",
+                      "detail":  "real production engine",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "core_history_metadata",
+                      "status":  "PASS",
+                      "detail":  "title/created/updated/count/active summary fields",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "core_title_from_first_message",
+                      "status":  "PASS",
+                      "detail":  "derived title, no summarizer",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "core_delete_validation",
+                      "status":  "PASS",
+                      "detail":  "delete gated by registered user conversation ID",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "core_bounded_context",
+                      "status":  "PASS",
+                      "detail":  "active history bounded to 24 entries",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "core_language_passthrough",
+                      "status":  "PASS",
+                      "detail":  "language preference reaches the engine",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_calls_core",
+                      "status":  "PASS",
+                      "detail":  "send/say/history via controller",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_no_engine_duplicate",
+                      "status":  "PASS",
+                      "detail":  "no duplicated generation",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "mascot_binding",
+                      "status":  "PASS",
+                      "detail":  "12",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "expression_fallback",
+                      "status":  "PASS",
+                      "detail":  "unknown expression falls back to Idle",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_history_navigation",
+                      "status":  "PASS",
+                      "detail":  "new/open/delete/refresh handlers",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_delete_confirmation",
+                      "status":  "PASS",
+                      "detail":  "modal confirmation before deletion",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_duplicate_submission_guard",
+                      "status":  "PASS",
+                      "detail":  "re-entrancy guard around send",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_no_false_success",
+                      "status":  "PASS",
+                      "detail":  "failed generation is not rendered as a successful reply",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_single_view_refresh",
+                      "status":  "PASS",
+                      "detail":  "view uses one authoritative refresh from server state",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_preferences_applied",
+                      "status":  "PASS",
+                      "detail":  "visibility preferences drive real controls",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_preference_input_validation",
+                      "status":  "PASS",
+                      "detail":  "invalid theme/language input is not silently saved and does not overwrite the field",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_visibility_property",
+                      "status":  "PASS",
+                      "detail":  "English script uses Visible for form items (Visibility is not a field)",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_diagnostics",
+                      "status":  "PASS",
+                      "detail":  "diagnostics read real Core state",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "controller_module_exists",
+                      "status":  "PASS",
+                      "detail":  "",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "controller_exports",
+                      "status":  "PASS",
+                      "detail":  "23",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "controller_preferences",
+                      "status":  "PASS",
+                      "detail":  "preferences persistence",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "controller_delegation",
+                      "status":  "PASS",
+                      "detail":  "delegates to conversation core with language mode",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "controller_preference_validation",
+                      "status":  "PASS",
+                      "detail":  "allowed-value validation with safe defaults",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "controller_language_honesty",
+                      "status":  "PASS",
+                      "detail":  "only Auto/Russian offered; Ukrainian/Surzhyk not faked",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "controller_history_api",
+                      "status":  "PASS",
+                      "detail":  "history API shared by form and bridge",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "engine_language_mode",
+                      "status":  "PASS",
+                      "detail":  "Russian mode suppresses English slang tags",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "engine_slang_gating",
+                      "status":  "PASS",
+                      "detail":  "Russian mode replaces the slang clause, not just the trailing tag",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "engine_spontaneous_language",
+                      "status":  "PASS",
+                      "detail":  "spontaneous phrases honour the language mode",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "controller_say_language",
+                      "status":  "PASS",
+                      "detail":  "say-something passes the stored language mode",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "engine_personalities",
+                      "status":  "PASS",
+                      "detail":  "six personalities preserved",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "bridge_history_api",
+                      "status":  "PASS",
+                      "detail":  "detailed list and delete exposed over COM",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "bridge_preferences_api",
+                      "status":  "PASS",
+                      "detail":  "preferences exposed over COM",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "bridge_while_loops",
+                      "status":  "PASS",
+                      "detail":  "ExternalConnectionModule avoids For loops (platform constraint)",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "config_registration",
+                      "status":  "PASS",
+                      "detail":  "Core, Controller and ExternalConnectionModule registered",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "config_script_variant",
+                      "status":  "PASS",
+                      "detail":  "English script variant",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "expression_resources",
+                      "status":  "PASS",
+                      "detail":  "",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "mascot_resource",
+                      "status":  "PASS",
+                      "detail":  "base mascot picture",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_items_exist",
+                      "status":  "PASS",
+                      "detail":  "refs=6 missing=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "expression_artwork_size",
+                      "status":  "PASS",
+                      "detail":  "oversized=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_attributes_exist",
+                      "status":  "PASS",
+                      "detail":  "refs=17 missing=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_commands_exist",
+                      "status":  "PASS",
+                      "detail":  "refs=DeleteConversation,Diagnostics,NewConversation,OpenConversation,RefreshConversations,SaySomething,SendMessage missing=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_commands_have_handlers",
+                      "status":  "PASS",
+                      "detail":  "actions=7 missing=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_events_have_handlers",
+                      "status":  "PASS",
+                      "detail":  "events=OnCreateAtServer,OnOpen,PreferencesOnChange missing=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_datapaths_exist",
+                      "status":  "PASS",
+                      "detail":  "datapaths=15 missing=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_picture_refs_exist",
+                      "status":  "PASS",
+                      "detail":  "pictures=12 missing=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_no_duplicate_items",
+                      "status":  "PASS",
+                      "detail":  "",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "config",
+                      "name":  "configuration_registration",
+                      "status":  "PASS",
+                      "detail":  "Core, Controller and ExternalConnectionModule registered",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "config",
+                      "name":  "LoadConfigFromFiles",
+                      "status":  "PASS",
+                      "detail":  "exit=0",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "config",
+                      "name":  "CheckConfig",
+                      "status":  "PASS",
+                      "detail":  "exit=0",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "config",
+                      "name":  "UpdateDBCfg",
+                      "status":  "PASS",
+                      "detail":  "exit=0",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "com_object",
+                      "status":  "PASS",
+                      "detail":  "V83.COMConnector created",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "com_connection",
+                      "status":  "PASS",
+                      "detail":  "connected to disposable file infobase",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "bridge_ping",
+                      "status":  "PASS",
+                      "detail":  "ExternalConnectionModule reached",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "core_delegation",
+                      "status":  "PASS",
+                      "detail":  "Ping read live Core state",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "send_message",
+                      "status":  "PASS",
+                      "detail":  "legacy SendMessage delegated",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "get_history",
+                      "status":  "PASS",
+                      "detail":  "history roles/ordering",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "get_state",
+                      "status":  "PASS",
+                      "detail":  "state read through Core",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "say_something",
+                      "status":  "PASS",
+                      "detail":  "SaySomething appended one entry to a clean conversation",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "reset_session",
+                      "status":  "PASS",
+                      "detail":  "active session reset",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "persistence_reconnect",
+                      "status":  "PASS",
+                      "detail":  "same/new connection and new process",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "session_isolation",
+                      "status":  "PASS",
+                      "detail":  "two conversations isolated and restored after reconnect",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "session_reset_isolation",
+                      "status":  "PASS",
+                      "detail":  "reset affects only target conversation",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "user_isolation",
+                      "status":  "BLOCKED",
+                      "detail":  "SystemSettingsStorage is per authenticated 1C user by platform design, but no second authorized infobase user was provisioned; isolation was not simulated with a caller-supplied string.",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "migration_status",
+                      "status":  "PASS",
+                      "detail":  "legacy data preserved; ownership ambiguity never assigned",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "error_handling",
+                      "status":  "PASS",
+                      "detail":  "invalid ID, blank and long input handled safely",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "dialogue_extended",
+                      "status":  "PASS",
+                      "detail":  "RU/UK/Surzhyk/Unicode/punctuation/empty through production BSL",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "expression_mapping",
+                      "status":  "PASS",
+                      "detail":  "BSL-selected expressions map to the 12 expression resources; GUI picture update tested separately",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "preferences_defaults",
+                      "status":  "PASS",
+                      "detail":  "preference set readable with validated values",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "preferences_save_restore",
+                      "status":  "PASS",
+                      "detail":  "save returns normalized stored values",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "preferences_persistence_reconnect",
+                      "status":  "PASS",
+                      "detail":  "preferences survive a new COM connection",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "preferences_invalid_values",
+                      "status":  "PASS",
+                      "detail":  "unknown theme/language rejected; booleans coerced; no fake Ukrainian mode",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "conversation_title_fallback",
+                      "status":  "PASS",
+                      "detail":  "empty conversation has fallback title, zero count, created timestamp",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "conversation_title_derived",
+                      "status":  "PASS",
+                      "detail":  "title derived from first user message, truncated, 2 stored entries",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "conversation_listing_active",
+                      "status":  "PASS",
+                      "detail":  "exactly one active conversation marker after restore",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "conversation_open_continue",
+                      "status":  "PASS",
+                      "detail":  "restored conversation continues and appends 2 entries",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "conversation_delete",
+                      "status":  "PASS",
+                      "detail":  "targeted deletion clears only the selected conversation",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "conversation_delete_invalid",
+                      "status":  "PASS",
+                      "detail":  "unregistered ID cannot be deleted",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "conversation_delete_active_switch",
+                      "status":  "PASS",
+                      "detail":  "deleting the active conversation selects a valid active replacement",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "expression_default_state",
+                      "status":  "PASS",
+                      "detail":  "new conversation starts Idle/Idle",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "expression_state_restored",
+                      "status":  "PASS",
+                      "detail":  "stored state matches the generated reply after send",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "language_mode_russian",
+                      "status":  "PASS",
+                      "detail":  "Russian mode produces no English slang tags across 14 replies and 6 spontaneous phrases",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "preferences_restored_after_tests",
+                      "status":  "PASS",
+                      "detail":  "original preferences restored after the suite",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "gui_chat_automation",
+                      "status":  "BLOCKED",
+                      "detail":  "UIA/SendInput/clipboard text injection still fails; COM BSL PASS is not GUI PASS.",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "platform_version",
+                      "status":  "PASS",
+                      "detail":  "8.3.27.1859",
+                      "layer":  "native_process"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "client_window",
+                      "status":  "PASS",
+                      "detail":  "VERITY ALISA AI",
+                      "layer":  "native_process"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "foreground_pid",
+                      "status":  "PASS",
+                      "detail":  "fg=9800 target=9800",
+                      "layer":  "native_process"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "visual_capture",
+                      "status":  "PASS",
+                      "detail":  "native_startup.png 1150x596",
+                      "layer":  "native_process"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "ui_controls",
+                      "status":  "PASS",
+                      "detail":  "input=True send=True say=True history=True",
+                      "layer":  "gui_input"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "history_navigation_controls",
+                      "status":  "PASS",
+                      "detail":  "5/5 history navigation controls visible in UIA",
+                      "layer":  "native_process"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "preference_controls",
+                      "status":  "PASS",
+                      "detail":  "4/4 persisted preference controls visible in UIA",
+                      "layer":  "native_process"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "chat_submissions",
+                      "status":  "FAIL",
+                      "detail":  "0/5 (UIA SetValue may not reach 1C form attribute)",
+                      "layer":  "gui_input"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "history_nonempty",
+                      "status":  "FAIL",
+                      "detail":  "ValuePattern unavailable",
+                      "layer":  "gui_input"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "expression_resources",
+                      "status":  "PASS",
+                      "detail":  "missing=",
+                      "layer":  "visual_rendering"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "expression_bindings",
+                      "status":  "PASS",
+                      "detail":  "12",
+                      "layer":  "visual_rendering"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "managed_form_no_child_hwnd",
+                      "status":  "PASS",
+                      "detail":  "childWindows=0; UIA elements=125",
+                      "layer":  "native_process"
+                  },
+                  {
+                      "group":  "gui_input",
+                      "name":  "form_ready",
+                      "status":  "PASS",
+                      "detail":  "pid=21212",
+                      "layer":  "gui_input"
+                  },
+                  {
+                      "group":  "gui_input",
+                      "name":  "edit_value_after_insert",
+                      "status":  "FAIL",
+                      "detail":  "method=TextPattern failed: Exception calling \"GetCurrentPattern\" with \"1\" argument(s): \"Unsupported Pattern.\" value=",
+                      "layer":  "gui_input"
+                  },
+                  {
+                      "group":  "gui_input",
+                      "name":  "history_changed",
+                      "status":  "FAIL",
+                      "detail":  "before=0 after=0",
+                      "layer":  "gui_input"
+                  },
+                  {
+                      "group":  "gui_input",
+                      "name":  "keyboard_input_capability",
+                      "status":  "BLOCKED",
+                      "detail":  "managed edit cannot receive UIA focus; no child HWND; foreground cannot be verified from automation session",
+                      "layer":  "gui_input"
+                  },
+                  {
+                      "group":  "isolation",
+                      "name":  "multi_user_isolation",
+                      "status":  "BLOCKED",
+                      "detail":  "no second authenticated 1C user safely provisioned; no caller-supplied user-ID simulation",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "installer",
+                      "name":  "script_syntax",
+                      "status":  "PASS",
+                      "detail":  "PowerShell parser",
+                      "layer":  "deployment"
+                  },
+                  {
+                      "group":  "installer",
+                      "name":  "idempotent_install_uninstall",
+                      "status":  "NOT RUN",
+                      "detail":  "full disposable-directory run recorded in Stage 046 evidence",
+                      "layer":  "deployment"
+                  },
+                  {
+                      "group":  "bundle",
+                      "name":  "internal_checksums",
+                      "status":  "PASS",
+                      "detail":  "bundle=VERITY-ALISA-1C-Offline-stage048 checked=170 mismatches=0",
+                      "layer":  "packaging"
+                  },
+                  {
+                      "group":  "bundle",
+                      "name":  "picture_completeness",
+                      "status":  "PASS",
+                      "detail":  "pictures=13 missing=",
+                      "layer":  "packaging"
+                  },
+                  {
+                      "group":  "license",
+                      "name":  "diagnostic_executed",
+                      "status":  "PASS",
+                      "detail":  "tools/install/Diagnose-License.ps1",
+                      "layer":  "deployment"
+                  },
+                  {
+                      "group":  "license",
+                      "name":  "license_activation",
+                      "status":  "BLOCKED",
+                      "detail":  "genuine license/owner action required; no credentials or bypass bundled",
+                      "layer":  "deployment"
+                  }
+              ]
+}
