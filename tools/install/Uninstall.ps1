@@ -21,12 +21,14 @@ if(Test-Path $lnk){
   }
 }
 if(Test-Path $InfobaseDir){
+  $destRoot = $PreservedRoot
+  [System.IO.Directory]::CreateDirectory($destRoot) | Out-Null
   if($ConfirmRemoveInfobase){
     $dest="$InfobaseDir.removed-$(Get-Date -Format yyyyMMdd_HHmmss)"
     [System.IO.Directory]::Move($InfobaseDir,$dest)
     Write-Host "Infobase moved to $dest (recoverable). Permanent deletion was not performed."
   } else {
-    $dest="$PreservedRoot\VERITY-ALISA-AI-Infobase-preserved-$(Get-Date -Format yyyyMMdd_HHmmss)"
+    $dest="$destRoot\VERITY-ALISA-AI-Infobase-preserved-$(Get-Date -Format yyyyMMdd_HHmmss)"
     [System.IO.Directory]::Move($InfobaseDir,$dest)
     Write-Host "User infobase preserved at $dest"
   }
