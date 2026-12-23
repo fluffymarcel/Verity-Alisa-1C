@@ -69,7 +69,7 @@ try {
   $required = @(
     'README.md','INSTALL.md','CHANGELOG.md','CONTRIBUTING.md','SECURITY.md','THIRD_PARTY_NOTICES.md',
     'docs/INSTALLATION.md','docs/BUILDING.md','docs/DISTRIBUTION.md','docs/ROADMAP.md',
-    'docs/RELEASE_NOTES_0.1.2_PREVIEW.md','docs/RELEASE_NOTES_0.1.0_PREVIEW.md','docs/OPTIONAL_ARTWORK_PACK.md','docs/PREVIEW_READINESS_CHECKLIST.md','reports/PUBLIC_DISTRIBUTION_AUDIT.md',
+    'docs/RELEASE_NOTES_0.1.3_PREVIEW.md','docs/RELEASE_NOTES_0.1.2_PREVIEW.md','docs/RELEASE_NOTES_0.1.0_PREVIEW.md','docs/OPTIONAL_ARTWORK_PACK.md','docs/PREVIEW_READINESS_CHECKLIST.md','reports/PUBLIC_DISTRIBUTION_AUDIT.md',
     'reports/PROJECT_LICENSE_DECISION.md','reports/ARTWORK_RIGHTS_REGISTER.md',
     'src/1c/Configuration.xml','tools/install/Install.ps1','tools/install/Uninstall.ps1',
     'tools/install/Diagnose-License.ps1','tools/install/README.md',

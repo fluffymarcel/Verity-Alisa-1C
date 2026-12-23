@@ -4,7 +4,7 @@
 
 VERITY ALISA AI is an independent, parody-inspired character concept implemented as a native 1C:Enterprise configuration with BSL modules and a managed-form chat shell. It is a **native 1C companion, not a standalone replacement** for 1C:Enterprise or for a general-purpose AI assistant. No public GitHub Release has been published yet.
 
-> **Publication status:** source-only package candidate v0.1.2-preview prepared for review; **not published**. The project has no code license yet and the mascot/expression/icon artwork has not passed redistribution-rights review. See [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md).
+> **Publication status:** source-only package candidate `v0.1.3-preview` prepared for review; **not published**. The project has no code license yet and the mascot/expression/icon artwork has not passed redistribution-rights review. See [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md).
 
 ## What is included in the public source package
 
@@ -29,7 +29,7 @@ VERITY ALISA AI is an independent, parody-inspired character concept implemented
 
 - The dialogue engine is deterministic and rule-based. It is **not** a neural network or large language model and has no semantic understanding.
 - Mascot/expression/icon artwork is excluded from the public source package. The 1C configuration keeps `CommonPictures` metadata objects but no image payload; the shell runs with its normal text/controls and platform default icons. Expressions and mascot are not rendered in this package.
-- Native GUI chat input is verified end-to-end by the Stage 055/056 regression on Windows 11 with 1C:Enterprise 8.3.27.1859: real thin-client `Edit` and `Button` controls, verified-foreground Unicode keyboard input and keyboard Send activation, 5/5 message submissions, history updates and a 14/14 keyboard lifecycle test. The harness is environment-specific and does not replace per-machine acceptance testing.
+- Native GUI chat input is verified end-to-end in the project test environment (Stage 055-057 regression on Windows 11 with 1C:Enterprise 8.3.27.1859): real thin-client `Edit` and `Button` controls, verified-foreground Unicode keyboard input and keyboard Send activation, 5/5 message submissions, history updates and a 14/14 keyboard lifecycle test. The harness is environment-specific and does not replace per-machine acceptance testing.
 - Clean-machine isolated install/uninstall, second authenticated 1C user isolation and genuine license activation remain BLOCKED owner/environment gates.
 - No voice, microphone, audio or speech recognition.
 - The Rust/Tauri desktop shell in `apps/desktop/` and `ui/` is experimental source only, not a published release and not buildable into an installer from this package while icon artwork is excluded. It is not a replacement for the native 1C companion.
@@ -66,7 +66,8 @@ See [INSTALL.md](INSTALL.md), [docs/INSTALLATION.md](docs/INSTALLATION.md) and [
 - [Project license decision package](reports/PROJECT_LICENSE_DECISION.md)
 - [Artwork rights register](reports/ARTWORK_RIGHTS_REGISTER.md)
 - [Third-party notices](THIRD_PARTY_NOTICES.md)
-- [Release notes (0.1.2-preview candidate)](docs/RELEASE_NOTES_0.1.2_PREVIEW.md) - [historical 0.1.0-preview notes](docs/RELEASE_NOTES_0.1.0_PREVIEW.md)
+- [Release notes (0.1.3-preview candidate)](docs/RELEASE_NOTES_0.1.3_PREVIEW.md)
+- [Historical 0.1.2-preview notes](docs/RELEASE_NOTES_0.1.2_PREVIEW.md) · [historical 0.1.0-preview notes](docs/RELEASE_NOTES_0.1.0_PREVIEW.md)
 - [Public distribution audit](reports/PUBLIC_DISTRIBUTION_AUDIT.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)

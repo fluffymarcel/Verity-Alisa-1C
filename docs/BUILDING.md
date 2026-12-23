@@ -36,20 +36,20 @@ Manual Designer path: load `src/1c/` through **Configuration → XML files → L
 
 ### Build reproducibly
 
-From the repository root, with all intended files tracked by Git:
+From a clean clone of the intended committed tree (so unrelated working-tree edits are not packaged):
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\package\New-PublicSourcePackage.ps1
 ```
 
-Output defaults to `dist\VERITY-ALISA-AI-v0.1.2-preview-source.zip`. The builder uses sorted entries, one top-level folder and a fixed timestamp. Two builds from identical tracked content must have the same SHA-256.
+Output defaults to `dist\VERITY-ALISA-AI-v0.1.3-preview-source.zip`. The builder uses sorted entries, one top-level folder and a fixed timestamp. For reproducibility, build from two separate clean clones of the same commit and compare the SHA-256; both must match.
 
 ### Verify package
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\package\Verify-PublicSourcePackage.ps1 `
-  -Package dist\VERITY-ALISA-AI-v0.1.2-preview-source.zip `
-  -OutFile reports\runtime-verification\stage056\public-package-verification.json
+  -Package dist\VERITY-ALISA-AI-v0.1.3-preview-source.zip `
+  -OutFile reports\runtime-verification\stage058\public-package-verification.json
 ```
 
 Verification checks required docs, manifest/checksums, archive order/timestamp, absence of artwork/picture payloads/platform binaries/private artifacts/machine paths/secrets, XML well-formedness and PowerShell syntax.
@@ -67,16 +67,12 @@ Repository commands (owner environment):
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\validate-repo.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File tests\native\Run-AllNativeTests.ps1 `
-  -OutDir reports\runtime-verification\stage056
-powershell -NoProfile -ExecutionPolicy Bypass -File tests\native\Invoke-InstallerLifecycleTests.ps1 `
-  -Package dist\VERITY-ALISA-AI-v0.1.2-preview-source.zip `
-  -PlatformExe <path-to-1cv8.exe> `
-  -OutFile reports\runtime-verification\stage056\installer-lifecycle.json
+  -OutDir reports\runtime-verification\stage058
 ```
 
-`tools\validate-repo.ps1` expects the artwork payload files present in the repository tree. In the no-artwork public package, use `Verify-PublicSourcePackage.ps1` instead.
+The unified runner invokes the disposable installer lifecycle test against the candidate archive and records both unified and lifecycle evidence. `tools\validate-repo.ps1` expects the artwork payload files present in the repository tree. In the no-artwork public package, use `Verify-PublicSourcePackage.ps1` instead.
 
-Stage 055/056 regression baseline: **108 PASS, 0 FAIL, 3 BLOCKED, 1 NOT RUN**. Native GUI keyboard input is verified end-to-end by the Stage 055 verified-foreground `SendInput` harness; COM/BSL PASS alone is still not treated as GUI proof. The installer lifecycle test runs only on disposable directories and infobases.
+Stage 057 regression baseline: **109 PASS, 0 FAIL, 3 BLOCKED, 0 NOT RUN**; disposable installer lifecycle **22 PASS / 0 FAIL**. Native GUI keyboard input is verified end-to-end by the verified-foreground `SendInput` harness; COM/BSL PASS alone is still not treated as GUI proof. The installer lifecycle test runs only on disposable directories and infobases. Final Stage 058 candidate verification evidence is recorded in the repository-only `reports/STAGE_058_FINAL_RELEASE_READINESS.md` and `reports/runtime-verification/stage058/`.
 
 ## Documentation and rights gates
 
@@ -88,4 +84,5 @@ Stage 055/056 regression baseline: **108 PASS, 0 FAIL, 3 BLOCKED, 1 NOT RUN**. N
 - Artwork rights register: `reports/ARTWORK_RIGHTS_REGISTER.md`
 - Third-party dependency notes: `THIRD_PARTY_NOTICES.md`
 - Audit evidence: `reports/PUBLIC_DISTRIBUTION_AUDIT.md`
-- Release notes: `docs/RELEASE_NOTES_0.1.0_PREVIEW.md`
+- Current release notes: `docs/RELEASE_NOTES_0.1.3_PREVIEW.md`
+- Historical release notes: `docs/RELEASE_NOTES_0.1.2_PREVIEW.md`, `docs/RELEASE_NOTES_0.1.0_PREVIEW.md`

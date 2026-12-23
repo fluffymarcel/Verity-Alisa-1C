@@ -34,6 +34,6 @@ Never attach infobases, logs containing secrets, or API keys.
 ## Testing policy
 
 - CI runs static checks only; GitHub-hosted runners cannot execute the licensed local 1C platform.
-- Native configuration validation is performed locally.
-- End-to-end keyboard testing is performed manually by a human; synthetic key injection is unreliable in this environment.
+- Native configuration validation is performed locally against the user's licensed 1C platform.
+- The verified native GUI keyboard-path harness under `tests/native/` may be used in a disposable environment; manual acceptance testing is still required per machine. Synthetic key injection is unreliable outside the verified foreground/session conditions.
 - Do not claim runtime behavior that was not actually observed.

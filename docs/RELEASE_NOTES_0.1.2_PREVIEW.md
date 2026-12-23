@@ -1,5 +1,7 @@
 # VERITY ALISA AI 0.1.2-preview - Source Candidate Notes
 
+> **Historical document (Stage 056).** This describes the earlier `0.1.2-preview` candidate snapshot and is superseded by `docs/RELEASE_NOTES_0.1.3_PREVIEW.md`. Statements below about regression totals, package checksums and lifecycle results describe that historical stage only. It remains here for audit history.
+
 **Status: PREPARED FOR REVIEW - NOT PUBLISHED.** No GitHub Release, tag or download URL exists for this candidate. The repository-only decisions and full status matrix are in `reports/STAGE_056_OWNER_DECISIONS.md` and `reports/STAGE_056_RELEASE_READINESS.md`.
 
 ## Summary

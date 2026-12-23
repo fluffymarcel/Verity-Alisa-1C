@@ -18,7 +18,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\install\Install.ps1
 
 Options: `-InstallDir`, `-InfobaseDir`, `-PlatformExe`, `-ShortcutPath`, `-UseExistingPlatform` (compatibility; discovery is default), `-SkipChecksums`, `-SkipShortcut`, `-SkipDiagnostics`.
 
-### Stage 053 public-model behavior
+### Public-model behavior
 
 - **Platform discovery:** if `-PlatformExe` is omitted, checks standard Windows 1C install roots and standard uninstall registry entries read-only. Accepts only 8.3.27.x `1cv8.exe` (or resolves sibling `1cv8.exe` for `1cv8c.exe`).
 - **Actionable failure:** missing or incompatible platform logs the requirement and exits with code `2`; no files are installed and no license activation is attempted. Message directs the user to install/license 1C:Enterprise 8.3.27.x themselves or pass `-PlatformExe`.

@@ -13,8 +13,8 @@
 param(
   [string]$Root = '',
   [string]$OutputPath = '',
-  [string]$Version = '0.1.2-preview',
-  [string]$SourceDate = '2026-12-22T00:00:00Z'
+  [string]$Version = '0.1.3-preview',
+  [string]$SourceDate = '2026-12-23T00:00:00Z'
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression

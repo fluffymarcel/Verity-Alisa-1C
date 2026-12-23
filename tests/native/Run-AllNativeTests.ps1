@@ -5,7 +5,7 @@ param(
   [string]$TestBase = "C:\Users\roman\AppData\Local\Temp\opencode\verity-com-test",
   [string]$Package = ''
 )
-if ([string]::IsNullOrWhiteSpace($Package)) { $Package = Join-Path $Root 'dist\VERITY-ALISA-AI-v0.1.2-preview-source.zip' }
+if ([string]::IsNullOrWhiteSpace($Package)) { $Package = Join-Path $Root 'dist\VERITY-ALISA-AI-v0.1.3-preview-source.zip' }
 [System.IO.Directory]::CreateDirectory($OutDir)|Out-Null
 $all=New-Object System.Collections.Generic.List[object]
 function Add($g,$n,$s,$d){$script:all+=[pscustomobject]@{group=$g;name=$n;status=$s;detail=$d}}

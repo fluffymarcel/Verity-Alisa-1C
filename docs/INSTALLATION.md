@@ -1,6 +1,6 @@
 # Installation Guide
 
-This document describes installing VERITY ALISA AI from the **source-only public package**. The package is prepared for review and is **not yet a published GitHub Release**.
+This document describes installing VERITY ALISA AI `0.1.3-preview` from the **source-only public package**. The package is prepared for review and is **not yet a published GitHub Release**. It is a Preview/experimental native 1C companion, not production-ready software.
 
 ## 1. Before you install
 
@@ -19,7 +19,7 @@ From the extracted package root:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\package\Verify-PublicSourcePackage.ps1 `
-  -Package ..\VERITY-ALISA-AI-v0.1.2-preview-source.zip
+  -Package ..\VERITY-ALISA-AI-v0.1.3-preview-source.zip
 ```
 
 Or verify individual files listed in `SHA256SUMS.txt`. `Install.ps1` also verifies `SHA256SUMS.txt` before deployment unless `-SkipChecksums` is supplied.
@@ -79,7 +79,7 @@ The public package omits the entire 1C picture payload layer and every image/ico
 - Chat input, Send and the short say-something command are visible and can be used manually.
 - Check `<InstallDir>\install-report.txt` and the `%TEMP%` log for platform version and exit codes.
 - Run `Diagnose-License.ps1 -OutFile <json>` to record platform/license diagnostics without credentials.
-- Repository regression verifies the native GUI keyboard path in the project test environment (5/5 message submissions, history rendering/update, 14/14 keyboard lifecycle checks). Clean-machine, second authenticated-user and genuine-license acceptance remain separate BLOCKED environment gates; see `reports/STAGE_056_RELEASE_READINESS.md` in the repository.
+- Repository regression verifies the native GUI keyboard path in the project test environment (5/5 message submissions, history rendering/update, 14/14 keyboard lifecycle checks). Clean-machine, second authenticated-user and genuine-license acceptance remain separate BLOCKED environment gates; see `reports/STAGE_058_FINAL_RELEASE_READINESS.md` in the repository (repository-only).
 
 ## 7. Uninstall
 
