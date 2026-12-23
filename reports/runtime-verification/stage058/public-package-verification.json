@@ -1,0 +1,142 @@
+{
+    "timestamp":  "2026-12-23T15:02:57.0121540+02:00",
+    "package":  "D:\\Windows-Lib\\1C\\Verity_alisa\\dist\\VERITY-ALISA-AI-v0.1.3-preview-source.zip",
+    "packageSha256":  "c4ece8d3c79a9ae79fd2a8ceb8edb5e68246e0ccd65aa6865a031efe76a6a3a2",
+    "packageBytes":  279889,
+    "summary":  {
+                    "PASS":  26,
+                    "FAIL":  0
+                },
+    "checks":  [
+                   {
+                       "name":  "archive_nonempty",
+                       "status":  "PASS",
+                       "detail":  "entries=140"
+                   },
+                   {
+                       "name":  "archive_no_directory_entries",
+                       "status":  "PASS",
+                       "detail":  "directoryEntries=0"
+                   },
+                   {
+                       "name":  "archive_safe_entry_names",
+                       "status":  "PASS",
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "archive_no_duplicate_entries",
+                       "status":  "PASS",
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "archive_single_top_level_directory",
+                       "status":  "PASS",
+                       "detail":  "VERITY-ALISA-AI-v0.1.3-preview-source"
+                   },
+                   {
+                       "name":  "archive_entries_sorted",
+                       "status":  "PASS",
+                       "detail":  "deterministic sorted order"
+                   },
+                   {
+                       "name":  "archive_fixed_entry_timestamp",
+                       "status":  "PASS",
+                       "detail":  "2026-12-23T00:00:00.0000000+02:00"
+                   },
+                   {
+                       "name":  "required_files_present",
+                       "status":  "PASS",
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "no_license_file_invented",
+                       "status":  "PASS",
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "no_binary_or_stock_payloads",
+                       "status":  "PASS",
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "no_1c_picture_payloads",
+                       "status":  "PASS",
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "no_picture_layer_files",
+                       "status":  "PASS",
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "common_picture_metadata_present",
+                       "status":  "PASS",
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "no_private_or_machine_artifact_directories",
+                       "status":  "PASS",
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "no_machine_specific_paths",
+                       "status":  "PASS",
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "no_secret_patterns",
+                       "status":  "PASS",
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "checksums_format",
+                       "status":  "PASS",
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "checksums_cover_all_files",
+                       "status":  "PASS",
+                       "detail":  "missing=; extra="
+                   },
+                   {
+                       "name":  "checksums_match_content",
+                       "status":  "PASS",
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "manifest_metadata",
+                       "status":  "PASS",
+                       "detail":  "schema=1; status=prepared-not-published; license=no-license-granted-see-docs-DISTRIBUTION-md; artwork=excluded-pending-redistribution-rights-review"
+                   },
+                   {
+                       "name":  "manifest_file_list",
+                       "status":  "PASS",
+                       "detail":  "missing=; extra="
+                   },
+                   {
+                       "name":  "manifest_file_hashes",
+                       "status":  "PASS",
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "xml_well_formed",
+                       "status":  "PASS",
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "powershell_syntax",
+                       "status":  "PASS",
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "installer_no_bundled_setup_or_download",
+                       "status":  "PASS",
+                       "detail":  "no installer payload or download logic in public Install.ps1"
+                   },
+                   {
+                       "name":  "readme_preview_and_native_scope",
+                       "status":  "PASS",
+                       "detail":  "README states Preview status and native 1C companion scope"
+                   }
+               ]
+}

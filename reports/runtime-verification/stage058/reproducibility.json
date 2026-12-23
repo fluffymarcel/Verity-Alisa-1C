@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-12-23T15:03:23.5815562+02:00",
+  "package": "VERITY-ALISA-AI-v0.1.3-preview-source.zip",
+  "sha256": "c4ece8d3c79a9ae79fd2a8ceb8edb5e68246e0ccd65aa6865a031efe76a6a3a2",
+  "bytes": 279889,
+  "buildA": "c4ece8d3c79a9ae79fd2a8ceb8edb5e68246e0ccd65aa6865a031efe76a6a3a2",
+  "buildB": "c4ece8d3c79a9ae79fd2a8ceb8edb5e68246e0ccd65aa6865a031efe76a6a3a2",
+  "reproducible": true,
+  "entries": 140,
+  "sourceFiles": 138,
+  "generatedMetadataFiles": 2,
+  "omittedFiles": 227,
+  "includedBytes": 915317,
+  "buildSourceCommit": "8648ee36c17c3ad6bd4a6eac9b80187b914e9dda",
+  "buildMethod": "two builds from separate clean local clones at buildSourceCommit using tools/package/New-PublicSourcePackage.ps1; no uncommitted working-tree changes included. Later commits in Stage 058 add repository-only reports/evidence excluded from the archive, so archive content and hash are unchanged.",
+  "preservedArchives": {
+    "stage053": "3d29dcd083f7978d2ab6a6deb960b8bcd9721c2e74509acf699dee606a3bddfc",
+    "stage054": "ae5874f201537112f85bb5dffb2a5319b432bfdf9c681b347abab6de7e8cb4e9",
+    "stage056": "1d57af9fe92401201fbf5eb035be6682522ce0417ce353860e5c867284032f69"
+  }
+}

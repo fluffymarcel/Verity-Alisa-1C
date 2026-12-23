@@ -1,0 +1,266 @@
+{
+    "timestamp":  "2026-12-23T15:05:26.7241117+02:00",
+    "package":  "VERITY-ALISA-AI-v0.1.3-preview-source.zip",
+    "packageSha256":  "c4ece8d3c79a9ae79fd2a8ceb8edb5e68246e0ccd65aa6865a031efe76a6a3a2",
+    "platformVersion":  "8.3.27.1859",
+    "totals":  {
+                   "PASS":  22,
+                   "FAIL":  0
+               },
+    "tests":  [
+                  {
+                      "name":  "candidate_package_extracted",
+                      "status":  "PASS",
+                      "detail":  "candidate source archive extracted with installer, uninstaller, diagnostic and checksums",
+                      "evidence":  {
+                                       "packageBytes":  279889,
+                                       "packageSha256":  "c4ece8d3c79a9ae79fd2a8ceb8edb5e68246e0ccd65aa6865a031efe76a6a3a2",
+                                       "package":  "VERITY-ALISA-AI-v0.1.3-preview-source.zip"
+                                   }
+                  },
+                  {
+                      "name":  "fresh_install_auto_discovery",
+                      "status":  "PASS",
+                      "detail":  "automatic read-only platform discovery installed into disposable dirs; no explicit -PlatformExe supplied",
+                      "evidence":  {
+                                       "platformReportedVersion":  "8.3.27.1859",
+                                       "installLogExists":  true,
+                                       "outputTail":  "2026-12-23T15:04:42.3322768+02:00 Configuration loaded, checked and database updated. Public source packages omit mascot/expression artwork; the native shell runs without the artwork image payloads.\r 2026-12-23T15:04:42.3895072+02:00 Shortcut created: C:\\Users\\roman\\AppData\\Local\\Temp\\verity-stage056-lifecycle-ba6bde1940074e849fdb86aa3dcd2e68\\desktop\\VERITY ALISA AI.lnk\r 2026-12-23T15:04:42.3916011+02:00 Optional BSL bridge diagnostic harness is not included in the public source package; diagnostics skipped\r 2026-12-23T15:04:42.3959435+02:00 Installation complete. LICENSE_STATE=owner-action-required BSL_BRIDGE=skipped LOG=C:\\Users\\roman\\AppData\\Local\\Temp\\verity-install-20261223_150431-19492.log\r ",
+                                       "infobaseCreated":  true,
+                                       "exit":  0
+                                   }
+                  },
+                  {
+                      "name":  "fresh_install_config_matches_no_artwork",
+                      "status":  "PASS",
+                      "detail":  "deployed src/1c matches extracted package; no artwork, icons or 1C picture payload deployed",
+                      "evidence":  {
+                                       "binaryArtifacts":  0,
+                                       "assetsDirPresent":  false,
+                                       "treeHashMatches":  true,
+                                       "picturePayload":  0
+                                   }
+                  },
+                  {
+                      "name":  "fresh_install_license_report",
+                      "status":  "PASS",
+                      "detail":  "unactivated environment reported owner-action-required; absent optional BSL diagnostics skipped safely",
+                      "evidence":  {
+                                       "packageDiagnosticsNotice":  true,
+                                       "bslBridgeSkipped":  true,
+                                       "licenseOwnerAction":  true
+                                   }
+                  },
+                  {
+                      "name":  "fresh_install_shortcut_disposable",
+                      "status":  "PASS",
+                      "detail":  "disposable shortcut targets the discovered licensed platform and infobase, with no unverified icon",
+                      "evidence":  {
+                                       "targetMatchesReportedPlatform":  true,
+                                       "argumentsContainInfobase":  true,
+                                       "customIconUsed":  false,
+                                       "exists":  true
+                                   }
+                  },
+                  {
+                      "name":  "seed_user_data",
+                      "status":  "PASS",
+                      "detail":  "conversation, message and preferences written through production COM bridge",
+                      "evidence":  {
+                                       "historyContainsMarker":  true,
+                                       "language":  "Russian",
+                                       "historyCount":  2,
+                                       "conversationCreated":  true,
+                                       "sendError":  "",
+                                       "theme":  "Calm"
+                                   }
+                  },
+                  {
+                      "name":  "repeat_install_idempotent",
+                      "status":  "PASS",
+                      "detail":  "identical reinstall with explicit -PlatformExe verified checksums, created no backup and kept the override in the report",
+                      "evidence":  {
+                                       "explicitOverrideReported":  true,
+                                       "checksumsVerified":  true,
+                                       "identicalMessage":  true,
+                                       "previousBackupExists":  false,
+                                       "exit":  0
+                                   }
+                  },
+                  {
+                      "name":  "repeat_install_preserves_user_data",
+                      "status":  "PASS",
+                      "detail":  "existing infobase conversation, history and all six preferences survive identical reinstall",
+                      "evidence":  {
+                                       "messageCount":  "2",
+                                       "preferencesPreserved":  true,
+                                       "historyContainsMarker":  true,
+                                       "conversations":  1
+                                   }
+                  },
+                  {
+                      "name":  "upgrade_changed_package_creates_single_backup",
+                      "status":  "PASS",
+                      "detail":  "changed disposable package upgraded the deployment and created one .previous backup of the prior configuration",
+                      "evidence":  {
+                                       "backupContainsNewFixtureMarker":  false,
+                                       "deployedMatchesNewConfig":  true,
+                                       "previousBackupExists":  true,
+                                       "backupMatchesPreviousConfig":  true,
+                                       "exit":  0
+                                   }
+                  },
+                  {
+                      "name":  "upgrade_preserves_user_data",
+                      "status":  "PASS",
+                      "detail":  "existing conversation, message and preferences survived the configuration upgrade",
+                      "evidence":  {
+                                       "messageCount":  "2",
+                                       "preferencesPreserved":  true,
+                                       "historyContainsMarker":  true,
+                                       "conversations":  1
+                                   }
+                  },
+                  {
+                      "name":  "uninstall_preserves_infobase_and_backup",
+                      "status":  "PASS",
+                      "detail":  "default uninstall removed app and matching shortcut, preserved recoverable infobase, .previous backup and unrelated directory",
+                      "evidence":  {
+                                       "previousBackupRetained":  true,
+                                       "preservedInfobaseDirs":  1,
+                                       "preservedBaseExists":  true,
+                                       "appRemoved":  true,
+                                       "shortcutRemoved":  true,
+                                       "unrelatedDirectoryIntact":  true,
+                                       "exit":  0
+                                   }
+                  },
+                  {
+                      "name":  "preserved_infobase_data_readable",
+                      "status":  "PASS",
+                      "detail":  "preserved infobase remains readable through COM with conversation, history and preferences intact",
+                      "evidence":  {
+                                       "messageCount":  "2",
+                                       "preferencesPreserved":  true,
+                                       "historyContainsMarker":  true,
+                                       "conversations":  1
+                                   }
+                  },
+                  {
+                      "name":  "uninstall_refuses_unrelated_paths",
+                      "status":  "PASS",
+                      "detail":  "uninstall leaves a non-VERITY directory and an unrelated shortcut untouched",
+                      "evidence":  {
+                                       "unrelatedDirectoryIntact":  true,
+                                       "leftUntouchedMessage":  true,
+                                       "foreignShortcutIntact":  true,
+                                       "decoyIntact":  true,
+                                       "exit":  0
+                                   }
+                  },
+                  {
+                      "name":  "reinstall_restores_preserved_user_data",
+                      "status":  "PASS",
+                      "detail":  "reinstall over a restored preserved infobase recreated app and shortcut while keeping conversation and preferences",
+                      "evidence":  {
+                                       "historyContainsMarker":  true,
+                                       "preferencesPreserved":  true,
+                                       "messageCount":  "2",
+                                       "preservedBaseRestored":  true,
+                                       "configMatches":  true,
+                                       "exit":  0,
+                                       "conversations":  1,
+                                       "shortcutCreated":  true
+                                   }
+                  },
+                  {
+                      "name":  "uninstall_confirm_moves_infobase_recoverably",
+                      "status":  "PASS",
+                      "detail":  "-ConfirmRemoveInfobase removed the app and matching shortcut and moved the infobase to a recoverable base.removed-* directory",
+                      "evidence":  {
+                                       "unrelatedDirectoryIntact":  true,
+                                       "appRemoved":  true,
+                                       "shortcutRemoved":  true,
+                                       "removedInfobaseDirs":  1,
+                                       "exit":  0,
+                                       "sourceInfobaseMoved":  true,
+                                       "removedBaseExists":  true
+                                   }
+                  },
+                  {
+                      "name":  "reinstall_after_uninstall_clean",
+                      "status":  "PASS",
+                      "detail":  "reinstall after uninstall recreated app, clean infobase and shortcut with no prior conversations",
+                      "evidence":  {
+                                       "unrelatedDirectoryIntact":  true,
+                                       "configMatches":  true,
+                                       "shortcutCreated":  true,
+                                       "exit":  0,
+                                       "licenseOwnerAction":  true,
+                                       "bslBridgeSkipped":  true,
+                                       "conversationCount":  0
+                                   }
+                  },
+                  {
+                      "name":  "checksum_mismatch_blocked",
+                      "status":  "PASS",
+                      "detail":  "tampered package file was rejected before deployment; no app or infobase directory created",
+                      "evidence":  {
+                                       "appCreated":  false,
+                                       "checksumMismatchReported":  true,
+                                       "infobaseCreated":  false,
+                                       "exit":  1
+                                   }
+                  },
+                  {
+                      "name":  "missing_platform_actionable_exit_2",
+                      "status":  "PASS",
+                      "detail":  "invalid explicit platform exits 2 with actionable message and creates nothing",
+                      "evidence":  {
+                                       "actionableMessage":  true,
+                                       "appCreated":  false,
+                                       "infobaseCreated":  false,
+                                       "exit":  2
+                                   }
+                  },
+                  {
+                      "name":  "license_diagnostics_default",
+                      "status":  "PASS",
+                      "detail":  "license diagnostic reports owner-action-required without credentials, protection changes or hosts redirects",
+                      "evidence":  {
+                                       "platformInstalledOnDefaultPath":  false,
+                                       "credentialsBundled":  false,
+                                       "protectionDllModified":  false,
+                                       "hostsRedirects":  false,
+                                       "exit":  0,
+                                       "state":  "owner-action-required"
+                                   }
+                  },
+                  {
+                      "name":  "license_diagnostics_explicit_platform",
+                      "status":  "PASS",
+                      "detail":  "explicit -PlatformExe reports the locally installed 8.3.27.x platform without activating licensing",
+                      "evidence":  {
+                                       "platformInstalled":  true,
+                                       "clientVersion":  "8.3.27.1859",
+                                       "exit":  0
+                                   }
+                  },
+                  {
+                      "name":  "package_directory_not_modified",
+                      "status":  "PASS",
+                      "detail":  "installer, uninstaller and diagnostics did not write into the extracted package directory",
+                      "evidence":  {
+                                       "treeHashUnchanged":  true
+                                   }
+                  },
+                  {
+                      "name":  "unrelated_directory_preserved_end_to_end",
+                      "status":  "PASS",
+                      "detail":  "unrelated directory and its user file survived the full install/upgrade/uninstall/reinstall lifecycle",
+                      "evidence":  {
+                                       "intact":  true
+                                   }
+                  }
+              ]
+}
