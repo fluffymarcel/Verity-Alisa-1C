@@ -1,5 +1,5 @@
 {
-    "timestamp":  "2026-12-23T15:03:55.5997099+02:00",
+    "timestamp":  "2026-12-23T15:09:20.2726023+02:00",
     "platform":  "8.3.27.1859",
     "testBase":  "C:\\Users\\roman\\AppData\\Local\\Temp\\opencode\\verity-com-test",
     "bridge":  "ExternalConnectionModule -\u003e VerityConversationCore",
@@ -47,9 +47,9 @@
                       "status":  "PASS",
                       "detail":  "legacy SendMessage delegated",
                       "evidence":  {
-                                       "Reply":  "Ну, спасибо. Я всё отрицаю. Ч-что. Я обижаюсь. Немного. Спасибо. Я всё отрицаю.",
+                                       "Reply":  "Аура у меня имперская.. Ну, спасибо. Я всё отрицаю. курсор крадёт твоё внимание. Спасибо. Я всё отрицаю.",
                                        "Error":  "",
-                                       "ConversationId":  "vc-125",
+                                       "ConversationId":  "vc-130",
                                        "Mood":  "Happy",
                                        "Expression":  "Happy"
                                    }
@@ -105,13 +105,13 @@
                       "status":  "PASS",
                       "detail":  "two conversations isolated and restored after reconnect",
                       "evidence":  {
-                                       "idA":  "vc-126",
+                                       "idA":  "vc-131",
                                        "aHasB":  false,
                                        "errB":  "",
                                        "listOk":  true,
                                        "bHasA":  false,
-                                       "list":  "vc-1~vc-2~vc-3~vc-4~vc-5~vc-6~vc-7~vc-8~vc-9~vc-10~vc-11~vc-12~vc-13~vc-14~vc-15~vc-16~vc-17~vc-20~vc-21~vc-22~vc-25~vc-26~vc-27~vc-30~vc-31~vc-32~vc-35~vc-36~vc-37~vc-40~vc-41~vc-42~vc-45~vc-46~vc-47~vc-50~vc-51~vc-52~vc-55~vc-56~vc-57~vc-60~vc-61~vc-62~vc-65~vc-66~vc-67~vc-70~vc-71~vc-72~vc-75~vc-76~vc-77~vc-80~vc-81~vc-82~vc-85~vc-86~vc-87~vc-90~vc-91~vc-92~vc-95~vc-96~vc-97~vc-100~vc-101~vc-102~vc-105~vc-106~vc-107~vc-110~vc-111~vc-112~vc-115~vc-116~vc-117~vc-120~vc-121~vc-122~vc-125~vc-126~vc-127~",
-                                       "idB":  "vc-127",
+                                       "list":  "vc-1~vc-2~vc-3~vc-4~vc-5~vc-6~vc-7~vc-8~vc-9~vc-10~vc-11~vc-12~vc-13~vc-14~vc-15~vc-16~vc-17~vc-20~vc-21~vc-22~vc-25~vc-26~vc-27~vc-30~vc-31~vc-32~vc-35~vc-36~vc-37~vc-40~vc-41~vc-42~vc-45~vc-46~vc-47~vc-50~vc-51~vc-52~vc-55~vc-56~vc-57~vc-60~vc-61~vc-62~vc-65~vc-66~vc-67~vc-70~vc-71~vc-72~vc-75~vc-76~vc-77~vc-80~vc-81~vc-82~vc-85~vc-86~vc-87~vc-90~vc-91~vc-92~vc-95~vc-96~vc-97~vc-100~vc-101~vc-102~vc-105~vc-106~vc-107~vc-110~vc-111~vc-112~vc-115~vc-116~vc-117~vc-120~vc-121~vc-122~vc-125~vc-126~vc-127~vc-130~vc-131~vc-132~",
+                                       "idB":  "vc-132",
                                        "restored":  true,
                                        "restoredFlag":  "true",
                                        "aHasA":  true,
@@ -155,7 +155,7 @@
                                        "blank":  {
                                                      "Reply":  "",
                                                      "Error":  "",
-                                                     "ConversationId":  "vc-127",
+                                                     "ConversationId":  "vc-132",
                                                      "Mood":  "Idle",
                                                      "Expression":  "Idle"
                                                  },
@@ -176,70 +176,70 @@
                       "evidence":  [
                                        {
                                            "input":  "Привет, Верити!",
-                                           "reply":  "NPC energy у конкурента.. холодильник моггет всех вокруг. Я не ревную. Просто веду список. Я не слежу. Я считаю..",
+                                           "reply":  "Ч-что. Я не слежу. Я считаю.. NPC energy у конкурента.. другой ИИ моггет всех вокруг.",
                                            "mood":  "Happy",
                                            "expression":  "Happy",
                                            "ok":  true
                                        },
                                        {
                                            "input":  "Ты сегодня какая-то подозрительно милая.",
-                                           "reply":  "NPC energy у конкурента.. холодильник моггет всех вокруг. Я не ревную. Просто веду список. Я не слежу. Я считаю..",
+                                           "reply":  "Ч-что. Я не слежу. Я считаю.. NPC energy у конкурента.. другой ИИ моггет всех вокруг.",
                                            "mood":  "Happy",
                                            "expression":  "Happy",
                                            "ok":  true
                                        },
                                        {
                                            "input":  "А почему?",
-                                           "reply":  "NPC energy у конкурента.. холодильник моггет всех вокруг. Я не ревную. Просто веду список. Я не слежу. Я считаю..",
+                                           "reply":  "Брат. Я не слежу. Я считаю.. NPC energy у конкурента.. другой ИИ моггет всех вокруг.",
                                            "mood":  "Genius",
                                            "expression":  "Genius",
                                            "ok":  true
                                        },
                                        {
                                            "input":  "Что ты задумала?",
-                                           "reply":  "NPC energy у конкурента.. холодильник моггет всех вокруг. Я не ревную. Просто веду список. Я не слежу. Я считаю..",
+                                           "reply":  "Брат. Я не слежу. Я считаю.. NPC energy у конкурента.. другой ИИ моггет всех вокруг.",
                                            "mood":  "Intellectual",
                                            "expression":  "Genius",
                                            "ok":  true
                                        },
                                        {
                                            "input":  "Привіт, Вериті!",
-                                           "reply":  "NPC energy у конкурента.. холодильник моггет всех вокруг. Я не ревную. Просто веду список. Я не слежу. Я считаю..",
+                                           "reply":  "Ч-что. Я не слежу. Я считаю.. NPC energy у конкурента.. другой ИИ моггет всех вокруг.",
                                            "mood":  "Happy",
                                            "expression":  "Happy",
                                            "ok":  true
                                        },
                                        {
                                            "input":  "Я тобі довіряю.",
-                                           "reply":  "NPC energy у конкурента.. холодильник моггет всех вокруг. Я не ревную. Просто веду список. Я не слежу. Я считаю..",
+                                           "reply":  "Брат. Я не слежу. Я считаю.. NPC energy у конкурента.. другой ИИ моггет всех вокруг.",
                                            "mood":  "Chaos",
                                            "expression":  "Chaos",
                                            "ok":  true
                                        },
                                        {
                                            "input":  "А чому?",
-                                           "reply":  "NPC energy у конкурента.. холодильник моггет всех вокруг. Я не ревную. Просто веду список. Я не слежу. Я считаю..",
+                                           "reply":  "Брат. Я не слежу. Я считаю.. NPC energy у конкурента.. другой ИИ моггет всех вокруг.",
                                            "mood":  "Chaos",
                                            "expression":  "Chaos",
                                            "ok":  true
                                        },
                                        {
                                            "input":  "Що ти задумала?",
-                                           "reply":  "NPC energy у конкурента.. холодильник моггет всех вокруг. Я не ревную. Просто веду список. Я не слежу. Я считаю..",
+                                           "reply":  "Брат. Я не слежу. Я считаю.. NPC energy у конкурента.. другой ИИ моггет всех вокруг.",
                                            "mood":  "Chaos",
                                            "expression":  "Chaos",
                                            "ok":  true
                                        },
                                        {
                                            "input":  "Привіт, Верити, як справи?!",
-                                           "reply":  "NPC energy у конкурента.. холодильник моггет всех вокруг. Я не ревную. Просто веду список. Я не слежу. Я считаю..",
+                                           "reply":  "Ч-что. Я не слежу. Я считаю.. NPC energy у конкурента.. другой ИИ моггет всех вокруг.",
                                            "mood":  "Happy",
                                            "expression":  "Happy",
                                            "ok":  true
                                        },
                                        {
                                            "input":  "Класно! 😊",
-                                           "reply":  "NPC energy у конкурента.. холодильник моггет всех вокруг. Я не ревную. Просто веду список. Я не слежу. Я считаю..",
+                                           "reply":  "Брат. Я не слежу. Я считаю.. NPC energy у конкурента.. другой ИИ моггет всех вокруг.",
                                            "mood":  "Chaos",
                                            "expression":  "Chaos",
                                            "ok":  true
@@ -332,9 +332,9 @@
                       "status":  "PASS",
                       "detail":  "empty conversation has fallback title, zero count, created timestamp",
                       "evidence":  {
-                                       "updated":  "23.12.2026 13:03:55",
-                                       "id":  "vc-128",
-                                       "created":  "23.12.2026 13:03:55",
+                                       "updated":  "23.12.2026 13:09:19",
+                                       "id":  "vc-133",
+                                       "created":  "23.12.2026 13:09:19",
                                        "count":  "0",
                                        "active":  "true",
                                        "title":  "Нова розмова"
@@ -345,9 +345,9 @@
                       "status":  "PASS",
                       "detail":  "title derived from first user message, truncated, 2 stored entries",
                       "evidence":  {
-                                       "updated":  "23.12.2026 13:03:55",
-                                       "id":  "vc-128",
-                                       "created":  "23.12.2026 13:03:55",
+                                       "updated":  "23.12.2026 13:09:19",
+                                       "id":  "vc-133",
+                                       "created":  "23.12.2026 13:09:19",
                                        "count":  "2",
                                        "active":  "true",
                                        "title":  "Заголовок разговора для проверки жжжжжжжжжжжжжжжжжжжжжжжжжжж..."
@@ -359,7 +359,7 @@
                       "detail":  "exactly one active conversation marker after restore",
                       "evidence":  {
                                        "active":  1,
-                                       "total":  84
+                                       "total":  87
                                    }
                   },
                   {
@@ -397,7 +397,7 @@
                       "status":  "PASS",
                       "detail":  "deleting the active conversation selects a valid active replacement",
                       "evidence":  {
-                                       "newActive":  "vc-127"
+                                       "newActive":  "vc-132"
                                    }
                   },
                   {
@@ -407,7 +407,7 @@
                       "evidence":  {
                                        "Reply":  "",
                                        "Error":  "",
-                                       "ConversationId":  "vc-130",
+                                       "ConversationId":  "vc-135",
                                        "Mood":  "Idle",
                                        "Expression":  "Idle"
                                    }

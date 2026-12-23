@@ -1,10 +1,10 @@
 {
-    "timestamp":  "2026-12-23T15:05:38.8978581+02:00",
+    "timestamp":  "2026-12-23T15:10:37.2593892+02:00",
     "state":  "owner-action-required",
     "findings":  [
                      {
                          "check":  "timestamp",
-                         "value":  "2026-12-23T15:05:38.8540465+02:00"
+                         "value":  "2026-12-23T15:10:37.2122536+02:00"
                      },
                      {
                          "check":  "platform_installed",

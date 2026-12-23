@@ -1,5 +1,5 @@
 {
-    "timestamp":  "2026-12-23T15:05:39.0571313+02:00",
+    "timestamp":  "2026-12-23T15:10:37.4312655+02:00",
     "platform":  "8.3.27.1859",
     "summary":  {
                     "PASS":  109,
@@ -700,7 +700,7 @@
                       "group":  "native_gui",
                       "name":  "foreground_pid",
                       "status":  "PASS",
-                      "detail":  "fg=19672 target=19672 fgWindow=[36112958|V8TopLevelFrameSDI|VERITY ALISA AI]",
+                      "detail":  "fg=27084 target=27084 fgWindow=[230821650|V8TopLevelFrameSDI|VERITY ALISA AI]",
                       "layer":  "native_process"
                   },
                   {
@@ -742,7 +742,7 @@
                       "group":  "native_gui",
                       "name":  "history_nonempty",
                       "status":  "PASS",
-                      "detail":  "len=827 containsLastSent=True via Edit ValuePattern",
+                      "detail":  "len=759 containsLastSent=True via Edit ValuePattern",
                       "layer":  "gui_input"
                   },
                   {
@@ -770,7 +770,7 @@
                       "group":  "gui_input",
                       "name":  "form_ready",
                       "status":  "PASS",
-                      "detail":  "pid=22460 mainHwnd=22284302 input=True send=True history=True",
+                      "detail":  "pid=22328 mainHwnd=27789202 input=True send=True history=True",
                       "layer":  "gui_input"
                   },
                   {
@@ -784,7 +784,7 @@
                       "group":  "gui_input",
                       "name":  "history_changed",
                       "status":  "PASS",
-                      "detail":  "before=827 after=988; activation=Space on UIA-focused Send called=True returned=2/2 error=0 notes=",
+                      "detail":  "before=759 after=923; activation=Space on UIA-focused Send called=True returned=2/2 error=0 notes=",
                       "layer":  "gui_input"
                   },
                   {
@@ -819,7 +819,7 @@
                       "group":  "installer",
                       "name":  "idempotent_install_uninstall",
                       "status":  "PASS",
-                      "detail":  "disposable installer lifecycle 22 PASS / 0 FAIL; packageSha256=c4ece8d3c79a9ae79fd2a8ceb8edb5e68246e0ccd65aa6865a031efe76a6a3a2; evidence=installer-lifecycle.json",
+                      "detail":  "disposable installer lifecycle 22 PASS / 0 FAIL; packageSha256=8b1f5dc7d7ff5a73a0b104e4b7687bbeb776a7239e9e04747814326cfbb04815; evidence=installer-lifecycle.json",
                       "layer":  "deployment"
                   },
                   {

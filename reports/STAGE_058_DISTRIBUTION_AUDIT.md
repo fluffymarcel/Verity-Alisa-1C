@@ -5,7 +5,7 @@
 **Branch:** `main`
 **Starting HEAD:** `9942076ed8e7ee97aadc9bb380ac6c3cf5f48e6c` (Stage 057 final, equal to `origin/main` at audit start)
 **Final candidate archive:** `dist/VERITY-ALISA-AI-v0.1.3-preview-source.zip`
-**Final candidate SHA-256:** `c4ece8d3c79a9ae79fd2a8ceb8edb5e68246e0ccd65aa6865a031efe76a6a3a2` (279,889 bytes; 140 entries; 138 source/doc files + `PUBLIC_PACKAGE_MANIFEST.json` + `SHA256SUMS.txt`; 227 tracked repository files omitted by package rules)
+**Final candidate SHA-256:** `8b1f5dc7d7ff5a73a0b104e4b7687bbeb776a7239e9e04747814326cfbb04815` (279,885 bytes; 140 entries; 138 source/doc files + `PUBLIC_PACKAGE_MANIFEST.json` + `SHA256SUMS.txt`; 246 tracked repository files omitted by package rules)
 **Publication decision:** **DO NOT PUBLISH.** No GitHub tag, Release, asset upload, release URL or `LICENSE` was created.
 
 This audit covers the final source-only Preview candidate and the release materials prepared in Stage 058. It is an engineering/rights-status record, not legal advice.
@@ -19,7 +19,7 @@ This audit covers the final source-only Preview candidate and the release materi
 
 ## 2. Archive content audit
 
-The archive was built from two separate clean clones of release-material commit `8648ee36c17c3ad6bd4a6eac9b80187b914e9dda` using `tools/package/New-PublicSourcePackage.ps1`; both builds produced identical bytes and SHA-256 `c4ece8d3c79a9ae79fd2a8ceb8edb5e68246e0ccd65aa6865a031efe76a6a3a2`. No uncommitted or unrelated working-tree changes were packaged.
+The archive was built from two separate clean clones of commit `090fa4ba1d5323fa10d510980289e9ece8200cc1` (release materials plus repository-only Stage 058 records) using `tools/package/New-PublicSourcePackage.ps1`; both builds produced identical bytes and SHA-256 `8b1f5dc7d7ff5a73a0b104e4b7687bbeb776a7239e9e04747814326cfbb04815`. No uncommitted or unrelated working-tree changes were packaged. Subsequent report/evidence-only edits are excluded from the archive and do not change its tracked-file counts or content.
 
 | Area | Entries | Notes |
 |---|---:|---|
@@ -32,7 +32,7 @@ The archive was built from two separate clean clones of release-material commit 
 | `apps/`, `ui/`, `crates/`, `assets/` | 25 | Experimental desktop source/UI/lock metadata and asset metadata only; no image/icon binaries |
 | **Total** | **140** | Includes generated manifest and checksums; 138 source/doc files |
 
-Manifest metadata: `version=0.1.3-preview`, `sourceDate=2026-12-23T00:00:00Z`, `status=prepared-not-published`, `codeLicense=no-license-granted-see-docs-DISTRIBUTION-md`, `artwork=excluded-pending-redistribution-rights-review`, `fileCount=138`, `totalBytes=915317`, `omittedFileCount=227`.
+Manifest metadata: `version=0.1.3-preview`, `sourceDate=2026-12-23T00:00:00Z`, `status=prepared-not-published`, `codeLicense=no-license-granted-see-docs-DISTRIBUTION-md`, `artwork=excluded-pending-redistribution-rights-review`, `fileCount=138`, `totalBytes=915317`, `omittedFileCount=246`.
 
 ### Requirements verified
 
@@ -53,7 +53,7 @@ Manifest metadata: `version=0.1.3-preview`, `sourceDate=2026-12-23T00:00:00Z`, `
 | `VERITY-ALISA-AI-v0.1.0-preview-source.zip` | 253,618 | `3d29dcd083f7978d2ab6a6deb960b8bcd9721c2e74509acf699dee606a3bddfc` | Preserved unchanged |
 | `VERITY-ALISA-AI-v0.1.1-preview-source.zip` | 271,280 | `ae5874f201537112f85bb5dffb2a5319b432bfdf9c681b347abab6de7e8cb4e9` | Preserved unchanged |
 | `VERITY-ALISA-AI-v0.1.2-preview-source.zip` | 274,631 | `1d57af9fe92401201fbf5eb035be6682522ce0417ce353860e5c867284032f69` | Preserved unchanged |
-| `VERITY-ALISA-AI-v0.1.3-preview-source.zip` | 279,889 | `c4ece8d3c79a9ae79fd2a8ceb8edb5e68246e0ccd65aa6865a031efe76a6a3a2` | New Stage 058 candidate; prepared, not published |
+| `VERITY-ALISA-AI-v0.1.3-preview-source.zip` | 279,885 | `8b1f5dc7d7ff5a73a0b104e4b7687bbeb776a7239e9e04747814326cfbb04815` | New Stage 058 candidate; prepared, not published |
 
 No historical archive was overwritten, rebuilt in place or uploaded.
 

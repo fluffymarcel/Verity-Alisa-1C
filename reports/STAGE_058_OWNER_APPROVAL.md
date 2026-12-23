@@ -8,7 +8,7 @@
 This document records only decisions that require the project owner/rights holder. Nothing here selects a license, grants artwork or brand permission, waives a gate, or treats silence as approval. Final technical status is in `reports/STAGE_058_FINAL_RELEASE_READINESS.md`; supporting evidence is under `reports/runtime-verification/stage058/`.
 
 **Proposed final candidate archive:** `dist/VERITY-ALISA-AI-v0.1.3-preview-source.zip`
-**SHA-256:** `c4ece8d3c79a9ae79fd2a8ceb8edb5e68246e0ccd65aa6865a031efe76a6a3a2` (279,889 bytes; 140 entries; 138 source/doc files + `PUBLIC_PACKAGE_MANIFEST.json` + `SHA256SUMS.txt`; 227 tracked repository files omitted by package rules).
+**SHA-256:** `8b1f5dc7d7ff5a73a0b104e4b7687bbeb776a7239e9e04747814326cfbb04815` (279,885 bytes; 140 entries; 138 source/doc files + `PUBLIC_PACKAGE_MANIFEST.json` + `SHA256SUMS.txt`; 246 tracked repository files omitted by package rules).
 **Version:** `0.1.3-preview`; proposed tag: `v0.1.3-preview-source`; release title: `VERITY ALISA AI v0.1.3-preview - Source Preview`.
 **Package manifest status:** `prepared-not-published`; `codeLicense: no-license-granted-see-docs-DISTRIBUTION-md`; `artwork: excluded-pending-redistribution-rights-review`.
 **Preserved baseline archive (unchanged):** `dist/VERITY-ALISA-AI-v0.1.2-preview-source.zip`, SHA-256 `1d57af9fe92401201fbf5eb035be6682522ce0417ce353860e5c867284032f69`.
@@ -84,10 +84,10 @@ No ownership, trademark right, permission or endorsement claim is invented by th
 
 If the owner wants a public GitHub Preview Release, the exact proposed publication scope is:
 
-- **Public source snapshot:** repository `fluffymarcel/Verity-Alisa-1C`, branch `main`, at the final authorized Stage 058 commit (release-material commit `8648ee36c17c3ad6bd4a6eac9b80187b914e9dda` plus repository-only Stage 058 reports; exact final commit will be pinned in the owner authorization record).
+- **Public source snapshot:** repository `fluffymarcel/Verity-Alisa-1C`, branch `main`, at the final authorized Stage 058 commit (public materials commit `8648ee36c17c3ad6bd4a6eac9b80187b914e9dda` plus repository-only Stage 058 reports/evidence; the candidate archive was built from clean clones of commit `090fa4ba1d5323fa10d510980289e9ece8200cc1`; exact final commit will be pinned in the owner authorization record).
 - **Version/tag and release notes:** `0.1.3-preview`; tag candidate `v0.1.3-preview-source`; title `VERITY ALISA AI v0.1.3-preview - Source Preview`; body draft and public notes in `reports/STAGE_058_PROPOSED_RELEASE.md` and `docs/RELEASE_NOTES_0.1.3_PREVIEW.md`.
 - **Installation/build/distribution documentation:** `README.md`, `INSTALL.md`, `docs/INSTALLATION.md`, `docs/BUILDING.md`, `docs/DISTRIBUTION.md`, `docs/PLATFORM_MATRIX.md`, `docs/PREVIEW_READINESS_CHECKLIST.md`, `tools/install/README.md`, `tools/package/README.md`.
-- **Downloadable source archive (only if approved):** `dist/VERITY-ALISA-AI-v0.1.3-preview-source.zip`, SHA-256 `c4ece8d3c79a9ae79fd2a8ceb8edb5e68246e0ccd65aa6865a031efe76a6a3a2`, 279,889 bytes. Source-only: no 1C platform binaries/installers, private bundles, credentials, local infobases/logs, compiled desktop binaries or artwork/icons.
+- **Downloadable source archive (only if approved):** `dist/VERITY-ALISA-AI-v0.1.3-preview-source.zip`, SHA-256 `8b1f5dc7d7ff5a73a0b104e4b7687bbeb776a7239e9e04747814326cfbb04815`, 279,885 bytes. Source-only: no 1C platform binaries/installers, private bundles, credentials, local infobases/logs, compiled desktop binaries or artwork/icons.
 - **Public Preview status and known limitations disclosed:** Preview/experimental, not production-ready; deterministic rule-based dialogue without LLM/provider/voice runtime; artwork-free neutral fallback; optional asset-pack validator fixture-only; Rust/Tauri prototype source-only; clean-machine acceptance BLOCKED; second authenticated 1C user isolation BLOCKED; genuine 1C license activation BLOCKED owner action; real default Desktop shortcut NOT RUN; third-party notices incomplete for any compiled binary.
 
 Authorization must be explicit, written and scoped; it is not inferred from a request, repository visibility, prior stages or silence:

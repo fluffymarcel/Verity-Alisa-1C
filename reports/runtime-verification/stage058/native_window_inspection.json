@@ -1,14 +1,14 @@
 {
-    "timestamp":  "2026-12-23T15:04:22.7892474+02:00",
-    "pid":  19512,
-    "mainWindow":  147328694,
-    "mainThread":  19228,
+    "timestamp":  "2026-12-23T15:09:36.3408363+02:00",
+    "pid":  20860,
+    "mainWindow":  1642252,
+    "mainThread":  7800,
     "topWindows":  [
-                       "16584362|V8Window|",
-                       "47713844|V8Window|",
-                       "34409334|V8Window|",
-                       "51513184|V8Window|",
-                       "147328694|V8TopLevelFrameSDI|VERITY ALISA AI"
+                       "30084314|V8Window|",
+                       "40111698|V8Window|",
+                       "13569234|V8Window|",
+                       "2820396|V8Window|",
+                       "1642252|V8TopLevelFrameSDI|VERITY ALISA AI"
                    ],
     "childWindows":  [
 
@@ -890,5 +890,5 @@
                             "patterns":  ""
                         }
                     ],
-    "focusedElement":  "receassed , Image , 15:00|ControlType.Group"
+    "focusedElement":  "zxc dota 1488 (voice channel), D3cay, mar3cel, receassed, call duration 1 hour, 0 minutes, 52 seconds|ControlType.Hyperlink"
 }

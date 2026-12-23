@@ -1,7 +1,7 @@
 {
-    "timestamp":  "2026-12-23T15:05:26.7241117+02:00",
+    "timestamp":  "2026-12-23T15:10:34.9288480+02:00",
     "package":  "VERITY-ALISA-AI-v0.1.3-preview-source.zip",
-    "packageSha256":  "c4ece8d3c79a9ae79fd2a8ceb8edb5e68246e0ccd65aa6865a031efe76a6a3a2",
+    "packageSha256":  "8b1f5dc7d7ff5a73a0b104e4b7687bbeb776a7239e9e04747814326cfbb04815",
     "platformVersion":  "8.3.27.1859",
     "totals":  {
                    "PASS":  22,
@@ -13,8 +13,8 @@
                       "status":  "PASS",
                       "detail":  "candidate source archive extracted with installer, uninstaller, diagnostic and checksums",
                       "evidence":  {
-                                       "packageBytes":  279889,
-                                       "packageSha256":  "c4ece8d3c79a9ae79fd2a8ceb8edb5e68246e0ccd65aa6865a031efe76a6a3a2",
+                                       "packageBytes":  279885,
+                                       "packageSha256":  "8b1f5dc7d7ff5a73a0b104e4b7687bbeb776a7239e9e04747814326cfbb04815",
                                        "package":  "VERITY-ALISA-AI-v0.1.3-preview-source.zip"
                                    }
                   },
@@ -25,7 +25,7 @@
                       "evidence":  {
                                        "platformReportedVersion":  "8.3.27.1859",
                                        "installLogExists":  true,
-                                       "outputTail":  "2026-12-23T15:04:42.3322768+02:00 Configuration loaded, checked and database updated. Public source packages omit mascot/expression artwork; the native shell runs without the artwork image payloads.\r 2026-12-23T15:04:42.3895072+02:00 Shortcut created: C:\\Users\\roman\\AppData\\Local\\Temp\\verity-stage056-lifecycle-ba6bde1940074e849fdb86aa3dcd2e68\\desktop\\VERITY ALISA AI.lnk\r 2026-12-23T15:04:42.3916011+02:00 Optional BSL bridge diagnostic harness is not included in the public source package; diagnostics skipped\r 2026-12-23T15:04:42.3959435+02:00 Installation complete. LICENSE_STATE=owner-action-required BSL_BRIDGE=skipped LOG=C:\\Users\\roman\\AppData\\Local\\Temp\\verity-install-20261223_150431-19492.log\r ",
+                                       "outputTail":  "2026-12-23T15:09:53.6140398+02:00 Configuration loaded, checked and database updated. Public source packages omit mascot/expression artwork; the native shell runs without the artwork image payloads.\r 2026-12-23T15:09:53.6688862+02:00 Shortcut created: C:\\Users\\roman\\AppData\\Local\\Temp\\verity-stage056-lifecycle-f942ccab4bb94498b48fb4f0e4e7bff6\\desktop\\VERITY ALISA AI.lnk\r 2026-12-23T15:09:53.6713998+02:00 Optional BSL bridge diagnostic harness is not included in the public source package; diagnostics skipped\r 2026-12-23T15:09:53.6766446+02:00 Installation complete. LICENSE_STATE=owner-action-required BSL_BRIDGE=skipped LOG=C:\\Users\\roman\\AppData\\Local\\Temp\\verity-install-20261223_150944-25984.log\r ",
                                        "infobaseCreated":  true,
                                        "exit":  0
                                    }

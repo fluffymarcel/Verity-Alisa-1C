@@ -7,11 +7,11 @@
 - **Repository:** `fluffymarcel/Verity-Alisa-1C` (already public; do not change visibility)
 - **Release title:** `VERITY ALISA AI v0.1.3-preview - Source Preview`
 - **Tag candidate:** `v0.1.3-preview-source`
-- **Target:** `main` at the authorized Stage 058 release commit; archive content source commit `8648ee36c17c3ad6bd4a6eac9b80187b914e9dda` plus repository-only Stage 058 reports excluded from the archive
+- **Target:** `main` at the authorized Stage 058 release commit; archive content source commit `090fa4ba1d5323fa10d510980289e9ece8200cc1` (public materials plus repository-only Stage 058 records; later report-only checksum-pin edits are excluded from archive content)
 - **Prerelease flag:** `true` (Preview/experimental)
 - **Asset (only if authorized):** `VERITY-ALISA-AI-v0.1.3-preview-source.zip`
-- **Asset size:** 279,889 bytes
-- **Asset SHA-256:** `c4ece8d3c79a9ae79fd2a8ceb8edb5e68246e0ccd65aa6865a031efe76a6a3a2`
+- **Asset size:** 279,885 bytes
+- **Asset SHA-256:** `8b1f5dc7d7ff5a73a0b104e4b7687bbeb776a7239e9e04747814326cfbb04815`
 - **License metadata:** none; no `LICENSE` file exists
 
 ## Proposed release description
