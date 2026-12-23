@@ -14,13 +14,13 @@ From the repository root, after the intended files are tracked by Git:
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\package\New-PublicSourcePackage.ps1
 ```
 
-Default Stage 054 output:
+Default Stage 056 output:
 
 ```text
-dist\VERITY-ALISA-AI-v0.1.1-preview-source.zip
+dist\VERITY-ALISA-AI-v0.1.2-preview-source.zip
 ```
 
-Stage 053 archive `dist\VERITY-ALISA-AI-v0.1.0-preview-source.zip` is intentionally preserved. Stage 054 adds the artwork-free runtime fallback, optional asset-pack validator/docs, license/artwork decision records and new tests.
+Stage 053 archive `dist\VERITY-ALISA-AI-v0.1.0-preview-source.zip` and Stage 054 archive `dist\VERITY-ALISA-AI-v0.1.1-preview-source.zip` are intentionally preserved. Stage 056 updates public documentation for the verified GUI input path and installer lifecycle, and adds owner decision/readiness records and the standalone installer lifecycle test in the repository (the readiness/decision records and machine-bound tests are not included in the archive). The archive remains prepared-not-published with no project license and artwork excluded.
 
 The builder uses a fixed entry timestamp, sorted archive entries and one top-level directory. Building twice from identical tracked content must produce the same SHA-256. It refuses to build if an included text file contains a known owner-machine path or a probable secret pattern.
 
@@ -28,8 +28,8 @@ The builder uses a fixed entry timestamp, sorted archive entries and one top-lev
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\package\Verify-PublicSourcePackage.ps1 `
-  -Package dist\VERITY-ALISA-AI-v0.1.0-preview-source.zip `
-  -OutFile reports\runtime-verification\stage053\public-package-verification.json
+  -Package dist\VERITY-ALISA-AI-v0.1.2-preview-source.zip `
+  -OutFile reports\runtime-verification\stage056\public-package-verification.json
 ```
 
 Verification checks archive safety and determinism, required documentation, absence of artwork and platform payloads, manifest/checksum integrity, XML and PowerShell syntax, secret/machine-path hygiene, and installer safety.

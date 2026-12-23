@@ -42,14 +42,14 @@ From the repository root, with all intended files tracked by Git:
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\package\New-PublicSourcePackage.ps1
 ```
 
-Output defaults to `dist\VERITY-ALISA-AI-v0.1.0-preview-source.zip`. The builder uses sorted entries, one top-level folder and a fixed timestamp. Two builds from identical tracked content must have the same SHA-256.
+Output defaults to `dist\VERITY-ALISA-AI-v0.1.2-preview-source.zip`. The builder uses sorted entries, one top-level folder and a fixed timestamp. Two builds from identical tracked content must have the same SHA-256.
 
 ### Verify package
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\package\Verify-PublicSourcePackage.ps1 `
-  -Package dist\VERITY-ALISA-AI-v0.1.0-preview-source.zip `
-  -OutFile reports\runtime-verification\stage053\public-package-verification.json
+  -Package dist\VERITY-ALISA-AI-v0.1.2-preview-source.zip `
+  -OutFile reports\runtime-verification\stage056\public-package-verification.json
 ```
 
 Verification checks required docs, manifest/checksums, archive order/timestamp, absence of artwork/picture payloads/platform binaries/private artifacts/machine paths/secrets, XML well-formedness and PowerShell syntax.
@@ -67,12 +67,16 @@ Repository commands (owner environment):
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\validate-repo.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File tests\native\Run-AllNativeTests.ps1 `
-  -OutDir reports\runtime-verification\stage053
+  -OutDir reports\runtime-verification\stage056
+powershell -NoProfile -ExecutionPolicy Bypass -File tests\native\Invoke-InstallerLifecycleTests.ps1 `
+  -Package dist\VERITY-ALISA-AI-v0.1.2-preview-source.zip `
+  -PlatformExe <path-to-1cv8.exe> `
+  -OutFile reports\runtime-verification\stage056\installer-lifecycle.json
 ```
 
 `tools\validate-repo.ps1` expects the artwork payload files present in the repository tree. In the no-artwork public package, use `Verify-PublicSourcePackage.ps1` instead.
 
-Stage 052 regression baseline: **102 PASS, 4 FAIL (GUI text input), 5 BLOCKED, 1 NOT RUN**. Stage 053 re-runs the same harness and compares honestly; COM/BSL PASS does not imply automated GUI input PASS.
+Stage 055/056 regression baseline: **108 PASS, 0 FAIL, 3 BLOCKED, 1 NOT RUN**. Native GUI keyboard input is verified end-to-end by the Stage 055 verified-foreground `SendInput` harness; COM/BSL PASS alone is still not treated as GUI proof. The installer lifecycle test runs only on disposable directories and infobases.
 
 ## Documentation and rights gates
 
