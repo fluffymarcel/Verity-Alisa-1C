@@ -1,0 +1,11 @@
+platform_version | PASS | 8.3.27.1859
+client_window | PASS | VERITY ALISA AI
+foreground_pid | PASS | fg=4420 target=4420 fgWindow=[29953298|V8TopLevelFrameSDI|VERITY ALISA AI]
+visual_capture | PASS | native_startup.png 1150x596
+ui_controls | PASS | input=True send=True say=True history=True
+history_navigation_controls | PASS | 5/5 history navigation controls visible in UIA
+preference_controls | PASS | 4/4 persisted preference controls visible in UIA
+chat_submissions | PASS | 5/5 messages persisted via verified-foreground keyboard input (freshConversation=True)
+history_nonempty | PASS | len=790 containsLastSent=True via Edit ValuePattern
+expression_resources | PASS | missing=
+expression_bindings | PASS | 12

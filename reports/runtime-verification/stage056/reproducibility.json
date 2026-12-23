@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-12-23T09:20:00+02:00",
+  "package": "VERITY-ALISA-AI-v0.1.2-preview-source.zip",
+  "sha256": "bd2dbd6876548117f15df4f880bd6b81e849aaa90d2f774e78c50f2c4a1a0f0d",
+  "bytes": 274631,
+  "buildA": "bd2dbd6876548117f15df4f880bd6b81e849aaa90d2f774e78c50f2c4a1a0f0d",
+  "buildB": "bd2dbd6876548117f15df4f880bd6b81e849aaa90d2f774e78c50f2c4a1a0f0d",
+  "reproducible": true,
+  "entries": 139,
+  "sourceFiles": 137,
+  "generatedMetadataFiles": 2,
+  "omittedFiles": 198,
+  "buildSourceCommit": "b1806064c2d45ada563f1fcb5b0dc8356e051f0d",
+  "buildMethod": "two builds from a clean local clone at buildSourceCommit using tools/package/New-PublicSourcePackage.ps1; no uncommitted working-tree changes included",
+  "stage053ArchiveSha256": "3d29dcd083f7978d2ab6a6deb960b8bcd9721c2e74509acf699dee606a3bddfc",
+  "stage054ArchiveSha256": "ae5874f201537112f85bb5dffb2a5319b432bfdf9c681b347abab6de7e8cb4e9"
+}
