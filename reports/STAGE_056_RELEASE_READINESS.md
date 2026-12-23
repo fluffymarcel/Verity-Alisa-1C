@@ -1,10 +1,10 @@
 # Stage 056 - Release Readiness Matrix
 
 **Date:** 2026-12-23
-**Stage 056 work commits:** `b292eeb` (package workflow + lifecycle test), `b180606` (owner decisions and public docs); evidence/readiness commit follows.
+**Stage 056 work commits:** `b292eeb` (package workflow + lifecycle test), `b180606` (owner decisions and public docs), `a4ea494` (acceptance evidence), `7c2373d` (project-state append). The final readiness/reproducibility update is the last Stage 056 commit.
 **Platform tested:** genuine 1C:Enterprise 8.3.27.1859 on Windows 11 Enterprise LTSC Evaluation (development host, user `roma\roman`), no 1C processes left running.
 **Candidate archive:** `dist/VERITY-ALISA-AI-v0.1.2-preview-source.zip`
-**Candidate archive SHA-256:** `bd2dbd6876548117f15df4f880bd6b81e849aaa90d2f774e78c50f2c4a1a0f0d` (274,631 bytes; 139 entries = 137 source/documentation files + `PUBLIC_PACKAGE_MANIFEST.json` + `SHA256SUMS.txt`; 198 repository files omitted by distribution rules).
+**Candidate archive SHA-256:** `1d57af9fe92401201fbf5eb035be6682522ce0417ce353860e5c867284032f69` (274,631 bytes; 139 entries = 137 source/documentation files + `PUBLIC_PACKAGE_MANIFEST.json` + `SHA256SUMS.txt`; 212 tracked repository files omitted by distribution rules).
 **Public GitHub Preview Release:** **NOT PUBLISHED.** No tag, Release or asset upload was created.
 **Publication decision:** **DO NOT PUBLISH.** Mandatory gates remain unresolved. No owner approval exists.
 
@@ -21,7 +21,7 @@ This matrix separates **mandatory publication gates** from **known Preview limit
 | M3 | Project name/logo/branding ownership/permission and third-party reference review | **OWNER DECISION REQUIRED** | Audit in `reports/STAGE_056_OWNER_DECISIONS.md` Group C: no trademark search/registration/assignment, no creator/parody legal review, no logo asset ownership record, no written permission; `docs/LEGAL_AND_BRAND_ATTRIBUTION.md` and `docs/RESEARCH_AND_REFERENCES.md` warnings remain in force. |
 | M4 | Owner explicitly authorizes public Preview release/tag/version and archive | **OWNER DECISION REQUIRED** | No authorization recorded; `reports/STAGE_056_OWNER_DECISIONS.md` Stage 056 input table is blank. |
 | M5 | Public source distribution passes verification (source-only, no stock/private/artwork payloads, complete manifest/checksums, accurate install docs requiring user's own licensed 1C platform) | **PASS** | Stage 056 `public-package-verification.json`: **26 PASS / 0 FAIL**. Checks include no binary/stock payloads, no picture payloads, no private/machine paths, no secrets, manifest/checksum coverage and hash match, XML/PS syntax, installer has no bundled setup/download, README Preview/native scope. `README.md`, `INSTALL.md`, `docs/INSTALLATION.md`, `tools/install/README.md` and release notes require the user's own licensed 1C 8.3.27.x platform. |
-| M6 | Reproducible two-build candidate archive with complete manifest and SHA-256 | **PASS** | Two independent builds from clean clone at `b1806064c2d45ada563f1fcb5b0dc8356e051f0d` both produced SHA-256 `bd2dbd6876548117f15df4f880bd6b81e849aaa90d2f774e78c50f2c4a1a0f0d` (274,631 bytes, 139 entries, 137 source files, 198 omitted). `reports/runtime-verification/stage056/reproducibility.json`. Stage 053/054 archives unchanged (`3d29dcd...`, `ae5874f...`). |
+| M6 | Reproducible two-build candidate archive with complete manifest and SHA-256 | **PASS** | Two independent builds from a clean clone at `7c2373d5f3078e1a5e4ecfa2239b36be5c8aa922` (the final tracked-tree state after all evidence files were added) both produced SHA-256 `1d57af9fe92401201fbf5eb035be6682522ce0417ce353860e5c867284032f69` (274,631 bytes, 139 entries, 137 source files, 212 omitted). Later report-only edits touch already-tracked excluded files, so the tracked-file count and archive bytes stay unchanged; a clean-clone rebuild at the final commit confirmed the same digest. `reports/runtime-verification/stage056/reproducibility.json`. Stage 053/054 archives unchanged (`3d29dcd...`, `ae5874f...`). |
 | M7 | Clean-machine isolated install/uninstall acceptance passed, or explicitly resolved by authorized owner decision | **BLOCKED** | No isolated Windows/1C environment available: development host is already configured Windows 11 LTSC Evaluation; Windows Sandbox absent; Docker daemon unavailable; VirtualBox has one inaccessible VM and no Windows installer ISO/isolated 1C environment. Not claimed from configured host. Owner has not resolved/waived this gate. |
 | M8 | No unresolved mandatory distribution gate remains | **FAIL** | M1, M2, M3, M4, M7 are unresolved. |
 | M9 | No existing duplicate tag/release for selected version | **PASS** | Repository has no tags and no GitHub Releases at Stage 056 audit time (GitHub API releases `[]`, tags `[]`; `git ls-remote --tags origin` empty). Version chosen for candidate is `v0.1.2-preview-source`; no tag/release created. |
@@ -92,7 +92,7 @@ This matrix separates **mandatory publication gates** from **known Preview limit
 | License diagnostics default and explicit platform | **PASS** | `license_diagnostics_default` (owner-action-required, no credentials/protection/hosts changes) and `license_diagnostics_explicit_platform` (platform installed, 8.3.27.x) |
 | Installer/diagnostics do not modify extracted package | **PASS** | `package_directory_not_modified` |
 | Unrelated directory/file survives entire lifecycle | **PASS** | `unrelated_directory_preserved_end_to_end` |
-| **Lifecycle total** | **22 PASS / 0 FAIL** | `installer-lifecycle.json` totals; runner exited 0. |
+| **Lifecycle total** | **22 PASS / 0 FAIL** | `installer-lifecycle.json` records package SHA-256 `1d57af9fe92401201fbf5eb035be6682522ce0417ce353860e5c867284032f69`, 22 PASS / 0 FAIL, runner exited 0. |
 
 **Known test-scope note:** the lifecycle test uses disposable directories and a disposable shortcut path; the real default Desktop shortcut path is NOT RUN. Unified runner check `idempotent_install_uninstall` still shows historical NOT RUN text because the standalone lifecycle test is separate; it is not counted as a unified PASS.
 
@@ -110,9 +110,9 @@ This matrix separates **mandatory publication gates** from **known Preview limit
 
 ## 3. Archive contents and exclusion audit
 
-- Archive: `dist/VERITY-ALISA-AI-v0.1.2-preview-source.zip`; SHA-256 `bd2dbd6876548117f15df4f880bd6b81e849aaa90d2f774e78c50f2c4a1a0f0d`; 274,631 bytes; 139 entries; single top-level `VERITY-ALISA-AI-v0.1.2-preview-source/`.
-- Manifest: schema 1, version `0.1.2-preview`, sourceDate `2026-12-22T00:00:00Z`, status `prepared-not-published`, `codeLicense: no-license-granted-see-docs-DISTRIBUTION-md`, `artwork: excluded-pending-redistribution-rights-review`, 137 files / 902,342 bytes, 198 omitted.
-- Diff vs Stage 054 archive (`v0.1.1-preview-source`): one added doc (`docs/RELEASE_NOTES_0.1.2_PREVIEW.md`) and updated docs/tools; **no** new image/binary/picture/private payloads. Changes reflect committed HEAD only (clean clone at `b180606`); uncommitted unrelated dirty working-tree docs and local files were excluded.
+- Archive: `dist/VERITY-ALISA-AI-v0.1.2-preview-source.zip`; SHA-256 `1d57af9fe92401201fbf5eb035be6682522ce0417ce353860e5c867284032f69`; 274,631 bytes; 139 entries; single top-level `VERITY-ALISA-AI-v0.1.2-preview-source/`.
+- Manifest: schema 1, version `0.1.2-preview`, sourceDate `2026-12-22T00:00:00Z`, status `prepared-not-published`, `codeLicense: no-license-granted-see-docs-DISTRIBUTION-md`, `artwork: excluded-pending-redistribution-rights-review`, 137 files / 902,342 bytes, 212 omitted.
+- Diff vs Stage 054 archive (`v0.1.1-preview-source`): one added doc (`docs/RELEASE_NOTES_0.1.2_PREVIEW.md`) and updated docs/tools; **no** new image/binary/picture/private payloads. Changes reflect committed HEAD only (clean clone at `7c2373d`); uncommitted unrelated dirty working-tree docs and local files were excluded. The manifest records repository omission counts, so commits that add tracked repository-only reports change only manifest/sums metadata, not archive payload content; the canonical archive is built after all evidence files are tracked.
 - Omitted categories: all image/icon binaries; `CommonPictures/*/Ext/Picture*`; `reports/runtime-verification/`; internal reports except `ASSET_REGISTER.md`, `PUBLIC_DISTRIBUTION_AUDIT.md`, `PROJECT_LICENSE_DECISION.md`, `ARTWORK_RIGHTS_REGISTER.md`; prompts/agent metadata/active/old; machine-bound tests except the two artwork/asset validators; `tools/validate-repo.ps1`; release/private/dist paths.
 - Stage 053 and Stage 054 archives preserved with unchanged hashes:
   - `dist/VERITY-ALISA-AI-v0.1.0-preview-source.zip`: `3d29dcd083f7978d2ab6a6deb960b8bcd9721c2e74509acf699dee606a3bddfc`
