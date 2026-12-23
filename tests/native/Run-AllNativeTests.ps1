@@ -2,8 +2,10 @@
 param(
   [string]$Root = "D:\Windows-Lib\1C\Verity_alisa",
   [string]$OutDir = "D:\Windows-Lib\1C\Verity_alisa\reports\runtime-verification\stage049",
-  [string]$TestBase = "C:\Users\roman\AppData\Local\Temp\opencode\verity-com-test"
+  [string]$TestBase = "C:\Users\roman\AppData\Local\Temp\opencode\verity-com-test",
+  [string]$Package = ''
 )
+if ([string]::IsNullOrWhiteSpace($Package)) { $Package = Join-Path $Root 'dist\VERITY-ALISA-AI-v0.1.2-preview-source.zip' }
 [System.IO.Directory]::CreateDirectory($OutDir)|Out-Null
 $all=New-Object System.Collections.Generic.List[object]
 function Add($g,$n,$s,$d){$script:all+=[pscustomobject]@{group=$g;name=$n;status=$s;detail=$d}}
@@ -79,11 +81,37 @@ Add 'gui_input' 'gui_chat_automation' $(if($chatPass -and $histPass -and $probeP
 # 35. Multi-user isolation
 Add 'isolation' 'multi_user_isolation' 'BLOCKED' 'no second authenticated 1C user safely provisioned; no caller-supplied user-ID simulation'
 
-# 36. Installer preflight (full idempotency performed on disposable dirs in Stage 046)
+# 36. Installer preflight and disposable lifecycle (existing standalone test)
 $errs=$null
 foreach($f in @('tools\install\Install.ps1','tools\install\Uninstall.ps1')){[void][System.Management.Automation.Language.Parser]::ParseFile((Join-Path $Root $f),[ref]$null,[ref]$errs)}
 Add 'installer' 'script_syntax' $(if(@($errs).Count -eq 0){'PASS'}else{'FAIL'}) 'PowerShell parser'
-Add 'installer' 'idempotent_install_uninstall' 'NOT RUN' 'full disposable-directory run recorded in Stage 046 evidence'
+$lifecycleOut = Join-Path $OutDir 'installer-lifecycle.json'
+$lifecycleStatus = 'FAIL'
+$lifecycleDetail = 'lifecycle test did not produce a result file'
+if (-not (Test-Path -LiteralPath $Package -PathType Leaf)) {
+  $lifecycleDetail = "candidate package not found: $Package"
+} else {
+  if (Test-Path -LiteralPath $lifecycleOut) { Remove-Item -LiteralPath $lifecycleOut -Force }
+  $life = Run 'tests\native\Invoke-InstallerLifecycleTests.ps1' @('-Package',$Package,'-OutFile',$lifecycleOut)
+  try {
+    if (Test-Path -LiteralPath $lifecycleOut) {
+      $lj = Get-Content -LiteralPath $lifecycleOut -Raw -Encoding UTF8 | ConvertFrom-Json
+      $lifecyclePass = [int]$lj.totals.PASS
+      $lifecycleFail = [int]$lj.totals.FAIL
+      if ($life.exit -eq 0 -and $lifecyclePass -gt 0 -and $lifecycleFail -eq 0) {
+        $lifecycleStatus = 'PASS'
+        $lifecycleDetail = "disposable installer lifecycle $lifecyclePass PASS / $lifecycleFail FAIL; packageSha256=$($lj.packageSha256); evidence=installer-lifecycle.json"
+      } else {
+        $lifecycleDetail = "exit=$($life.exit); $lifecyclePass PASS / $lifecycleFail FAIL; see installer-lifecycle.json"
+      }
+    } else {
+      $lifecycleDetail = "exit=$($life.exit); no installer-lifecycle.json produced"
+    }
+  } catch {
+    $lifecycleDetail = "lifecycle result unreadable/execute failed: $($_.Exception.Message)"
+  }
+}
+Add 'installer' 'idempotent_install_uninstall' $lifecycleStatus $lifecycleDetail
 
 # 37-38. Private bundle integrity and picture completeness
 $pb = Join-Path $Root '.private-build'

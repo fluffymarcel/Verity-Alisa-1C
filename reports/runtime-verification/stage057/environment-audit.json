@@ -1,0 +1,84 @@
+{
+  "timestamp": "2026-12-23T14:13:52.4455821+02:00",
+  "os": {
+    "productName": "Windows 10 Enterprise LTSC 2024 Evaluation",
+    "editionId": "EnterpriseSEval",
+    "displayVersion": "24H2",
+    "build": "26100",
+    "caption": "Microsoft Windows 11 Enterprise LTSC Evaluation",
+    "version": "10.0.26100"
+  },
+  "session": {
+    "user": "%USERDOMAIN%\\%USERNAME%",
+    "userProfile": "%USERPROFILE%",
+    "desktopGetFolderPath": "%USERPROFILE%\\Desktop",
+    "desktopWScript": "%USERPROFILE%\\Desktop",
+    "desktopPathMatches": true
+  },
+  "localUsers": [
+    {
+      "Name": "Administrator",
+      "Enabled": false
+    },
+    {
+      "Name": "CodexSandboxOffline",
+      "Enabled": true
+    },
+    {
+      "Name": "CodexSandboxOnline",
+      "Enabled": true
+    },
+    {
+      "Name": "DefaultAccount",
+      "Enabled": false
+    },
+    {
+      "Name": "Guest",
+      "Enabled": false
+    },
+    {
+      "Name": "interactive-user",
+      "Enabled": true
+    },
+    {
+      "Name": "WDAGUtilityAccount",
+      "Enabled": false
+    },
+    {
+      "Name": "WsiAccount",
+      "Enabled": false
+    }
+  ],
+  "interactiveUserProfiles": [
+    "interactive-user",
+    "WsiAccount"
+  ],
+  "cleanMachine": {
+    "windowsSandboxExecutablePresent": false,
+    "windowsOptionalFeatureQuery": "not completed at standard user token: elevation required",
+    "dockerCliPresent": true,
+    "dockerDaemonProbe": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.",
+    "virtualBoxCliPresent": true,
+    "virtualBoxVms": [
+      "\"<inaccessible>\" {guid}"
+    ],
+    "usableIsolatedEnvironment": false
+  },
+  "secondUser": {
+    "ibcmdSearchRoots": [
+      "D:\\Windows-Lib\\1C\\install",
+      "C:\\Program Files\\1cv8",
+      "C:\\Program Files (x86)\\1cv8"
+    ],
+    "ibcmdFound": [],
+    "secondAuthenticatedInfobaseUserProvisioned": false,
+    "provisioningMechanismAvailable": false,
+    "isolationSimulated": false
+  },
+  "desktopShortcut": {
+    "realDesktopPathUsed": false,
+    "disposableShortcutPathVerified": "yes in lifecycle test (disposable path)",
+    "safeDisposableProfileAvailable": false,
+    "status": "NOT RUN"
+  }
+}

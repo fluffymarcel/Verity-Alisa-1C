@@ -1,0 +1,1 @@
+role=user;text=verity-persist-3f36ccdc90c44e8298ca2baedd804753;time=23.12.2026 12:45:02~role=verity;text=Брат. Я не слежу. Я считаю.. NPC energy у конкурента.. другой ИИ моггет всех вокруг.;time=23.12.2026 12:45:02~
