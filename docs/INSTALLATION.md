@@ -19,7 +19,7 @@ From the extracted package root:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\package\Verify-PublicSourcePackage.ps1 `
-  -Package ..\VERITY-ALISA-AI-v0.1.0-preview-source.zip
+  -Package ..\VERITY-ALISA-AI-v0.1.2-preview-source.zip
 ```
 
 Or verify individual files listed in `SHA256SUMS.txt`. `Install.ps1` also verifies `SHA256SUMS.txt` before deployment unless `-SkipChecksums` is supplied.
@@ -79,7 +79,7 @@ The public package omits the entire 1C picture payload layer and every image/ico
 - Chat input, Send and the short say-something command are visible and can be used manually.
 - Check `<InstallDir>\install-report.txt` and the `%TEMP%` log for platform version and exit codes.
 - Run `Diagnose-License.ps1 -OutFile <json>` to record platform/license diagnostics without credentials.
-- Do not treat COM/BSL test passes as automated GUI text-input verification; UI Automation text input remains a known limitation.
+- Repository regression verifies the native GUI keyboard path in the project test environment (5/5 message submissions, history rendering/update, 14/14 keyboard lifecycle checks). Clean-machine, second authenticated-user and genuine-license acceptance remain separate BLOCKED environment gates; see `reports/STAGE_056_RELEASE_READINESS.md` in the repository.
 
 ## 7. Uninstall
 

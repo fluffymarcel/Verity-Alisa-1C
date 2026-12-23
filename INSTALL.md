@@ -90,7 +90,7 @@ The diagnostic reports installed platform/license-file presence and `owner-actio
 
 ## Known limitations
 
-- Automated GUI text input through UI Automation is not verified on the tested managed form; manual chat testing is required.
+- Native GUI chat input is verified in the repository test environment (verified-foreground Unicode keyboard input and keyboard Send activation; see `reports/STAGE_055_GUI_RELIABILITY.md` in the repository). Clean-machine, second-user and genuine-license acceptance remain separate environment gates.
 - No persistent artwork rendering in this package (artwork excluded).
 - Provider/LLM integrations, TTS and speech recognition are not implemented in this Preview.
-- See [docs/RELEASE_NOTES_0.1.0_PREVIEW.md](docs/RELEASE_NOTES_0.1.0_PREVIEW.md) and [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md) for the full status and publication blockers.
+- See [docs/RELEASE_NOTES_0.1.2_PREVIEW.md](docs/RELEASE_NOTES_0.1.2_PREVIEW.md) and [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md) for the full status and publication blockers.

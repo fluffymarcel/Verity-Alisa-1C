@@ -1,6 +1,6 @@
 # Distribution Status and Rights Gates
 
-**Status: public source package prepared for review — NOT published as a GitHub Release.**
+**Status: public source package candidate v0.1.2-preview prepared for review - NOT published as a GitHub Release.**
 
 No public Release URL exists at this stage. The repository's source files are publicly visible on GitHub, but visibility is not a license grant and does not clear third-party artwork rights.
 
@@ -8,7 +8,7 @@ No public Release URL exists at this stage. The repository's source files are pu
 
 VERITY ALISA AI is distributed as a **source-only native 1C configuration package** plus public documentation and source-only installer/verification tools.
 
-The package contains 128 tracked source/documentation files plus generated manifest/checksum files. It excludes GitHub/agent metadata, internal planning and prompts, local/runtime evidence, machine-bound tests other than the Stage 054 artwork-free and asset-pack validation scripts, local infobases/logs and all image/icon binaries. No unverified visual assets are included.
+The package contains the tracked source/documentation files listed in `PUBLIC_PACKAGE_MANIFEST.json` plus generated manifest/checksum files. It excludes GitHub/agent metadata, internal planning and prompts, local/runtime evidence, machine-bound tests other than the artwork-free and asset-pack validation scripts, local infobases/logs and all image/icon binaries. No unverified visual assets are included.
 
 Excluded from the package:
 
@@ -21,7 +21,7 @@ Excluded from the package:
 
 ## 2. Rights gate: project code license
 
-**BLOCKED.** The repository has no `LICENSE`, `COPYING` or equivalent project license grant. No license has been chosen or authorized by the project owner. A public GitHub repository does not automatically grant permission to copy, modify or redistribute the code.
+**BLOCKED.** The repository has no `LICENSE`, `COPYING` or equivalent project license grant and GitHub repository license metadata remains empty. No license has been chosen or authorized by the project owner. A public GitHub repository does not automatically grant permission to copy, modify or redistribute the code. Stage 056 records the decision package and exact owner confirmations required in `reports/STAGE_056_OWNER_DECISIONS.md` (repository-only).
 
 Before a public Release:
 
@@ -34,7 +34,7 @@ No license was invented during Stage 053.
 
 ## 3. Rights gate: artwork and brand materials
 
-**BLOCKED for artwork inclusion; artwork excluded from this package.**
+**BLOCKED for artwork inclusion; artwork excluded from this package.** Stage 056 independently reconfirmed the ICO hash (`76e306da9c9df8d9053f6f11cfa08c831da006e7f6b5b8bda50bec09f08b29df`), which is provenance evidence only and not a permission grant. `reports/STAGE_056_OWNER_DECISIONS.md` (repository-only) separates application use, public repository publication, downloadable redistribution and attribution requirements for every asset group; all remain `UNVERIFIED / EXCLUDED`.
 
 Audited artwork includes:
 
@@ -63,24 +63,24 @@ The package contains no 1C platform files. Users must supply their own properly 
 
 | Gate | Status | Evidence |
 |---|---|---|
-| Code distribution license established | BLOCKED | no `LICENSE`/license grant; owner decision needed |
-| Artwork redistribution rights cleared | BLOCKED | provenance/review status unresolved; artwork excluded |
+| Code distribution license established | BLOCKED | no `LICENSE`/license grant; owner decision required (`reports/STAGE_056_OWNER_DECISIONS.md`) |
+| Artwork redistribution rights cleared | BLOCKED for repository assets; archive excludes all artwork/icons | Stage 054 register + Stage 056 owner decisions; artwork-free archive passes package verifier |
+| Brand/name clearance and owner publication authorization | OWNER DECISION REQUIRED | Stage 056 owner decisions group C; no trademark/clearance evidence recorded |
 | No stock platform/installer payload | PASS | package verifier + manifest |
 | No private bundles, local bases, logs, credentials or machine paths | PASS | package verifier |
-| No-artwork configuration loads/runs | PASS | `reports/PUBLIC_DISTRIBUTION_AUDIT.md` |
-| Public docs/limitations complete | PASS | README, INSTALLATION, BUILDING, DISTRIBUTION, release notes |
-| Reproducible package + checksums | PASS | package verifier + Stage 053 evidence |
-| Native regression vs Stage 052 baseline | Recorded in Stage 053 audit/evidence | 102 PASS / 4 FAIL / 5 BLOCKED / 1 NOT RUN unless changed |
-| Clean-machine install, second authenticated user, genuine license activation | BLOCKED | owner/environment gates |
-| GitHub release/tag duplicate check | PASS | no existing tags/releases at audit time |
+| No-artwork configuration loads/runs | PASS | Stage 054 runtime fallback evidence; Stage 056 installer/COM lifecycle on artwork-free package |
+| Public docs/limitations complete | PASS | Stage 056 README/INSTALL/INSTALLATION/DISTRIBUTION/release-notes updates |
+| Reproducible package + checksums | PASS | Stage 056 two-build comparison + package verifier |
+| Native regression vs Stage 055 baseline | PASS | Stage 056 unified regression 108 PASS / 0 FAIL / 3 BLOCKED / 1 NOT RUN; GUI input verified |
+| Installer lifecycle on candidate package | PASS | Stage 056 disposable lifecycle evidence (fresh, repeat, upgrade, uninstall, reinstall, diagnostics, preservation) |
+| Clean-machine install, second authenticated user, genuine license activation | BLOCKED | owner/environment gates; see `reports/STAGE_056_RELEASE_READINESS.md` |
+| GitHub release/tag duplicate check | PASS | no existing tags or releases at Stage 056 audit time |
 
-- `docs/OPTIONAL_ARTWORK_PACK.md` describes future owner-controlled optional pack validation; no installer/download path or real asset package is enabled.
-- `reports/PROJECT_LICENSE_DECISION.md` compares MIT, Apache-2.0, GPL-3.0 and proprietary terms without selecting one.
-- `reports/ARTWORK_RIGHTS_REGISTER.md` records exact artwork hashes/dimensions, provenance evidence and separate public-source/download rights status.
-- `docs/PREVIEW_READINESS_CHECKLIST.md` records technical checks versus owner/legal gates.
-- Stage 054 package verification: 26/26 PASS. `dist/VERITY-ALISA-AI-v0.1.1-preview-source.zip`, SHA-256 `ae5874f201537112f85bb5dffb2a5319b432bfdf9c681b347abab6de7e8cb4e9`, 271,280 bytes; two independent builds match. The Stage 053 archive remains unchanged.
-- Native regression: 102 PASS / 4 FAIL / 5 BLOCKED / 1 NOT RUN, matching Stage 053. Artwork-free configuration create/load/check/update exit 0; neutral fallback visibly confirmed in native 1C screenshot. Controls, history navigation and preferences rendered; text-submission/history-value automation retain known FAILs.
-- Asset validator fixture tests: 4/4 PASS (valid fixture accepted; unverified-rights, incomplete and tampered fixtures rejected). Installer lifecycle from extracted package: 5/5 PASS. No real artwork pack is created or installed.
+- `docs/OPTIONAL_ARTWORK_PACK.md` describes a future owner-controlled optional pack validation; no installer/download path or real asset package is enabled.
+- `reports/STAGE_056_OWNER_DECISIONS.md` (repository-only) documents the three owner decision groups (code license, artwork/icon rights, name/logo/branding); no decision was inferred.
+- `reports/STAGE_056_RELEASE_READINESS.md` (repository-only) records the full PASS/FAIL/BLOCKED/NOT RUN/OWNER DECISION REQUIRED matrix and the explicit publication decision.
+- Stage 056 candidate verification evidence is stored in the repository-only `reports/runtime-verification/stage056/` (package verification, two-build reproducibility, unified regression, installer lifecycle, artwork-free and optional asset-pack checks). The Stage 053 and Stage 054 archives remain unchanged: Stage 053 `dist/VERITY-ALISA-AI-v0.1.0-preview-source.zip` SHA-256 `3d29dcd083f7978d2ab6a6deb960b8bcd9721c2e74509acf699dee606a3bddfc`; Stage 054 `dist/VERITY-ALISA-AI-v0.1.1-preview-source.zip` SHA-256 `ae5874f201537112f85bb5dffb2a5319b432bfdf9c681b347abab6de7e8cb4e9`. The Stage 056 archive checksum, bytes and entry count are recorded in `reports/runtime-verification/stage056/reproducibility.json` (the archive cannot contain its own checksum).
+- Native regression: **108 PASS / 0 FAIL / 3 BLOCKED / 1 NOT RUN**. The four Stage 054 GUI failures were resolved as harness defects in Stage 055; real native GUI submission, history rendering, Edit input and conversation lifecycle pass. Clean-machine, second-user and genuine-license gates remain blocked; no release was produced.
 
 ## 7. Forward-only publication procedure
 

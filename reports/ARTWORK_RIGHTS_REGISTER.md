@@ -18,7 +18,7 @@ Permission to use an asset inside a local/private application is a separate ques
 | `src/1c/CommonPictures/*/Ext/Picture.xml` and `Ext/Picture/*` layer | 13 metadata payload XML files + 14 image files, 27 files total | Per-file hashes available from Git/package manifests | Configuration payload generated from the above artwork; no separate license | Excluded from public package | Excluded | **EXCLUDED** |
 | Runtime screenshots under `reports/runtime-verification/**` | PNG screenshots, 1150×596 in earlier stages; machine evidence | Per-file hashes in Git/evidence | Test captures, not product artwork; contain environment-specific UI evidence | Excluded from public package | Excluded | **EXCLUDED** |
 
-> The ICO row intentionally retains the full known hash from the Stage 053 audit: `76e306da9c9df8d9053f6f11cfa08c831da006e7f6b5b8da...` must not be treated as a complete verification value. The canonical complete SHA-256 is `76e306da9c9df8d9053f6f11cfa08c831da006e7f6b5b8da...` only if independently confirmed; until then this asset remains blocked.
+> Stage 056 clarification: the ICO SHA-256 was independently recomputed as `76e306da9c9df8d9053f6f11cfa08c831da006e7f6b5b8bda50bec09f08b29df` and matches `apps/desktop/icons/icon.ico`, `assets/verity_expressions/verity.ico` and the local `tools/install/Assets/verity_expressions/verity.ico` copy. The earlier garbled footnote is superseded. Rights status remains **UNVERIFIED / EXCLUDED**; a hash is provenance evidence, not a permission grant.
 
 ## Rights decisions required
 
