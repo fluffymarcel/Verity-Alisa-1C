@@ -41,7 +41,7 @@ Function Resolve(SecretReference) Export
 	Except
 		Result.Reason = "CredentialMissing";
 		Return Result;
-	End Try;
+	EndTry;
 
 	KeyText = CleanSecret(KeyText);
 	If StrLen(KeyText) < 20 Then
@@ -74,6 +74,10 @@ Function SecretFilePath(SecretReference) Export
 
 	If SecretReference = "deepseek.pilot" Then
 		Return "C:\ProgramData\VERITY\secrets\deepseek.key";
+	EndIf;
+
+	If SecretReference = "openai.images" Then
+		Return "C:\ProgramData\VERITY\secrets\openai.key";
 	EndIf;
 
 	Return "";

@@ -32,7 +32,7 @@ Function PostJson(Host, Port, ResourcePath, Headers, Body, TimeoutSeconds, MaxRe
 		Request.ResourceAddress = ResourcePath;
 		For Each Header In Headers Do
 			Request.Headers.Insert(Header.Key, Header.Value);
-		End Do;
+		EndDo;
 		Request.SetBodyFromString(Body, "UTF-8");
 
 		Response = Connection.Post(Request);
@@ -44,8 +44,8 @@ Function PostJson(Host, Port, ResourcePath, Headers, Body, TimeoutSeconds, MaxRe
 				Result.DeclaredBytes = Number(Declared);
 			Except
 				Result.DeclaredBytes = 0;
-			End Try;
-		End If;
+			EndTry;
+		EndIf;
 
 		If Result.DeclaredBytes > MaxResponseBytes Then
 			Result.ErrorCode = "ResponseTooLarge";
@@ -58,13 +58,13 @@ Function PostJson(Host, Port, ResourcePath, Headers, Body, TimeoutSeconds, MaxRe
 			Result.BodyText = "";
 			Result.ErrorCode = "ResponseTooLarge";
 			Return Result;
-		End If;
+		EndIf;
 
 		Result.Ok = True;
 	Except
 		Result.ErrorCode = "TransportFailure";
 		Result.ErrorDetail = ErrorDescription();
-	End Try;
+	EndTry;
 
 	Return Result;
 

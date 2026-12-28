@@ -136,10 +136,10 @@ No PowerShell automation script was executed; no Designer command (/LoadConfigFr
 
 ## Gate A verification checklist correction - 2026-12-08
 
-**Objective:** correct the executable mapping in docs/1C_ENVIRONMENT_SETUP_GUIDE.md §7.5 according to official 1C 8.3.27 documentation (1cv8.exe = thick client + Designer; 1cv8c.exe = thin client; 1cv8s.exe = interactive launcher) and avoid hardcoding a universal path.
+**Objective:** correct the executable mapping in docs/1C_ENVIRONMENT_SETUP_GUIDE.md пїЅ7.5 according to official 1C 8.3.27 documentation (1cv8.exe = thick client + Designer; 1cv8c.exe = thin client; 1cv8s.exe = interactive launcher) and avoid hardcoding a universal path.
 
 **Completed**
-- Edited docs/1C_ENVIRONMENT_SETUP_GUIDE.md §7.5 to state that 1cv8.exe is the thick client and Designer, 1cv8c.exe is the thin client, and 1cv8s.exe is the interactive launcher, and noted that installation paths depend on setup destination rather than assuming a hardcoded path.
+- Edited docs/1C_ENVIRONMENT_SETUP_GUIDE.md пїЅ7.5 to state that 1cv8.exe is the thick client and Designer, 1cv8c.exe is the thin client, and 1cv8s.exe is the interactive launcher, and noted that installation paths depend on setup destination rather than assuming a hardcoded path.
 - Updated eports/PROJECT_STATE.md.
 
 # Project State вЂ” VERITY ALISA AI
@@ -685,7 +685,7 @@ No infobase created or deleted. VERITY-ALISA-DEV and VERITY-ALISA-DEV-DISPOSABLE
 ### Prompt 026 - VERITY: Personality-First AI Companion (2026-12-10)
 - **Objective:** Pivoted product direction from B2B SaaS assistant to Verity Alisa AI (character-driven conversational companion with multilingual Surzhyk chaos, inspired by ThatMob's Verity & Yandex Alice).
 - **Added component:** `CommonModule.VerityVerityEngine` (local phrase engine with multilingual Surzhyk responses: Ukrainian/Russian mixture plus Arabic ?????, Hebrew ????, Czech Ahoj, French merci, English bro, etc., keyword recognition, pseudo-random selection, and `SaySomething` generator).
-- **Redesigned UI:** `DataProcessor.VerityShell.Form.MainForm` rebuilt into a conversational interface with Mascot picture, Conversation History text area (`ChatHistory`), user input (`UserMessage`), Send button, and "Скажи ещё что-нибудь" button.
+- **Redesigned UI:** `DataProcessor.VerityShell.Form.MainForm` rebuilt into a conversational interface with Mascot picture, Conversation History text area (`ChatHistory`), user input (`UserMessage`), Send button, and "пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅ-пїЅпїЅпїЅпїЅпїЅпїЅ" button.
 - **Validation:** Loaded from canonical `src/1c` into canonical `VERITY-ALISA-LOADTEST-003` infobase. `CheckConfig` exit 0, `UpdateDBCfg` exit 0. Thin client launch verified.
 - **Artifacts:** `src/1c/CommonModules/VerityVerityEngine.xml`, `src/1c/CommonModules/VerityVerityEngine/Ext/Module.bsl`, updated `MainForm.xml`, `MainForm/Ext/Form/Module.bsl`, `Configuration.xml`.
 - **No new infobases created;** DEV and DEV-DISPOSABLE-002 untouched.
@@ -768,7 +768,7 @@ No infobase created or deleted. VERITY-ALISA-DEV and VERITY-ALISA-DEV-DISPOSABLE
 - Root cause: previous chat Form.xml versions failed XDTO validation on load and were replaced by a native dump of the old dashboard form. The BSL handlers existed but had no controls/commands bound to them.
 - Restored MainForm from the current native structure: added ChatBubbleVerity, ChatBubbleUser, ChatHistory, UserMessage input, plus explicit native Button controls Send and Say something bound via CommandName to the existing commands. Constrained mascot and multiline field heights so the layout fits a normal desktop window.
 - Runtime: thin client displayed the chat interface with welcome message in History and both buttons visible (reports/runtime-verification/prompt-035.4/05_layout_fixed.png, 10_after_send2.png, 11_after_say.png). Foreground PID verified before captures.
-- UIA confirmed form controls: "Your message:" Edit, "Send" Button, "Скажи ещё что-будь" Button all present with ValuePattern/InvokePattern.
+- UIA confirmed form controls: "Your message:" Edit, "Send" Button, "пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅ-пїЅпїЅпїЅпїЅ" Button all present with ValuePattern/InvokePattern.
 - Send handler invocation confirmed via temporary marker (handler called), but UIA ValuePattern/SetFocus text entry did not reach the form attribute; therefore actual user->Verity reply and SaySomething output were NOT observed. Temporary diagnostics removed.
 - Final state: LoadConfigFromFiles exit 0, CheckConfig exit 0, UpdateDBCfg exit 0. 0 diagnostic markers, 12 expression mapping refs, 0 stray processes. 12 expression assets unchanged.
 - Remaining limitation: end-to-end chat interaction still needs manual verification (type in Your message, click Send / Say something) because desktop UI automation could not inject text into the form attribute reliably.
@@ -787,8 +787,8 @@ No infobase created or deleted. VERITY-ALISA-DEV and VERITY-ALISA-DEV-DISPOSABLE
 - No manual interactions performed or claimed; awaiting the user's observed results/screenshots.
 
 ### Prompt 035.7 - Runtime exception diagnosed and fixed (2026-12-12)
-- User's manual test produced the first genuine successful Send exchange: history contained USER: привет верити and a non-empty VERITY reply with Expression: Happy / Mood: Happy. Send is therefore verified as working for text entry and reply rendering.
-- Attached error report C:\Users\roman\Desktop\Помилка_20261212171746.zip contained report.json: exception at CommonModule.VerityVerityEngine.Module(207) "Перетворення значення до типу Число не може бути виконано"; call stack MainForm.Form(47) Send -> MainForm.Form(79) -> VerityVerityEngine.Module(79) Candidate = Pool[RandomNumber(...)] -> Module(207) Num = Number(S).
+- User's manual test produced the first genuine successful Send exchange: history contained USER: пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ and a non-empty VERITY reply with Expression: Happy / Mood: Happy. Send is therefore verified as working for text entry and reply rendering.
+- Attached error report C:\Users\roman\Desktop\пїЅпїЅпїЅпїЅпїЅпїЅпїЅ_20261212171746.zip contained report.json: exception at CommonModule.VerityVerityEngine.Module(207) "пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ"; call stack MainForm.Form(47) Send -> MainForm.Form(79) -> VerityVerityEngine.Module(79) Candidate = Pool[RandomNumber(...)] -> Module(207) Num = Number(S).
 - Root cause: RandomNumber used S = Format(CurrentUniversalDate(), "DF=fff"), which returns an empty string; Number(S) throws. The error occurred during phrase-selection random seed generation, after the user message and reply were appended.
 - Minimal fix: replaced the Format/Number seed with date-part arithmetic using Year/Month/Day/Hour/Minute/Second of CurrentUniversalDate(). No other logic changed.
 - Validation: LoadConfigFromFiles exit 0, CheckConfig exit 0, UpdateDBCfg exit 0. Backup of prior module saved in temp p0357_backup.
@@ -807,12 +807,12 @@ No infobase created or deleted. VERITY-ALISA-DEV and VERITY-ALISA-DEV-DISPOSABLE
 - Language restriction enforced to Russian, Ukrainian and English only; no Hebrew/Arabic/Czech/Spanish/French tokens remain.
 - Repaired RandomNumber() date-part seed preserved unchanged.
 - Session memory, callback logic, 12-expression mapping and chat UI preserved.
-- Diagnostic corpus: reports/verity_corpus_0359.txt (100 compositions, 94 unique bodies, 0 foreign-language characters). Includes awkward outputs such as "Я просто я не слежу, я считаю" and "Я забыл про меня".
+- Diagnostic corpus: reports/verity_corpus_0359.txt (100 compositions, 94 unique bodies, 0 foreign-language characters). Includes awkward outputs such as "пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ, пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ" and "пїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅ".
 - Validation: LoadConfigFromFiles exit 0, CheckConfig exit 0, UpdateDBCfg exit 0. Canonical thin client relaunched (PID 26020, foreground verified) and left open for manual testing. No synthetic input attempted.
 - Backup of prior engine: temp p0359_backup/Module.bsl.
 
 ### Prompt 03510 - Grammar-aware refinement (2026-12-12) - PARTIAL
-- Rebuilt VerityVerityEngine grammar: role-tagged self-contained clauses, 7 composition paths, intro/ack/other-action/self-action/detail/slang/crude/ending selection, bounded validation (IsValid, 3 attempts) and procedural fallback. Root malformations from 0359 (я я, с у меня, забыл про меня, joined mid-clause fragments) removed.
+- Rebuilt VerityVerityEngine grammar: role-tagged self-contained clauses, 7 composition paths, intro/ack/other-action/self-action/detail/slang/crude/ending selection, bounded validation (IsValid, 3 attempts) and procedural fallback. Root malformations from 0359 (пїЅ пїЅ, пїЅ пїЅ пїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅ, joined mid-clause fragments) removed.
 - Fixed doubled periods. Added explicit Seed parameter to RandomNumber (common modules cannot hold module variables); date-part arithmetic from Prompt 0357 preserved.
 - Real BSL diagnostic corpus attempt: one successful earlier run produced reports/verity_corpus_03510_bsl.txt (150 responses, but only 5 unique and 150 doubled periods) from the pre-seed-fix build. After the seed fix, repeated attempts to run the BSL harness failed because the thin client could not maintain a window on the actively used desktop (game/browser in foreground). Fresh corpus from the fixed generator is BLOCKED; the stale file must not be treated as evidence of the fixed build.
 - Temporary harness removed; final LoadConfigFromFiles 0, CheckConfig 0, UpdateDBCfg 0. 12 expression assets unchanged.
@@ -1040,3 +1040,12 @@ No infobase created or deleted. VERITY-ALISA-DEV and VERITY-ALISA-DEV-DISPOSABLE
 - Prepared candidate public source archive `dist/VERITY-ALISA-AI-v0.1.2-preview-source.zip`: SHA-256 `1d57af9fe92401201fbf5eb035be6682522ce0417ce353860e5c867284032f69`, 274,631 bytes, 139 entries (137 source/docs + manifest + SHA256SUMS), 212 tracked repository files omitted; two independent clean-clone builds matched; verifier **26 PASS / 0 FAIL**. Stage 053 (`3d29dcd...`) and Stage 054 (`ae5874f...`) archives preserved unchanged. Evidence: `reports/runtime-verification/stage056/reproducibility.json` and `public-package-verification.json`.
 - Wrote `reports/STAGE_056_RELEASE_READINESS.md` with PASS/FAIL/BLOCKED/NOT RUN/OWNER DECISION REQUIRED matrix separating mandatory publication gates from known Preview limitations. Updated README/INSTALL/INSTALLATION/DISTRIBUTION/BUILDING/CHANGELOG/ROADMAP/checklist and added `docs/RELEASE_NOTES_0.1.2_PREVIEW.md` (historical 0.1.0 notes banner-marked).
 - **Publication decision: DO NOT PUBLISH.** No tag, GitHub Release or asset upload was created; no release URL exists. Remaining mandatory gaps: owner code license, artwork/icon rights or explicit artwork-free/repository disposition, name/branding clearance, owner release authorization, and clean-machine acceptance or authorized resolution.
+### Stage 059 - AI Content Studio pivot and friendly mascot (2026-12-26)
+- Starting HEAD `a35b8e16cce2003e0603a6d9c94e095cd329013e` (Stage 058 baseline 109 PASS / 0 FAIL / 3 BLOCKED / 0 NOT RUN preserved; v0.1.3 archive SHA-256 unchanged).
+- Product pivot: native 1C MainForm became the primary **VERITY ALISA - AI Content Factory** workspace with ten wired navigation buttons (Quick Slop, Image, Meme, Social, Character, Story, Chaos, Library, Verity Chat, Settings and AI Providers); Quick Slop is the initial workspace, other workspaces hidden until selected; chat, preferences and history controls preserved under Verity Chat / Settings.
+- New server/common modules: `VerityMascotCatalog`, `VerityContentStudioCore`, `VerityImageProviderServer`, `VerityContentStudioService`; COM bridge extended with ~40 content APIs; HTTPS/TLS transport and server-only operator secret reference resolution used for OpenAI Images API.
+- Image generation: OpenAI adapter (`/v1/images/generations`, `dall-e-3`, `gpt-image-1`, `b64_json`, secret reference `openai.images`) and deterministic Mock provider (`verity-mock-v1`). Status without credentials: `REAL - NOT CONFIGURED - NOT VERIFIED`; Mock `MOCK ONLY`; unsupported `NOT IMPLEMENTED`. No live real provider call was verified; no credentials present or committed.
+- Quick Slop full pack: idea elaboration, visual prompt, caption, optional provider image, variations, regeneration, combined display and library persistence. Random Chaos factory added. Content Library: per-user metadata in `VerityContentStudio`, managed asset files, search/filter/favorite/preview/copy fallback/regenerate/delete/export TXT/Markdown/JSON/IMAGE/COMBINED/ZIP with unique names, usage tracking, migration status.
+- Mascot: friendly yellow spherical companion in 12 expressions (`assets/verity_expressions/v0.3.0`, active `VerityMood*` 128x128 and `VerityMascotCompanion`), provenance/hashes/manifest recorded; historical `v0.2.0` artwork preserved; artwork-free fallback retained; terms UNRESOLVED pending owner decision B.
+- Verification: `reports/runtime-verification/stage059/unified_results.json` **214 PASS / 0 FAIL / 3 BLOCKED / 0 NOT RUN**; COM contract suite 45/45, static suite 46/46, GUI Content Studio suite 9/9 with 1920x1080 screenshots. Remaining BLOCKED: second authenticated user isolation, clean-machine acceptance, genuine license activation. Thin-client dynamic local image preview and platform clipboard API NOT VERIFIED (guarded companion fallback / selectable-output copy).
+- Publication: DO NOT PUBLISH; no tag, GitHub Release or asset; owner decisions A-E remain open.

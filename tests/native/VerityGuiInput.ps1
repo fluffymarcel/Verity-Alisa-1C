@@ -154,6 +154,8 @@ public static class VerityGuiInput {
   public static IntPtr Root(IntPtr h) { return GetAncestor(h, GA_ROOT); }
   public static uint FgPid() { uint pid; GetWindowThreadProcessId(GetForegroundWindow(), out pid); return pid; }
 
+  public static bool Resize(long hwnd, int x, int y, int cx, int cy) { return SetWindowPos(new IntPtr(hwnd), IntPtr.Zero, x, y, cx, cy, 0x0040); }
+
   public static List<long> Wins(uint pid) {
     var r = new List<long>();
     EnumWindows(delegate(IntPtr h, IntPtr l) {
@@ -541,7 +543,7 @@ function Get-VerityMainWindow {
 function Set-VerityMainForeground {
   param([uint32]$TargetPid,[long]$TargetHwnd)
   if($TargetHwnd -eq 0){return $false}
-  $deadline=(Get-Date).AddMilliseconds(2000)
+  $deadline=(Get-Date).AddMilliseconds(6000)
   do{
     [VerityGuiInput]::Force($TargetHwnd)
     if(([VerityGuiInput]::FgPid() -eq $TargetPid) -and ([VerityGuiInput]::Root([VerityGuiInput]::Fg()).ToInt64() -eq $TargetHwnd)){return $true}
@@ -553,8 +555,9 @@ function Set-VerityMainForeground {
 function Set-VerityFocus {
   param($Element,[uint32]$TargetPid,[long]$TargetHwnd,[Parameter(Mandatory=$true)][string]$What)
   if(-not $Element){throw "element not found: $What"}
-  $deadline=(Get-Date).AddMilliseconds(3500)
+  $deadline=(Get-Date).AddMilliseconds(6000)
   do{
+    if(-not [VerityGuiInput]::IsReady($TargetPid,$TargetHwnd)){ [void](Set-VerityMainForeground -TargetPid $TargetPid -TargetHwnd $TargetHwnd) }
     try{$Element.SetFocus()}catch{}
     if([VerityGuiInput]::IsReady($TargetPid,$TargetHwnd)){return $true}
     Start-Sleep -Milliseconds 50
@@ -581,7 +584,13 @@ function Invoke-VerityButton {
   param($Button,[uint32]$TargetPid,[long]$TargetHwnd,[Parameter(Mandatory=$true)][string]$Name)
   if(-not $Button){throw "button not found: $Name"}
   if(-not (Set-VerityFocus -Element $Button -TargetPid $TargetPid -TargetHwnd $TargetHwnd -What "button '$Name'")){throw "foreground not verified for button '$Name'"}
-  return (Send-VerityKey -VirtualKey 0x20 -TargetPid $TargetPid -TargetHwnd $TargetHwnd -Phase "button:$Name")
+  $res=Send-VerityKey -VirtualKey 0x20 -TargetPid $TargetPid -TargetHwnd $TargetHwnd -Phase "button:$Name"
+  if(-not $res.SendInputCalled){
+    [void](Set-VerityMainForeground -TargetPid $TargetPid -TargetHwnd $TargetHwnd)
+    if(-not (Set-VerityFocus -Element $Button -TargetPid $TargetPid -TargetHwnd $TargetHwnd -What "button '$Name' retry")){throw "foreground not verified for button '$Name' retry"}
+    $res=Send-VerityKey -VirtualKey 0x20 -TargetPid $TargetPid -TargetHwnd $TargetHwnd -Phase "button:$Name:retry"
+  }
+  return $res
 }
 
 function Clear-VerityText {

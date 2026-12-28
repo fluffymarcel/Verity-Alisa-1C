@@ -28,6 +28,16 @@ function LayerOf($group,$name){
     return 'native_process'
   }
   if($group -eq 'gui_input'){return 'gui_input'}
+  if($group -eq 'content_static'){return 'static_metadata'}
+  if($group -eq 'content_com'){
+    if($name -match 'settings_persistence|migration_status|existing_chat|library_|export_|usage_|delete_|metadata_'){return 'persistence'}
+    return 'bsl_execution'
+  }
+  if($group -eq 'content_gui'){
+    if($name -match 'layout_capture|mascot'){return 'visual_rendering'}
+    if($name -match 'launch|workspaces|runtime_errors'){return 'native_process'}
+    return 'gui_input'
+  }
   if($group -eq 'isolation'){return 'persistence'}
   if($group -eq 'installer' -or $group -eq 'license'){return 'deployment'}
   if($group -eq 'bundle'){return 'packaging'}
@@ -77,6 +87,17 @@ $histPass=@($all|Where-Object{$_.name -eq 'history_nonempty' -and $_.status -eq 
 $probePass=@($all|Where-Object{$_.name -in @('edit_value_after_insert','history_changed') -and $_.status -eq 'PASS'}).Count -eq 2
 Add 'gui_input' 'keyboard_input_capability' $(if($probePass){'PASS'}else{'FAIL'}) $(if($probePass){'verified-foreground keyboard input reached the 1C Edit and Space on Send changed History'}else{'keyboard input did not reach the form; see gui_textpattern_results.txt'})
 Add 'gui_input' 'gui_chat_automation' $(if($chatPass -and $histPass -and $probePass){'PASS'}else{'FAIL'}) $(if($chatPass -and $histPass -and $probePass){'native GUI keyboard path verified end-to-end (submission, history, probe); COM BSL alone is not GUI PASS'}else{'native GUI keyboard path not fully verified'})
+
+# 34b. Stage 059 AI Content Studio static, COM contract and native GUI workflows
+$cst=Run 'tests\native\Verify-ContentStudioStatic.ps1' @('-OutDir',$OutDir)
+$cstj=Get-Content (Join-Path $OutDir 'content_studio_static_results.json') -Raw -Encoding UTF8|ConvertFrom-Json
+foreach($t in $cstj){Add 'content_static' $t.name (StatusOf $t.status) $t.detail}
+$ccom=Run 'tests\native\Invoke-ContentStudioComTests.ps1' @('-OutDir',$OutDir)
+$ccj=Get-Content (Join-Path $OutDir 'content_studio_com_results.json') -Raw -Encoding UTF8|ConvertFrom-Json
+foreach($t in $ccj.tests){Add 'content_com' $t.name (StatusOf $t.status) $t.detail}
+$cgui=Run 'tests\native\Invoke-ContentStudioGuiTests.ps1' @('-OutDir',$OutDir)
+$cgj=Get-Content (Join-Path $OutDir 'content_studio_gui_results.json') -Raw -Encoding UTF8|ConvertFrom-Json
+foreach($t in $cgj.tests){Add 'content_gui' $t.name (StatusOf $t.status) $t.detail}
 
 # 35. Multi-user isolation
 Add 'isolation' 'multi_user_isolation' 'BLOCKED' 'no second authenticated 1C user safely provisioned; no caller-supplied user-ID simulation'

@@ -16,10 +16,10 @@
 			<Synonym>
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>VERITY Shell</v8:content>
+					<v8:content>VERITY ALISA — AI Content Studio</v8:content>
 				</v8:item>
 			</Synonym>
-			<Comment>VERITY ALISA AI Main Application Shell</Comment>
+			<Comment>VERITY ALISA AI Content Studio main application shell (Stage 059)</Comment>
 			<UseStandardCommands>false</UseStandardCommands>
 			<DefaultForm>DataProcessor.VerityShell.Form.MainForm</DefaultForm>
 			<AuxiliaryForm/>

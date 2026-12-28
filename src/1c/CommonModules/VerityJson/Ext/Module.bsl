@@ -46,13 +46,13 @@ Procedure WriteNode(Writer, Value)
 		For Each Item In Value Do
 			Writer.WritePropertyName(Item.Key);
 			WriteNode(Writer, Item.Value);
-		End Do;
+		EndDo;
 		Writer.WriteEndObject();
 	ElsIf ValueType = Type("Array") Then
 		Writer.WriteStartArray();
 		For Each Element In Value Do
 			WriteNode(Writer, Element);
-		End Do;
+		EndDo;
 		Writer.WriteEndArray();
 	Else
 		Writer.WriteValue(Value);
@@ -76,7 +76,7 @@ Function ReadNode(Reader)
 					Result.Insert(PropertyName, ReadNode(Reader));
 				EndIf;
 			EndIf;
-		End Do;
+		EndDo;
 		Return Result;
 	ElsIf Kind = JSONValueType.ArrayStart Then
 		Result = New Array;
@@ -85,7 +85,7 @@ Function ReadNode(Reader)
 				Break;
 			EndIf;
 			Result.Add(ReadNode(Reader));
-		End Do;
+		EndDo;
 		Return Result;
 	Else
 		Return Reader.CurrentValue;

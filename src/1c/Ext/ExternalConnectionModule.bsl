@@ -1,4 +1,4 @@
-#region ExternalConnectionModule
+﻿#region ExternalConnectionModule
 
 // VERITY ALISA AI - narrow COM/ExternalConnection facade (Stage 046).
 // Stage 049: preferences and conversation history metadata added. All dialogue
@@ -17,6 +17,7 @@ EndFunction
 Function VerityBridge_MigrationStatus() Export
 	Return "Status=" + VerityConversationCore.MigrationStatus();
 EndFunction
+
 
 Function VerityBridge_NewConversation() Export
 	Id = VerityConversationController.NewConversation();
@@ -171,6 +172,436 @@ EndFunction
 Function VerityBridge_ResetSession() Export
 	R = VerityConversationController.ResetSession();
 	Return "Reply=" + R.Reply + "|Mood=" + R.Mood + "|Expression=" + R.Expression;
+EndFunction
+
+Function VerityBridge_ContentEsc(Value) Export
+	If TypeOf(Value) <> Type("String") Then
+		If Value = Undefined Then
+			Return "";
+		EndIf;
+		Value = String(Value);
+	EndIf;
+	S = StrReplace(Value, "|", "%7C");
+	S = StrReplace(S, Chars.CR, "");
+	S = StrReplace(S, Chars.LF, "%0A");
+	If StrLen(S) > 6000 Then
+		S = Left(S, 6000);
+	EndIf;
+	Return S;
+EndFunction
+
+Function VerityBridge_ContentBool(Value) Export
+	If TypeOf(Value) = Type("Boolean") And Value Then
+		Return "true";
+	EndIf;
+	Return "false";
+EndFunction
+
+Function VerityBridge_ContentResult(R) Export
+	If TypeOf(R) <> Type("Structure") Then
+		Return "success=false|errorCode=Internal|error=UnexpectedResult";
+	EndIf;
+	P = "";
+	Try
+		P = R.Provider;
+	Except
+		P = "";
+	EndTry;
+	S = "success=" + VerityBridge_ContentBool(R.Success);
+	S = S + "|errorCode=" + VerityBridge_ContentEsc(R.ErrorCode);
+	S = S + "|error=" + VerityBridge_ContentEsc(R.Error);
+	S = S + "|contentId=" + VerityBridge_ContentEsc(R.ContentId);
+	S = S + "|title=" + VerityBridge_ContentEsc(R.Title);
+	S = S + "|output=" + VerityBridge_ContentEsc(R.Output);
+	S = S + "|previewPath=" + VerityBridge_ContentEsc(R.PreviewPath);
+	S = S + "|status=" + VerityBridge_ContentEsc(R.StatusText);
+	S = S + "|batchCount=" + String(R.BatchCount);
+	S = S + "|usageUnits=" + String(R.UsageUnits);
+	S = S + "|isMock=" + VerityBridge_ContentBool(R.IsMock);
+	S = S + "|classification=" + VerityBridge_ContentEsc(R.Classification);
+	S = S + "|exportedPath=" + VerityBridge_ContentEsc(R.ExportedPath);
+	S = S + "|exportFormat=" + VerityBridge_ContentEsc(R.ExportFormat);
+	S = S + "|provider=" + VerityBridge_ContentEsc(P);
+	Return S;
+EndFunction
+
+Function VerityBridge_Content_ProviderStatus() Export
+	Return VerityImageProviderServer.ProviderStatusText();
+EndFunction
+
+Function VerityBridge_Content_Capability(ProviderCode) Export
+	If TypeOf(ProviderCode) <> Type("String") Then
+		ProviderCode = "";
+	EndIf;
+	C = VerityImageProviderServer.Capability(ProviderCode);
+	Models = "";
+	idx = 0;
+	While idx < C.Models.Count() Do
+		If idx > 0 Then
+			Models = Models + ",";
+		EndIf;
+		Models = Models + C.Models[idx];
+		idx = idx + 1;
+	EndDo;
+	S = "provider=" + C.Provider;
+	S = S + "|classification=" + C.Classification;
+	S = S + "|configured=" + VerityBridge_ContentBool(C.Configured);
+	S = S + "|verified=" + VerityBridge_ContentBool(C.Verified);
+	S = S + "|isMock=" + VerityBridge_ContentBool(C.IsMock);
+	S = S + "|status=" + VerityBridge_ContentEsc(C.StatusText);
+	S = S + "|credentialReference=" + C.CredentialReference;
+	S = S + "|credentialLocation=" + C.CredentialLocation;
+	S = S + "|endpoint=" + C.Endpoint;
+	S = S + "|models=" + Models;
+	Return S;
+EndFunction
+
+Function VerityBridge_Content_QuickSlop(Topic, FormatCode, Language) Export
+	If TypeOf(Topic) <> Type("String") Then
+		Topic = "";
+	EndIf;
+	If TypeOf(FormatCode) <> Type("String") Then
+		FormatCode = "";
+	EndIf;
+	If TypeOf(Language) <> Type("String") Then
+		Language = "Auto";
+	EndIf;
+	R = VerityContentStudioService.QuickSlop(Topic, FormatCode, Language);
+	Return VerityBridge_ContentResult(R);
+EndFunction
+
+Function VerityBridge_Content_QuickSlopStudio(Topic, FormatCode, Language, IncludeImage, VariationSeed = 0) Export
+	If TypeOf(Topic) <> Type("String") Then
+		Topic = "";
+	EndIf;
+	If TypeOf(FormatCode) <> Type("String") Then
+		FormatCode = "";
+	EndIf;
+	If TypeOf(Language) <> Type("String") Then
+		Language = "Auto";
+	EndIf;
+	Seed = 0;
+	If TypeOf(VariationSeed) = Type("Number") Then
+		Seed = Int(VariationSeed);
+	EndIf;
+	R = VerityContentStudioService.QuickSlopStudio(Topic, FormatCode, Language, IncludeImage, Seed);
+	S = VerityBridge_ContentResult(R);
+	Try
+		S = S + "|textContentId=" + VerityBridge_ContentEsc(R.TextContentId);
+	Except
+		S = S + "|textContentId=";
+	EndTry;
+	Try
+		S = S + "|imageContentId=" + VerityBridge_ContentEsc(R.ImageContentId);
+	Except
+		S = S + "|imageContentId=";
+	EndTry;
+	Try
+		S = S + "|imageProvider=" + VerityBridge_ContentEsc(R.ImageProvider);
+	Except
+		S = S + "|imageProvider=";
+	EndTry;
+	Try
+		S = S + "|imageClassification=" + VerityBridge_ContentEsc(R.ImageClassification);
+	Except
+		S = S + "|imageClassification=";
+	EndTry;
+	Try
+		S = S + "|imageErrorCode=" + VerityBridge_ContentEsc(R.ImageErrorCode);
+	Except
+		S = S + "|imageErrorCode=";
+	EndTry;
+	Try
+		S = S + "|caption=" + VerityBridge_ContentEsc(R.Caption);
+	Except
+		S = S + "|caption=";
+	EndTry;
+	Try
+		S = S + "|visualPrompt=" + VerityBridge_ContentEsc(R.VisualPrompt);
+	Except
+		S = S + "|visualPrompt=";
+	EndTry;
+	Return S;
+EndFunction
+
+Function VerityBridge_Content_RandomChaos(SeedValue = 0, IncludeImage = False) Export
+	Seed = 0;
+	If TypeOf(SeedValue) = Type("Number") Then
+		Seed = Int(SeedValue);
+	EndIf;
+	R = VerityContentStudioService.RandomChaos(Seed, IncludeImage);
+	S = VerityBridge_ContentResult(R);
+	Try
+		S = S + "|chaosMode=" + VerityBridge_ContentEsc(R.ChaosMode);
+	Except
+		S = S + "|chaosMode=";
+	EndTry;
+	Try
+		S = S + "|chaosTopic=" + VerityBridge_ContentEsc(R.ChaosTopic);
+	Except
+		S = S + "|chaosTopic=";
+	EndTry;
+	Try
+		S = S + "|caption=" + VerityBridge_ContentEsc(R.Caption);
+	Except
+		S = S + "|caption=";
+	EndTry;
+	Try
+		S = S + "|imageContentId=" + VerityBridge_ContentEsc(R.ImageContentId);
+	Except
+		S = S + "|imageContentId=";
+	EndTry;
+	Return S;
+EndFunction
+
+Function VerityBridge_Content_Meme(Topic, TopText, BottomText, Language) Export
+	If TypeOf(Topic) <> Type("String") Then
+		Topic = "";
+	EndIf;
+	If TypeOf(TopText) <> Type("String") Then
+		TopText = "";
+	EndIf;
+	If TypeOf(BottomText) <> Type("String") Then
+		BottomText = "";
+	EndIf;
+	If TypeOf(Language) <> Type("String") Then
+		Language = "Auto";
+	EndIf;
+	R = VerityContentStudioService.MemeFactory(Topic, TopText, BottomText, Language);
+	Return VerityBridge_ContentResult(R);
+EndFunction
+
+Function VerityBridge_Content_Social(Platform, Topic, Tone, Count, Language) Export
+	If TypeOf(Platform) <> Type("String") Then
+		Platform = "";
+	EndIf;
+	If TypeOf(Topic) <> Type("String") Then
+		Topic = "";
+	EndIf;
+	If TypeOf(Tone) <> Type("String") Then
+		Tone = "";
+	EndIf;
+	If TypeOf(Language) <> Type("String") Then
+		Language = "Auto";
+	EndIf;
+	CountText = "";
+	If Count <> Undefined Then
+		CountText = String(Count);
+	EndIf;
+	R = VerityContentStudioService.SocialMediaFactory(Platform, Topic, Tone, CountText, Language);
+	Return VerityBridge_ContentResult(R);
+EndFunction
+
+Function VerityBridge_Content_Character(CharacterName, Traits, Setting, Language) Export
+	If TypeOf(CharacterName) <> Type("String") Then
+		CharacterName = "";
+	EndIf;
+	If TypeOf(Traits) <> Type("String") Then
+		Traits = "";
+	EndIf;
+	If TypeOf(Setting) <> Type("String") Then
+		Setting = "";
+	EndIf;
+	If TypeOf(Language) <> Type("String") Then
+		Language = "Auto";
+	EndIf;
+	R = VerityContentStudioService.CharacterStudio(CharacterName, Traits, Setting, Language);
+	Return VerityBridge_ContentResult(R);
+EndFunction
+
+Function VerityBridge_Content_Story(Genre, Hero, Premise, Length, Language) Export
+	If TypeOf(Genre) <> Type("String") Then
+		Genre = "";
+	EndIf;
+	If TypeOf(Hero) <> Type("String") Then
+		Hero = "";
+	EndIf;
+	If TypeOf(Premise) <> Type("String") Then
+		Premise = "";
+	EndIf;
+	If TypeOf(Length) <> Type("String") Then
+		Length = "";
+	EndIf;
+	If TypeOf(Language) <> Type("String") Then
+		Language = "Auto";
+	EndIf;
+	R = VerityContentStudioService.StoryGenerator(Genre, Hero, Premise, Length, Language);
+	Return VerityBridge_ContentResult(R);
+EndFunction
+
+Function VerityBridge_Content_GenerateImage(Prompt, ProviderCode, ModelCode, SizeCode) Export
+	If TypeOf(Prompt) <> Type("String") Then
+		Prompt = "";
+	EndIf;
+	If TypeOf(ProviderCode) <> Type("String") Then
+		ProviderCode = "";
+	EndIf;
+	If TypeOf(ModelCode) <> Type("String") Then
+		ModelCode = "";
+	EndIf;
+	If TypeOf(SizeCode) <> Type("String") Then
+		SizeCode = "";
+	EndIf;
+	R = VerityContentStudioService.GenerateImageContent(Prompt, ProviderCode, ModelCode, SizeCode, 0, 0);
+	Return VerityBridge_ContentResult(R);
+EndFunction
+
+Function VerityBridge_Content_List(Query, Category, FavoritesOnly) Export
+	If TypeOf(Query) <> Type("String") Then
+		Query = "";
+	EndIf;
+	If TypeOf(Category) <> Type("String") Then
+		Category = "";
+	EndIf;
+	Fav = False;
+	If TypeOf(FavoritesOnly) = Type("Boolean") Then
+		Fav = FavoritesOnly;
+	EndIf;
+	Return VerityContentStudioService.ListText(Query, Category, Fav);
+EndFunction
+
+Function VerityBridge_Content_LibraryCount(Query, Category, FavoritesOnly) Export
+	If TypeOf(Query) <> Type("String") Then
+		Query = "";
+	EndIf;
+	If TypeOf(Category) <> Type("String") Then
+		Category = "";
+	EndIf;
+	Fav = False;
+	If TypeOf(FavoritesOnly) = Type("Boolean") Then
+		Fav = FavoritesOnly;
+	EndIf;
+	Return String(VerityContentStudioCore.SearchRecords(Query, Category, Fav).Count());
+EndFunction
+
+Function VerityBridge_Content_PreviewByNumber(NumberValue) Export
+	If TypeOf(NumberValue) = Type("String") Then
+		NumberValue = Number(NumberValue);
+	EndIf;
+	R = VerityContentStudioService.PreviewByNumber(NumberValue);
+	Return VerityBridge_ContentResult(R);
+EndFunction
+
+Function VerityBridge_Content_PreviewById(Id) Export
+	If TypeOf(Id) <> Type("String") Then
+		Id = "";
+	EndIf;
+	R = VerityContentStudioService.PreviewById(Id);
+	Return VerityBridge_ContentResult(R);
+EndFunction
+
+Function VerityBridge_Content_ToggleFavorite(Id) Export
+	If TypeOf(Id) <> Type("String") Then
+		Id = "";
+	EndIf;
+	R = VerityContentStudioService.ToggleFavorite(Id);
+	Return VerityBridge_ContentResult(R);
+EndFunction
+
+Function VerityBridge_Content_Regenerate(Id, Mode = "") Export
+	If TypeOf(Id) <> Type("String") Then
+		Id = "";
+	EndIf;
+	If TypeOf(Mode) <> Type("String") Then
+		Mode = "";
+	EndIf;
+	R = VerityContentStudioService.Regenerate(Id, Mode);
+	Return VerityBridge_ContentResult(R);
+EndFunction
+
+Function VerityBridge_Content_Delete(Id) Export
+	If TypeOf(Id) <> Type("String") Then
+		Id = "";
+	EndIf;
+	R = VerityContentStudioService.DeleteContent(Id);
+	Return VerityBridge_ContentResult(R);
+EndFunction
+
+Function VerityBridge_Content_Export(Id, FormatCode) Export
+	If TypeOf(Id) <> Type("String") Then
+		Id = "";
+	EndIf;
+	If TypeOf(FormatCode) <> Type("String") Then
+		FormatCode = "";
+	EndIf;
+	R = VerityContentStudioService.ExportContent(Id, FormatCode);
+	Return VerityBridge_ContentResult(R);
+EndFunction
+
+Function VerityBridge_Content_GetSettings() Export
+	S = VerityContentStudioCore.LoadSettings();
+	Out = "imageProvider=" + S.ImageProvider;
+	Out = Out + "|imageModel=" + S.ImageModel;
+	Out = Out + "|imageSize=" + S.ImageSize;
+	Out = Out + "|timeoutSeconds=" + String(S.TimeoutSeconds);
+	Out = Out + "|maxAttempts=" + String(S.MaxAttempts);
+	Out = Out + "|maxBatch=" + String(S.MaxBatch);
+	Out = Out + "|costLimitUnits=" + String(S.CostLimitUnits);
+	Out = Out + "|cancelRequested=" + VerityBridge_ContentBool(S.CancelRequested);
+	Return Out;
+EndFunction
+
+Function VerityBridge_Content_SaveSettings(ProviderCode, ModelCode, SizeCode, TimeoutSeconds, MaxAttempts, MaxBatch, CostLimit) Export
+	If TypeOf(ProviderCode) <> Type("String") Then
+		ProviderCode = "";
+	EndIf;
+	If TypeOf(ModelCode) <> Type("String") Then
+		ModelCode = "";
+	EndIf;
+	If TypeOf(SizeCode) <> Type("String") Then
+		SizeCode = "";
+	EndIf;
+	S = VerityContentStudioCore.SaveSettings(ProviderCode, ModelCode, SizeCode, TimeoutSeconds, MaxAttempts, MaxBatch, CostLimit);
+	Out = "imageProvider=" + S.ImageProvider;
+	Out = Out + "|imageModel=" + S.ImageModel;
+	Out = Out + "|imageSize=" + S.ImageSize;
+	Out = Out + "|timeoutSeconds=" + String(S.TimeoutSeconds);
+	Out = Out + "|maxAttempts=" + String(S.MaxAttempts);
+	Out = Out + "|maxBatch=" + String(S.MaxBatch);
+	Out = Out + "|costLimitUnits=" + String(S.CostLimitUnits);
+	Return Out;
+EndFunction
+
+Function VerityBridge_Content_Usage() Export
+	U = VerityContentStudioCore.UsageSummary();
+	Return "items=" + String(U.Items) + "|usageUnits=" + String(U.UsageUnits);
+EndFunction
+
+Function VerityBridge_Content_Cancel() Export
+	Return VerityContentStudioService.CancelActiveGeneration();
+EndFunction
+
+Function VerityBridge_Content_ResetCancel() Export
+	Return VerityContentStudioService.ResetCancellation();
+EndFunction
+
+Function VerityBridge_Content_Migration() Export
+	Return VerityContentStudioCore.MigrationStatus();
+EndFunction
+
+Function VerityBridge_Content_Mascot(Expression) Export
+	If TypeOf(Expression) <> Type("String") Then
+		Expression = "";
+	EndIf;
+	Out = "input=" + VerityBridge_ContentEsc(Expression);
+	Out = Out + "|normalized=" + VerityBridge_ContentEsc(VerityMascotCatalog.NormalizeExpression(Expression));
+	Out = Out + "|description=" + VerityBridge_ContentEsc(VerityMascotCatalog.Description(Expression));
+	Out = Out + "|compliance=" + VerityBridge_ContentEsc(VerityMascotCatalog.ComplianceSummary());
+	Return Out;
+EndFunction
+
+Function VerityBridge_Content_ExpressionNames() Export
+	Names = VerityMascotCatalog.ExpressionNames();
+	idx = 0;
+	S = "";
+	While idx < Names.Count() Do
+		If idx > 0 Then
+			S = S + ",";
+		EndIf;
+		S = S + Names[idx];
+		idx = idx + 1;
+	EndDo;
+	Return S;
 EndFunction
 
 #endregion

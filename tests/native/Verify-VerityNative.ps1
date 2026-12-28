@@ -50,28 +50,64 @@ try {
     CheckStatus 'visual_capture' 'BLOCKED' '1C window could not be brought to foreground; a screen copy would capture another application'
   }
 
-  $treeDeadline=(Get-Date).AddSeconds(25);$all=$null;$in=$null;$send=$null;$say=$null;$hist=$null
+  $treeDeadline=(Get-Date).AddSeconds(60);$all=$null;$in=$null;$send=$null;$say=$null;$hist=$null
   do{
+    [void](Set-VerityMainForeground -TargetPid $target -TargetHwnd $mainHwnd)
     $all=Get-VerityUiaControls -TargetPid $target
+    $studioReady=@($all|Where-Object{$_.Current.Name -eq 'Quick Slop' -or $_.Current.Name -eq 'Chaos'}).Count -eq 2
     $in=Find-VerityEdit -All $all -Name 'Your message'
     $send=Find-VerityButton -All $all -Name 'Send'
     $say=Find-VerityButton -All $all -Name 'Скажи ещё что-нибудь'
     $hist=Find-VerityEdit -All $all -Name 'History'
     if($in -and $send -and $hist){break}
-    Start-Sleep -Milliseconds 250
+    $navChat=Find-VerityButton -All $all -Name 'Verity Chat'
+    if($navChat){
+      $navChatResult=Invoke-VerityButton -Button $navChat -TargetPid $target -TargetHwnd $mainHwnd -Name 'Verity Chat'
+      if(-not $navChatResult.SendInputCalled){throw "Verity Chat navigation refused: $($navChatResult.Notes)"}
+      Start-Sleep -Milliseconds 1200
+    }
   }while((Get-Date) -lt $treeDeadline)
   function FindEl($name){foreach($e in $all){if($e.Current.Name -eq $name -or $e.Current.Name -eq ($name + ':')){return $e}}return $null}
+  $all=Get-VerityUiaControls -TargetPid $target
+  Check 'studio_navigation_controls' ((FindEl 'Quick Slop') -and (FindEl 'Image') -and (FindEl 'Meme') -and (FindEl 'Social') -and (FindEl 'Character') -and (FindEl 'Story') -and (FindEl 'Chaos') -and (FindEl 'Library') -and (FindEl 'Verity Chat') -and (FindEl 'Settings and AI Providers')) 'ten AI Content Studio navigation workspaces visible in UIA'
   Check 'ui_controls' ($in -and $send -and $say -and $hist) "input=$($in -ne $null) send=$($send -ne $null) say=$($say -ne $null) history=$($hist -ne $null)"
   $nav=@('Saved conversations','Conversation number','Open','Delete','Refresh list')
   $navOk=0;foreach($n in $nav){if(FindEl $n){$navOk++}}
   Check 'history_navigation_controls' ($navOk -eq $nav.Count) "$navOk/$($nav.Count) history navigation controls visible in UIA"
+  $all=Get-VerityUiaControls -TargetPid $target
+  $navSettings=Find-VerityButton -All $all -Name 'Settings and AI Providers'
+  if($navSettings){
+    $navSettingsResult=Invoke-VerityButton -Button $navSettings -TargetPid $target -TargetHwnd $mainHwnd -Name 'Settings and AI Providers'
+    if(-not $navSettingsResult.SendInputCalled){throw "Settings navigation refused: $($navSettingsResult.Notes)"}
+    Start-Sleep -Milliseconds 1200
+  }
   $pref=@('Show VERITY mascot','Reply language (Auto or Russian)','Show timestamps in history','Show character status')
-  $prefOk=0;foreach($n in $pref){if(FindEl $n){$prefOk++}}
-  Check 'preference_controls' ($prefOk -eq $pref.Count) "$prefOk/$($pref.Count) persisted preference controls visible in UIA"
+  $prefDeadline=(Get-Date).AddSeconds(6);$prefOk=0
+  do{
+    $all=Get-VerityUiaControls -TargetPid $target
+    $prefOk=0;foreach($n in $pref){if(FindEl $n){$prefOk++}}
+    if($prefOk -eq $pref.Count){break}
+    Start-Sleep -Milliseconds 250
+  }while((Get-Date) -lt $prefDeadline)
+  Check 'preference_controls' ($prefOk -eq $pref.Count) "$prefOk/$($pref.Count) persisted preference controls visible in Settings workspace"
+
+  $all=Get-VerityUiaControls -TargetPid $target
+  $navChat=Find-VerityButton -All $all -Name 'Verity Chat'
+  if($navChat){
+    $navBack=Invoke-VerityButton -Button $navChat -TargetPid $target -TargetHwnd $mainHwnd -Name 'Verity Chat'
+    if(-not $navBack.SendInputCalled){throw "Verity Chat navigation refused: $($navBack.Notes)"}
+    Start-Sleep -Milliseconds 1200
+  }
 
   # Start a fresh active conversation so each harness run is self-contained and idempotent.
   try{
-    $newBtn=Find-VerityButton -All (Get-VerityUiaControls -TargetPid $target) -Name 'New Conversation'
+    $btnDeadline=(Get-Date).AddSeconds(12);$newBtn=$null
+    do{
+      [void](Set-VerityMainForeground -TargetPid $target -TargetHwnd $mainHwnd)
+      $newBtn=Find-VerityButton -All (Get-VerityUiaControls -TargetPid $target) -Name 'New Conversation'
+      if($newBtn){break}
+      Start-Sleep -Milliseconds 300
+    }while((Get-Date) -lt $btnDeadline)
     $rNew=Invoke-VerityButton -Button $newBtn -TargetPid $target -TargetHwnd $mainHwnd -Name 'New Conversation'
     if(-not $rNew.SendInputCalled){throw "New Conversation preflight refused: $($rNew.Notes)"}
     if($rNew.Returned -ne $rNew.Requested){throw "New Conversation SendInput returned $($rNew.Returned)/$($rNew.Requested) error=$($rNew.LastError) notes=$($rNew.Notes)"}
@@ -90,6 +126,8 @@ try {
       if(-not $edit){throw 'message Edit not found'}
       if(-not (Set-VerityFocus -Element $edit -TargetPid $target -TargetHwnd $mainHwnd -What 'message edit')){throw 'foreground not verified for message edit'}
       if(-not (Clear-VerityText -Element $edit -TargetPid $target -TargetHwnd $mainHwnd -Phase "message[$mi]:clear")){throw 'input did not clear before typing'}
+      [void](Set-VerityMainForeground -TargetPid $target -TargetHwnd $mainHwnd)
+      if(-not (Set-VerityFocus -Element $edit -TargetPid $target -TargetHwnd $mainHwnd -What 'message edit before type')){throw 'foreground not verified before typing'}
       $typeResult=Send-VerityText -Text $m -TargetPid $target -TargetHwnd $mainHwnd -Phase "message[$mi]:type"
       $typeDiag="sendInputCalled=$($typeResult.SendInputCalled) returned=$($typeResult.Returned)/$($typeResult.Requested) error=$($typeResult.LastError) notes=$($typeResult.Notes)"
       if(-not $typeResult.SendInputCalled){throw "typing preflight refused: $($typeResult.Notes)"}
@@ -130,7 +168,10 @@ try {
   $missing=@();foreach($n in $names){if(-not(Test-Path "$src\CommonPictures\VerityExpression$n\Ext\Picture\Picture.png")){$missing+=$n}}
   Check 'expression_resources' ($missing.Count -eq 0) "missing=$($missing -join ',')"
   $m=[System.IO.File]::ReadAllText("$src\DataProcessors\VerityShell\Forms\MainForm\Ext\Form\Module.bsl",(New-Object System.Text.UTF8Encoding($false)))
-  Check 'expression_bindings' (([regex]::Matches($m,'Items\.MascotPicture\.Picture = PictureLib\.VerityExpression').Count) -eq 12) ([string]([regex]::Matches($m,'Items\.MascotPicture\.Picture = PictureLib\.VerityExpression').Count))
+  $active=@('Idle','Happy','Excited','Curious','Thinking','Confused','Smug','Laughing','Sleepy','Surprised','Mischievous','Sad')
+  $missingActive=@();foreach($n in $active){if(-not(Test-Path "$src\CommonPictures\VerityMood$n\Ext\Picture\Picture.png")){$missingActive+=$n}}
+  Check 'active_mascot_resources' ($missingActive.Count -eq 0) "missing=$($missingActive -join ',')"
+  Check 'expression_bindings' (([regex]::Matches($m,'Items\.MascotPicture\.Picture = PictureLib\.VerityMood').Count) -eq 12) ([string]([regex]::Matches($m,'Items\.MascotPicture\.Picture = PictureLib\.VerityMood').Count))
 }
 catch{
   $failure=$_.Exception.Message

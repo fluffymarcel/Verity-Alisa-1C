@@ -1,4 +1,4 @@
-﻿#region FormEvents
+#region FormEvents
 
 &AtServer
 Procedure OnCreateAtServer(Cancel, StandardProcessing)
@@ -13,6 +13,8 @@ Procedure OnCreateAtServer(Cancel, StandardProcessing)
 	ThisObject.LastError = "";
 	ThisObject.ConversationNumber = 0;
 	ThisObject.DiagnosticsInfo = "";
+	ThisObject.ActiveWorkspace = "QuickSlop";
+	InitStudioDefaultsAtServer();
 	ApplyPreferenceVisuals(Prefs);
 	ApplyView(GetConversationViewServer());
 EndProcedure
@@ -22,11 +24,247 @@ Procedure OnOpen(Cancel)
 	Items.MascotFallback.Visible = False;
 	Items.MascotPicture.Visible = True;
 	SetMascotExpressionClient(ThisObject.MascotExpression);
+	ApplyWorkspaceClient(ThisObject.ActiveWorkspace);
 EndProcedure
 
 #endregion
 
 #region CommandHandlers
+
+&AtClient
+Procedure NavQuickSlopExecute(Command)
+	SwitchWorkspaceClient("QuickSlop");
+EndProcedure
+
+&AtClient
+Procedure NavImageExecute(Command)
+	SwitchWorkspaceClient("Image");
+EndProcedure
+
+&AtClient
+Procedure NavMemeExecute(Command)
+	SwitchWorkspaceClient("Meme");
+EndProcedure
+
+&AtClient
+Procedure NavSocialExecute(Command)
+	SwitchWorkspaceClient("Social");
+EndProcedure
+
+&AtClient
+Procedure NavCharacterExecute(Command)
+	SwitchWorkspaceClient("Character");
+EndProcedure
+
+&AtClient
+Procedure NavStoryExecute(Command)
+	SwitchWorkspaceClient("Story");
+EndProcedure
+
+&AtClient
+Procedure NavChaosExecute(Command)
+	SwitchWorkspaceClient("Chaos");
+EndProcedure
+
+&AtClient
+Procedure NavLibraryExecute(Command)
+	SwitchWorkspaceClient("Library");
+EndProcedure
+
+&AtClient
+Procedure NavChatExecute(Command)
+	SwitchWorkspaceClient("Chat");
+EndProcedure
+
+&AtClient
+Procedure NavSettingsExecute(Command)
+	SwitchWorkspaceClient("Settings");
+EndProcedure
+
+&AtClient
+Procedure QuickSlopGenerateExecute(Command)
+	Items.SlopGenerateButton.Enabled = False;
+	ThisObject.ContentStatus = "Quick Slop: готовлю черновик...";
+	Seed = 0;
+	If TypeOf(ThisObject.SlopVariation) = Type("Number") Then
+		Seed = Int(ThisObject.SlopVariation);
+	EndIf;
+	Res = QuickSlopStudioServer(ThisObject.SlopTopic, ThisObject.SlopFormat, ThisObject.SlopLanguage, ThisObject.SlopIncludeImage, Seed);
+	Items.SlopGenerateButton.Enabled = True;
+	ApplyGenerationResultClient(Res);
+EndProcedure
+
+&AtClient
+Procedure ChaosGenerateExecute(Command)
+	Items.ChaosGenerateButton.Enabled = False;
+	ThisObject.ContentStatus = "Random Chaos: generating a playful surprise...";
+	Seed = 0;
+	If TypeOf(ThisObject.ChaosSeed) = Type("Number") Then
+		Seed = Int(ThisObject.ChaosSeed);
+	EndIf;
+	Res = ChaosGenerateServer(Seed, ThisObject.ChaosIncludeImage);
+	Items.ChaosGenerateButton.Enabled = True;
+	ApplyGenerationResultClient(Res);
+EndProcedure
+
+&AtClient
+Procedure ImageGenerateExecute(Command)
+	If IsBlankString(TrimAll(ThisObject.ImagePrompt)) Then
+		ThisObject.ImageProgress = "Введите промпт для изображения";
+		ThisObject.ContentStatus = "EmptyPrompt: укажите промпт для изображения.";
+		SetMascotMoodClient("Confused");
+		Return;
+	EndIf;
+	Items.ImageGenerateButton.Enabled = False;
+	ThisObject.ImageProgress = "Запрос отправлен провайдеру...";
+	ThisObject.ContentStatus = "Image Generator: провайдер " + ThisObject.ImageProviderInput + " / " + ThisObject.ImageModelInput;
+	Res = GenerateImageServer(ThisObject.ImagePrompt, ThisObject.ImageProviderInput, ThisObject.ImageModelInput, ThisObject.ImageSizeInput);
+	Items.ImageGenerateButton.Enabled = True;
+	If Res.Success Then
+		ThisObject.ImageProgress = Res.Classification + " · " + Res.Provider + " · " + Res.ContentId;
+	Else
+		ThisObject.ImageProgress = Res.ErrorCode + ": " + Res.Error;
+	EndIf;
+	ApplyGenerationResultClient(Res);
+EndProcedure
+
+&AtClient
+Procedure ImageCancelExecute(Command)
+	Msg = CancelImageServer();
+	ThisObject.ImageProgress = "Запрошена отмена. Флаг будет учтён перед следующим запросом.";
+	ThisObject.ContentStatus = Msg;
+	SetMascotMoodClient("Thinking");
+EndProcedure
+
+&AtClient
+Procedure MemeGenerateExecute(Command)
+	Items.MemeGenerateButton.Enabled = False;
+	Res = MemeServer(ThisObject.MemeTopic, ThisObject.MemeTop, ThisObject.MemeBottom, ThisObject.MemeLanguage);
+	Items.MemeGenerateButton.Enabled = True;
+	ApplyGenerationResultClient(Res);
+EndProcedure
+
+&AtClient
+Procedure SocialGenerateExecute(Command)
+	Items.SocialGenerateButton.Enabled = False;
+	Res = SocialServer(ThisObject.SocialPlatform, ThisObject.SocialTopic, ThisObject.SocialTone, ThisObject.SocialCount, ThisObject.SocialLanguage);
+	Items.SocialGenerateButton.Enabled = True;
+	ApplyGenerationResultClient(Res);
+EndProcedure
+
+&AtClient
+Procedure CharacterGenerateExecute(Command)
+	Items.CharacterGenerateButton.Enabled = False;
+	Res = CharacterServer(ThisObject.CharacterName, ThisObject.CharacterTraits, ThisObject.CharacterSetting, ThisObject.CharacterLanguage);
+	Items.CharacterGenerateButton.Enabled = True;
+	ApplyGenerationResultClient(Res);
+EndProcedure
+
+&AtClient
+Procedure StoryGenerateExecute(Command)
+	Items.StoryGenerateButton.Enabled = False;
+	Res = StoryServer(ThisObject.StoryGenre, ThisObject.StoryHero, ThisObject.StoryPremise, ThisObject.StoryLength, ThisObject.StoryLanguage);
+	Items.StoryGenerateButton.Enabled = True;
+	ApplyGenerationResultClient(Res);
+EndProcedure
+
+&AtClient
+Procedure LibraryRefreshExecute(Command)
+	RefreshLibraryClient();
+EndProcedure
+
+&AtClient
+Procedure LibraryPreviewExecute(Command)
+	Res = LibraryPreviewServer(ThisObject.LibraryNumber, ThisObject.LibraryQuery, ThisObject.LibraryCategory, ThisObject.LibraryFavoritesOnly);
+	ApplyLibraryResultClient(Res);
+EndProcedure
+
+&AtClient
+Procedure LibraryFavoriteExecute(Command)
+	Res = LibraryActionServer("Favorite", ThisObject.LibraryNumber, ThisObject.LibraryQuery, ThisObject.LibraryCategory, ThisObject.LibraryFavoritesOnly);
+	ApplyLibraryResultClient(Res);
+EndProcedure
+
+&AtClient
+Procedure LibraryRegenerateExecute(Command)
+	Items.LibraryRegenerateButton.Enabled = False;
+	ThisObject.ContentStatus = "Перегенерация выбранной записи...";
+	Res = LibraryActionServer("Regenerate", ThisObject.LibraryNumber, ThisObject.LibraryQuery, ThisObject.LibraryCategory, ThisObject.LibraryFavoritesOnly);
+	Items.LibraryRegenerateButton.Enabled = True;
+	ApplyLibraryResultClient(Res);
+EndProcedure
+
+&AtClient
+Procedure LibraryDeleteExecute(Command)
+	Id = LibraryResolveIdServer(ThisObject.LibraryNumber, ThisObject.LibraryQuery, ThisObject.LibraryCategory, ThisObject.LibraryFavoritesOnly);
+	If IsBlankString(Id) Then
+		ThisObject.ContentStatus = "InvalidSelection: выберите номер записи из списка библиотеки.";
+		SetMascotMoodClient("Confused");
+		Return;
+	EndIf;
+	Answer = DoQueryBox("Удалить запись " + Id + "? Метаданные и связанный файл изображения будут удалены.",
+		QuestionDialogMode.YesNo, DialogReturnCode.No);
+	If Answer <> DialogReturnCode.Yes Then
+		Return;
+	EndIf;
+	Res = LibraryActionServer("Delete", ThisObject.LibraryNumber, ThisObject.LibraryQuery, ThisObject.LibraryCategory, ThisObject.LibraryFavoritesOnly);
+	ApplyLibraryResultClient(Res);
+EndProcedure
+
+&AtClient
+Procedure LibraryCopyExecute(Command)
+	Res = LibraryCopyServer(ThisObject.LibraryNumber, ThisObject.LibraryQuery, ThisObject.LibraryCategory, ThisObject.LibraryFavoritesOnly);
+	If Not Res.Success Then
+		ThisObject.ContentStatus = Res.StatusText;
+		SetMascotMoodClient("Confused");
+		Return;
+	EndIf;
+	ThisObject.ContentOutput = Res.Output;
+	ThisObject.ContentStatus = Res.StatusText;
+	SetMascotMoodClient("Happy");
+EndProcedure
+
+&AtClient
+Procedure LibraryExportTxtExecute(Command)
+	Res = LibraryExportServer("TXT", ThisObject.LibraryNumber, ThisObject.LibraryQuery, ThisObject.LibraryCategory, ThisObject.LibraryFavoritesOnly);
+	ApplyLibraryResultClient(Res);
+EndProcedure
+
+&AtClient
+Procedure LibraryExportMdExecute(Command)
+	Res = LibraryExportServer("Markdown", ThisObject.LibraryNumber, ThisObject.LibraryQuery, ThisObject.LibraryCategory, ThisObject.LibraryFavoritesOnly);
+	ApplyLibraryResultClient(Res);
+EndProcedure
+
+&AtClient
+Procedure LibraryExportImageExecute(Command)
+	Res = LibraryExportServer("IMAGE", ThisObject.LibraryNumber, ThisObject.LibraryQuery, ThisObject.LibraryCategory, ThisObject.LibraryFavoritesOnly);
+	ApplyLibraryResultClient(Res);
+EndProcedure
+
+&AtClient
+Procedure LibraryExportZipExecute(Command)
+	Res = LibraryExportServer("ZIP", ThisObject.LibraryNumber, ThisObject.LibraryQuery, ThisObject.LibraryCategory, ThisObject.LibraryFavoritesOnly);
+	ApplyLibraryResultClient(Res);
+EndProcedure
+
+&AtClient
+Procedure SaveAiSettingsExecute(Command)
+	Res = SaveAiSettingsServer(ThisObject.AiImageProvider, ThisObject.AiImageModel, ThisObject.AiImageSize,
+		ThisObject.AiTimeoutSeconds, ThisObject.AiMaxAttempts, ThisObject.AiMaxBatch, ThisObject.AiCostLimit);
+	ThisObject.ContentStatus = Res.StatusText;
+	If Res.Ok Then
+		ApplyAiSettingsClient(Res.Settings);
+		ThisObject.ProviderStatusText = Res.ProviderStatus;
+		ThisObject.AiUsageText = Res.Usage;
+		ThisObject.ImageProviderInput = Res.Settings.Provider;
+		ThisObject.ImageModelInput = Res.Settings.Model;
+		ThisObject.ImageSizeInput = Res.Settings.Size;
+		SetMascotMoodClient("Happy");
+	Else
+		SetMascotMoodClient("Confused");
+	EndIf;
+EndProcedure
 
 &AtClient
 Procedure SendMessageExecute(Command)
@@ -137,12 +375,135 @@ Procedure PreferencesOnChange(Item)
 		ThisObject.LanguageMode, ThisObject.ShowTimestamps, ThisObject.ShowStatus);
 	ThisObject.LastError = "";
 	ApplyViewAtClient(GetConversationViewServer());
+	ApplyWorkspaceClient(ThisObject.ActiveWorkspace);
 EndProcedure
 
 &AtClient
 Procedure DiagnosticsExecute(Command)
 	ThisObject.DiagnosticsInfo = GetDiagnosticsServer();
 	Items.DiagnosticsInfo.Visible = Not Items.DiagnosticsInfo.Visible;
+EndProcedure
+
+#endregion
+
+#region ClientStudio
+
+&AtClient
+Procedure ApplyWorkspaceClient(Workspace)
+	If IsBlankString(Workspace) Then
+		Workspace = "QuickSlop";
+	EndIf;
+	ThisObject.ActiveWorkspace = Workspace;
+	Items.StudioQuickGroup.Visible = (Workspace = "QuickSlop");
+	Items.StudioImageGroup.Visible = (Workspace = "Image");
+	Items.StudioMemeGroup.Visible = (Workspace = "Meme");
+	Items.StudioSocialGroup.Visible = (Workspace = "Social");
+	Items.StudioCharacterGroup.Visible = (Workspace = "Character");
+	Items.StudioStoryGroup.Visible = (Workspace = "Story");
+	Items.StudioChaosGroup.Visible = (Workspace = "Chaos");
+	Items.StudioLibraryGroup.Visible = (Workspace = "Library");
+	Items.ChatGroup.Visible = (Workspace = "Chat");
+	Items.SettingsGroup.Visible = (Workspace = "Settings");
+	Items.AiProviderGroup.Visible = (Workspace = "Settings");
+	Items.StudioResultGroup.Visible = True;
+EndProcedure
+
+&AtClient
+Procedure SwitchWorkspaceClient(Workspace)
+	ApplyWorkspaceClient(Workspace);
+	If Workspace = "Library" Then
+		RefreshLibraryClient();
+	ElsIf Workspace = "Settings" Then
+		LoadAiSettingsClient();
+	ElsIf Workspace = "Chat" Then
+		ThisObject.LastError = "";
+		ApplyViewAtClient(GetConversationViewServer());
+	Else
+		ThisObject.ContentStatus = "Рабочая область: " + Workspace + ". Заполните поля и нажмите кнопку генерации.";
+	EndIf;
+EndProcedure
+
+&AtClient
+Procedure RefreshLibraryClient()
+	Res = RefreshLibraryServer(ThisObject.LibraryQuery, ThisObject.LibraryCategory, ThisObject.LibraryFavoritesOnly);
+	ThisObject.LibraryList = Res.ListText;
+	ThisObject.ContentStatus = Res.StatusText;
+EndProcedure
+
+&AtClient
+Procedure LoadAiSettingsClient()
+	Res = LoadAiSettingsServer();
+	ApplyAiSettingsClient(Res.Settings);
+	ThisObject.ProviderStatusText = Res.ProviderStatus;
+	ThisObject.AiUsageText = Res.Usage;
+	ThisObject.ContentStatus = "Настройки AI загружены. Ключи хранятся только в защищённых файлах оператора и не отображаются в форме.";
+EndProcedure
+
+&AtClient
+Procedure ApplyAiSettingsClient(Settings)
+	ThisObject.AiImageProvider = Settings.Provider;
+	ThisObject.AiImageModel = Settings.Model;
+	ThisObject.AiImageSize = Settings.Size;
+	ThisObject.AiTimeoutSeconds = Settings.TimeoutSeconds;
+	ThisObject.AiMaxAttempts = Settings.MaxAttempts;
+	ThisObject.AiMaxBatch = Settings.MaxBatch;
+	ThisObject.AiCostLimit = Settings.CostLimit;
+EndProcedure
+
+&AtClient
+Procedure ApplyGenerationResultClient(Res)
+	If Res.Success Then
+		ThisObject.ContentStatus = Res.StatusText;
+		ThisObject.ContentOutput = Res.Output;
+		SetMascotMoodClient("Excited");
+	Else
+		ThisObject.ContentStatus = Res.StatusText;
+		If IsBlankString(Res.Error) Then
+			ThisObject.ContentOutput = Res.Output;
+		Else
+			ThisObject.ContentOutput = "Ошибка (" + Res.ErrorCode + "): " + Res.Error + Chars.LF + Res.Output;
+		EndIf;
+		SetMascotMoodClient("Confused");
+	EndIf;
+	If IsBlankString(Res.PreviewPath) Then
+		SetPreviewPictureServer("");
+	Else
+		SetPreviewPictureServer(Res.PreviewPath);
+	EndIf;
+	ThisObject.AiUsageText = GetUsageTextServer();
+	ThisObject.ProviderStatusText = GetProviderStatusServer();
+EndProcedure
+
+&AtClient
+Procedure ApplyLibraryResultClient(Res)
+	If Not IsBlankString(Res.ListText) Then
+		ThisObject.LibraryList = Res.ListText;
+	EndIf;
+	If Not IsBlankString(Res.StatusText) Then
+		ThisObject.ContentStatus = Res.StatusText;
+	EndIf;
+	If Res.Success Then
+		If Not IsBlankString(Res.Output) Then
+			ThisObject.ContentOutput = Res.Output;
+		EndIf;
+		SetMascotMoodClient("Happy");
+	ElsIf Not IsBlankString(Res.Error) Then
+		ThisObject.ContentOutput = "Ошибка (" + Res.ErrorCode + "): " + Res.Error;
+	EndIf;
+	If IsBlankString(Res.PreviewPath) Then
+		SetPreviewPictureServer("");
+	Else
+		SetPreviewPictureServer(Res.PreviewPath);
+	EndIf;
+	ThisObject.AiUsageText = GetUsageTextServer();
+EndProcedure
+
+&AtClient
+Procedure SetMascotMoodClient(ExprName)
+	ThisObject.MascotExpression = ExprName;
+	If ThisObject.CharacterVisibility Then
+		SetMascotExpressionClient(ExprName);
+	EndIf;
 EndProcedure
 
 #endregion
@@ -204,8 +565,361 @@ Procedure SavePreferencesAtServer(Theme, Motion, Visibility, Language, ShowTimes
 EndProcedure
 
 &AtServer
+Procedure InitStudioDefaultsAtServer()
+	Settings = VerityContentStudioCore.LoadSettings();
+	ThisObject.SlopFormat = "Post";
+	ThisObject.SlopLanguage = "Auto";
+	ThisObject.SlopIncludeImage = True;
+	ThisObject.SlopVariation = 0;
+	ThisObject.ChaosSeed = 0;
+	ThisObject.ChaosIncludeImage = True;
+	ThisObject.ChaosMode = "";
+	ThisObject.ImageProviderInput = Settings.ImageProvider;
+	ThisObject.ImageModelInput = Settings.ImageModel;
+	ThisObject.ImageSizeInput = Settings.ImageSize;
+	ThisObject.ImageProgress = "Готово к генерации. OpenAI — REAL (нужен ключ оператора); Mock — только тестовый режим.";
+	ThisObject.MemeLanguage = "Auto";
+	ThisObject.SocialPlatform = "Telegram";
+	ThisObject.SocialTone = "friendly";
+	ThisObject.SocialCount = String(Settings.MaxBatch);
+	ThisObject.SocialLanguage = "Auto";
+	ThisObject.CharacterLanguage = "Auto";
+	ThisObject.StoryGenre = "adventure";
+	ThisObject.StoryLength = "short";
+	ThisObject.StoryLanguage = "Auto";
+	ThisObject.LibraryQuery = "";
+	ThisObject.LibraryCategory = "All";
+	ThisObject.LibraryFavoritesOnly = False;
+	ThisObject.LibraryNumber = "";
+	ThisObject.ProviderStatusText = VerityContentStudioService.ProviderStatus();
+	ThisObject.AiUsageText = GetUsageTextServer();
+	ApplySettingsToAttributes(Settings);
+	ThisObject.ContentStatus = "AI Content Studio готова. Выберите фабрику и создайте контент. Публикация только вручную.";
+	ThisObject.ContentOutput = "VERITY ALISA — AI Content Studio" + Chars.LF
+		+ "Привет! Я помогу придумать идею, мем, пост, персонажа, историю и изображение." + Chars.LF
+		+ "Всё сохраняется в вашей персональной библиотеке. Автопубликации в соцсети нет — только ручной экспорт." + Chars.LF
+		+ "Провайдеры: OpenAI (REAL, требуется ключ) и Mock (MOCK ONLY, детерминированная проверка).";
+EndProcedure
+
+&AtServer
+Procedure ApplySettingsToAttributes(Settings)
+	ThisObject.AiImageProvider = Settings.ImageProvider;
+	ThisObject.AiImageModel = Settings.ImageModel;
+	ThisObject.AiImageSize = Settings.ImageSize;
+	ThisObject.AiTimeoutSeconds = Settings.TimeoutSeconds;
+	ThisObject.AiMaxAttempts = Settings.MaxAttempts;
+	ThisObject.AiMaxBatch = Settings.MaxBatch;
+	ThisObject.AiCostLimit = Settings.CostLimitUnits;
+EndProcedure
+
+&AtServer
+Function GetUsageTextServer()
+	U = VerityContentStudioCore.UsageSummary();
+	Return "Записей: " + String(U.Items) + " · Условных единиц: " + String(U.UsageUnits);
+EndFunction
+
+&AtServer
+Function GetProviderStatusServer()
+	Return VerityContentStudioService.ProviderStatus();
+EndFunction
+
+&AtServer
+Function QuickSlopServer(Topic, FormatCode, LanguageMode)
+	Return VerityContentStudioService.QuickSlop(Topic, FormatCode, LanguageMode);
+EndFunction
+
+&AtServer
+Function QuickSlopStudioServer(Topic, FormatCode, LanguageMode, IncludeImage, VariationSeed)
+	R = VerityContentStudioService.QuickSlopStudio(Topic, FormatCode, LanguageMode, IncludeImage, VariationSeed);
+	ThisObject.ChaosMode = "QuickSlop";
+	Return R;
+EndFunction
+
+&AtServer
+Function ChaosGenerateServer(SeedValue, IncludeImage)
+	R = VerityContentStudioService.RandomChaos(SeedValue, IncludeImage);
+	Try
+		ThisObject.ChaosMode = R.ChaosMode;
+	Except
+		ThisObject.ChaosMode = "";
+	EndTry;
+	Return R;
+EndFunction
+
+&AtServer
+Function GenerateImageServer(Prompt, ProviderCode, ModelCode, SizeCode)
+	Return VerityContentStudioService.GenerateImageContent(Prompt, ProviderCode, ModelCode, SizeCode);
+EndFunction
+
+&AtServer
+Function CancelImageServer()
+	Return VerityContentStudioService.CancelActiveGeneration();
+EndFunction
+
+&AtServer
+Function MemeServer(Topic, TopText, BottomText, LanguageMode)
+	Return VerityContentStudioService.MemeFactory(Topic, TopText, BottomText, LanguageMode);
+EndFunction
+
+&AtServer
+Function SocialServer(Platform, Topic, Tone, Count, LanguageMode)
+	Return VerityContentStudioService.SocialMediaFactory(Platform, Topic, Tone, Count, LanguageMode);
+EndFunction
+
+&AtServer
+Function CharacterServer(CharacterName, Traits, Setting, LanguageMode)
+	Return VerityContentStudioService.CharacterStudio(CharacterName, Traits, Setting, LanguageMode);
+EndFunction
+
+&AtServer
+Function StoryServer(Genre, Hero, Premise, Length, LanguageMode)
+	Return VerityContentStudioService.StoryGenerator(Genre, Hero, Premise, Length, LanguageMode);
+EndFunction
+
+&AtServer
+Function RefreshLibraryServer(Query, Category, FavoritesOnly)
+	R = New Structure("ListText,StatusText,Count");
+	R.ListText = VerityContentStudioService.ListText(Query, Category, FavoritesOnly);
+	Records = VerityContentStudioCore.SearchRecords(Query, Category, FavoritesOnly);
+	R.Count = Records.Count();
+	If R.Count = 0 Then
+		R.StatusText = "Библиотека пуста по текущему фильтру. Создайте контент или измените поиск.";
+	Else
+		R.StatusText = "Библиотека: найдено записей — " + String(R.Count) + ".";
+	EndIf;
+	Return R;
+EndFunction
+
+&AtServer
+Function ToNumberServer(NumberText)
+	If TypeOf(NumberText) = Type("Number") Then
+		Return NumberText;
+	EndIf;
+	If TypeOf(NumberText) <> Type("String") Then
+		Return 0;
+	EndIf;
+	T = TrimAll(NumberText);
+	If IsBlankString(T) Then
+		Return 0;
+	EndIf;
+	Try
+		Return Number(T);
+	Except
+		Return 0;
+	EndTry;
+EndFunction
+
+&AtServer
+Function LibraryResolveIdServer(NumberText, Query, Category, FavoritesOnly)
+	N = ToNumberServer(NumberText);
+	If N < 1 Then
+		Return "";
+	EndIf;
+	Return VerityContentStudioService.RecordIdByNumber(N, Query, Category, FavoritesOnly);
+EndFunction
+
+&AtServer
+Function LibraryPreviewServer(NumberText, Query, Category, FavoritesOnly)
+	R = NewLibraryResult();
+	Id = LibraryResolveIdServer(NumberText, Query, Category, FavoritesOnly);
+	If IsBlankString(Id) Then
+		R.ErrorCode = "InvalidSelection";
+		R.Error = "Выберите номер записи из списка библиотеки.";
+		R.StatusText = "InvalidSelection: выберите номер записи из списка библиотеки.";
+		Return R;
+	EndIf;
+	P = VerityContentStudioService.PreviewById(Id);
+	R.Success = P.Success;
+	R.ErrorCode = P.ErrorCode;
+	R.Error = P.Error;
+	R.StatusText = P.StatusText;
+	R.Output = P.Output;
+	R.PreviewPath = P.PreviewPath;
+	R.ContentId = P.ContentId;
+	Return R;
+EndFunction
+
+&AtServer
+Function LibraryActionServer(Action, NumberText, Query, Category, FavoritesOnly)
+	R = NewLibraryResult();
+	Id = LibraryResolveIdServer(NumberText, Query, Category, FavoritesOnly);
+	If IsBlankString(Id) Then
+		R.ErrorCode = "InvalidSelection";
+		R.Error = "Выберите номер записи из списка библиотеки.";
+		R.StatusText = "InvalidSelection: выберите номер записи из списка библиотеки.";
+		Return R;
+	EndIf;
+	Rec = VerityContentStudioService.LibraryRecordById(Id);
+	If Action = "Favorite" Then
+		A = VerityContentStudioService.ToggleFavorite(Id);
+		R.Success = A.Success;
+		R.ErrorCode = A.ErrorCode;
+		R.Error = A.Error;
+		R.StatusText = A.StatusText;
+		R.ContentId = A.ContentId;
+		R.Output = VerityContentStudioService.FormatRecordText(VerityContentStudioService.LibraryRecordById(Id));
+		R.PreviewPath = VerityContentStudioCore.AssetFullPath(Rec.AssetPath);
+	ElsIf Action = "Regenerate" Then
+		A = VerityContentStudioService.Regenerate(Id, "");
+		R.Success = A.Success;
+		R.ErrorCode = A.ErrorCode;
+		R.Error = A.Error;
+		R.StatusText = A.StatusText;
+		R.ContentId = A.ContentId;
+		R.Output = A.Output;
+		R.PreviewPath = A.PreviewPath;
+		If Not A.Success Then
+			R.Output = "Ошибка (" + A.ErrorCode + "): " + A.Error + Chars.LF + A.Output;
+		EndIf;
+	ElsIf Action = "Delete" Then
+		A = VerityContentStudioService.DeleteContent(Id);
+		R.Success = A.Success;
+		R.ErrorCode = A.ErrorCode;
+		R.Error = A.Error;
+		R.StatusText = A.StatusText;
+		R.ContentId = A.ContentId;
+	Else
+		R.ErrorCode = "UnknownAction";
+		R.Error = "Неизвестное действие библиотеки.";
+		R.StatusText = "UnknownAction: действие не поддерживается.";
+		Return R;
+	EndIf;
+	L = RefreshLibraryServer(Query, Category, FavoritesOnly);
+	R.ListText = L.ListText;
+	Return R;
+EndFunction
+
+&AtServer
+Function NewLibraryResult()
+	R = New Structure;
+	R.Insert("Success", False);
+	R.Insert("ErrorCode", "");
+	R.Insert("Error", "");
+	R.Insert("StatusText", "");
+	R.Insert("Output", "");
+	R.Insert("PreviewPath", "");
+	R.Insert("ContentId", "");
+	R.Insert("ListText", "");
+	Return R;
+EndFunction
+
+&AtServer
+Function LibraryCopyServer(NumberText, Query, Category, FavoritesOnly)
+	R = NewLibraryResult();
+	Id = LibraryResolveIdServer(NumberText, Query, Category, FavoritesOnly);
+	If IsBlankString(Id) Then
+		R.ErrorCode = "InvalidSelection";
+		R.Error = "Выберите номер записи из списка библиотеки.";
+		R.StatusText = "InvalidSelection: выберите номер записи из списка библиотеки.";
+		Return R;
+	EndIf;
+	Rec = VerityContentStudioService.LibraryRecordById(Id);
+	R.Success = True;
+	R.ContentId = Id;
+	R.Output = Rec.Body;
+	R.StatusText = "Текст записи " + Id + " показан в поле результата. Выделите и скопируйте (Ctrl+C) или используйте экспорт TXT/Markdown.";
+	Return R;
+EndFunction
+
+&AtServer
+Function LibraryExportServer(FormatCode, NumberText, Query, Category, FavoritesOnly)
+	R = NewLibraryResult();
+	Id = LibraryResolveIdServer(NumberText, Query, Category, FavoritesOnly);
+	If IsBlankString(Id) Then
+		R.ErrorCode = "InvalidSelection";
+		R.Error = "Выберите номер записи из списка библиотеки.";
+		R.StatusText = "InvalidSelection: выберите номер записи из списка библиотеки.";
+		Return R;
+	EndIf;
+	E = VerityContentStudioService.ExportContent(Id, FormatCode);
+	R.Success = E.Success;
+	R.ErrorCode = E.ErrorCode;
+	R.Error = E.Error;
+	R.StatusText = E.StatusText;
+	R.ContentId = E.ContentId;
+	If E.Success Then
+		R.Output = "Экспорт " + E.ExportFormat + " сохранён: " + E.ExportedPath;
+	Else
+		R.Output = "Ошибка экспорта (" + E.ErrorCode + "): " + E.Error;
+	EndIf;
+	L = RefreshLibraryServer(Query, Category, FavoritesOnly);
+	R.ListText = L.ListText;
+	Return R;
+EndFunction
+
+&AtServer
+Function LoadAiSettingsServer()
+	Settings = VerityContentStudioCore.LoadSettings();
+	R = New Structure("Settings,ProviderStatus,Usage");
+	Out = New Structure("Provider,Model,Size,TimeoutSeconds,MaxAttempts,MaxBatch,CostLimit");
+	Out.Provider = Settings.ImageProvider;
+	Out.Model = Settings.ImageModel;
+	Out.Size = Settings.ImageSize;
+	Out.TimeoutSeconds = Settings.TimeoutSeconds;
+	Out.MaxAttempts = Settings.MaxAttempts;
+	Out.MaxBatch = Settings.MaxBatch;
+	Out.CostLimit = Settings.CostLimitUnits;
+	R.Settings = Out;
+	R.ProviderStatus = VerityContentStudioService.ProviderStatus();
+	R.Usage = GetUsageTextServer();
+	Return R;
+EndFunction
+
+&AtServer
+Function SaveAiSettingsServer(Provider, Model, Size, TimeoutSeconds, MaxAttempts, MaxBatch, CostLimit)
+	R = New Structure;
+	R.Insert("Ok", False);
+	R.Insert("StatusText", "");
+	R.Insert("Settings", Undefined);
+	R.Insert("ProviderStatus", "");
+	R.Insert("Usage", "");
+	RawProvider = "";
+	If TypeOf(Provider) = Type("String") Then
+		RawProvider = TrimAll(Provider);
+	EndIf;
+	P = VerityContentStudioCore.NormalizeProvider(RawProvider);
+	If Not IsBlankString(RawProvider) And IsBlankString(P) Then
+		R.StatusText = "UnsupportedProvider: поддерживаются только OpenAI и Mock.";
+		Return R;
+	EndIf;
+	Saved = VerityContentStudioCore.SaveSettings(P, Model, Size, TimeoutSeconds, MaxAttempts, MaxBatch, CostLimit);
+	Out = New Structure("Provider,Model,Size,TimeoutSeconds,MaxAttempts,MaxBatch,CostLimit");
+	Out.Provider = Saved.ImageProvider;
+	Out.Model = Saved.ImageModel;
+	Out.Size = Saved.ImageSize;
+	Out.TimeoutSeconds = Saved.TimeoutSeconds;
+	Out.MaxAttempts = Saved.MaxAttempts;
+	Out.MaxBatch = Saved.MaxBatch;
+	Out.CostLimit = Saved.CostLimitUnits;
+	R.Ok = True;
+	R.Settings = Out;
+	R.ProviderStatus = VerityContentStudioService.ProviderStatus();
+	R.Usage = GetUsageTextServer();
+	R.StatusText = "Настройки AI сохранены: " + Out.Provider + " / " + Out.Model + " / " + Out.Size + ". Лимит стоимости: " + String(Out.CostLimit) + ".";
+	Return R;
+EndFunction
+
+&AtServer
+Procedure SetPreviewPictureServer(Path)
+	Try
+		If Not IsBlankString(Path) Then
+			F = New File(Path);
+			If F.Exists() Then
+				Items.ContentPreview.Picture = New Picture(Path);
+				Return;
+			EndIf;
+		EndIf;
+	Except
+		// Invalid or unavailable image is not fatal: keep the native form usable.
+	EndTry;
+	Try
+		Items.ContentPreview.Picture = PictureLib.VerityMascotCompanion;
+	Except
+	EndTry;
+EndProcedure
+&AtServer
 Function GreetingText()
-	Return "VERITY: Прівєт, habibi! Я тут, я всё контролирую. Навєрно.";
+	Return "VERITY: Привет, habibi! Я твоя творческая напарница: придумаю идею, мем, пост, персонажа или историю. Публикуем только вручную — так надёжнее!";
 EndFunction
 
 // Single view builder shared by open/send/new/refresh paths. Rendering only;
@@ -258,14 +972,15 @@ Function GetConversationViewServer()
 	If Not IsBlankString(BubbleUser) Then
 		BubbleUser = "USER: " + BubbleUser;
 	EndIf;
-	StatusText = "Настроение: " + State.Mood + "  ·  Выражение: " + State.Expression;
+	NormExpression = VerityMascotCatalog.NormalizeExpression(State.Expression);
+	StatusText = "Настроение: " + State.Mood + "  ·  Выражение: " + NormExpression;
 	V = New Structure;
 	V.Insert("HistoryText", Text);
 	V.Insert("BubbleVerity", BubbleVerity);
 	V.Insert("BubbleUser", BubbleUser);
 	V.Insert("StatusText", StatusText);
 	V.Insert("ListText", BuildConversationListText());
-	V.Insert("Expression", State.Expression);
+	V.Insert("Expression", NormExpression);
 	V.Insert("Mood", State.Mood);
 	V.Insert("ConversationId", State.ConversationId);
 	Return V;
@@ -360,7 +1075,8 @@ Function GetDiagnosticsServer()
 		+ "Активный разговор: " + State.ConversationId + Chars.LF
 		+ "Разговоров в архиве: " + String(Summaries.Count()) + Chars.LF
 		+ "Язык ответов: " + VerityConversationController.LanguageMode() + Chars.LF
-		+ "Платформа: 8.3.27.1859 · Оффлайн · Без сети";
+		+ "AI Content Studio: локальные фабрики + OpenAI/Mock image provider" + Chars.LF
+		+ "Платформа: 8.3.27.1859 · Нативный 1C · Без автопубликации";
 	Return Text;
 EndFunction
 
@@ -390,38 +1106,33 @@ Procedure SetMascotExpressionClient(ExprName)
 	Items.MascotFallback.Visible = False;
 	Items.MascotPicture.Visible = True;
 	Try
-		If ExprName = "Happy" Then
-			Items.MascotPicture.Picture = PictureLib.VerityExpressionHappy;
-		ElsIf ExprName = "Smug" Then
-			Items.MascotPicture.Picture = PictureLib.VerityExpressionSmug;
+		If ExprName = "Happy" Or ExprName = "Wholesome" Then
+			Items.MascotPicture.Picture = PictureLib.VerityMoodHappy;
+		ElsIf ExprName = "Excited" Then
+			Items.MascotPicture.Picture = PictureLib.VerityMoodExcited;
+		ElsIf ExprName = "Curious" Then
+			Items.MascotPicture.Picture = PictureLib.VerityMoodCurious;
+		ElsIf ExprName = "Thinking" Or ExprName = "Genius" Then
+			Items.MascotPicture.Picture = PictureLib.VerityMoodThinking;
 		ElsIf ExprName = "Confused" Then
-			Items.MascotPicture.Picture = PictureLib.VerityExpressionConfused;
-		ElsIf ExprName = "Suspicious" Then
-			Items.MascotPicture.Picture = PictureLib.VerityExpressionSuspicious;
-		ElsIf ExprName = "Offended" Then
-			Items.MascotPicture.Picture = PictureLib.VerityExpressionOffended;
-		ElsIf ExprName = "EvilGrin" Then
-			Items.MascotPicture.Picture = PictureLib.VerityExpressionEvilGrin;
-		ElsIf ExprName = "Wholesome" Then
-			Items.MascotPicture.Picture = PictureLib.VerityExpressionWholesome;
+			Items.MascotPicture.Picture = PictureLib.VerityMoodConfused;
+		ElsIf ExprName = "Smug" Or ExprName = "Suspicious" Then
+			Items.MascotPicture.Picture = PictureLib.VerityMoodSmug;
+		ElsIf ExprName = "Laughing" Or ExprName = "Chaos" Then
+			Items.MascotPicture.Picture = PictureLib.VerityMoodLaughing;
 		ElsIf ExprName = "Sleepy" Then
-			Items.MascotPicture.Picture = PictureLib.VerityExpressionSleepy;
-		ElsIf ExprName = "Chaos" Then
-			Items.MascotPicture.Picture = PictureLib.VerityExpressionChaos;
-		ElsIf ExprName = "Genius" Then
-			Items.MascotPicture.Picture = PictureLib.VerityExpressionGenius;
-		ElsIf ExprName = "Shocked" Then
-			Items.MascotPicture.Picture = PictureLib.VerityExpressionShocked;
+			Items.MascotPicture.Picture = PictureLib.VerityMoodSleepy;
+		ElsIf ExprName = "Surprised" Or ExprName = "Shocked" Then
+			Items.MascotPicture.Picture = PictureLib.VerityMoodSurprised;
+		ElsIf ExprName = "Mischievous" Or ExprName = "EvilGrin" Then
+			Items.MascotPicture.Picture = PictureLib.VerityMoodMischievous;
+		ElsIf ExprName = "Sad" Or ExprName = "Offended" Then
+			Items.MascotPicture.Picture = PictureLib.VerityMoodSad;
 		Else
-			Items.MascotPicture.Picture = PictureLib.VerityExpressionIdle;
+			Items.MascotPicture.Picture = PictureLib.VerityMoodIdle;
 		EndIf;
-		If Items.MascotPicture.Picture.Width = 0 Then
-			Items.MascotPicture.Visible = False;
-			Items.MascotFallback.Visible = True;
-		Else
-			Items.MascotPicture.Visible = True;
-			Items.MascotFallback.Visible = False;
-		EndIf;
+		Items.MascotPicture.Visible = True;
+		Items.MascotFallback.Visible = False;
 	Except
 		// Artwork is optional. Keep the native form usable when the asset pack is absent or incomplete.
 		Items.MascotPicture.Visible = False;
@@ -430,4 +1141,3 @@ Procedure SetMascotExpressionClient(ExprName)
 EndProcedure
 
 #endregion
-

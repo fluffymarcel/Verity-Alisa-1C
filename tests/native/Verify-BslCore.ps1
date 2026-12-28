@@ -29,8 +29,12 @@ Add 'core_language_passthrough' ($t -match 'Function SendMessageToLanguage' -and
 $f = ReadText $form
 Add 'form_calls_core' ($f -match 'VerityConversationController\.SendMessage' -and $f -match 'VerityConversationController\.SaySomething' -and $f -match 'VerityConversationController\.GetHistory') 'send/say/history via controller'
 Add 'form_no_engine_duplicate' (-not ($f -match 'VerityVerityEngine\.GenerateReply')) 'no duplicated generation'
-Add 'mascot_binding' ($f -match 'Items\.MascotPicture\.Picture = PictureLib\.VerityExpression') ([string]([regex]::Matches($f,'Items\.MascotPicture\.Picture = PictureLib\.VerityExpression').Count))
-Add 'expression_fallback' ($f -match 'Else\s*\r?\n\s*Items\.MascotPicture\.Picture = PictureLib\.VerityExpressionIdle') 'unknown expression falls back to Idle'
+Add 'mascot_binding' ($f -match 'Items\.MascotPicture\.Picture = PictureLib\.VerityMood') ([string]([regex]::Matches($f,'Items\.MascotPicture\.Picture = PictureLib\.VerityMood').Count))
+Add 'expression_fallback' ($f -match 'Else\s*\r?\n\s*Items\.MascotPicture\.Picture = PictureLib\.VerityMoodIdle') 'unknown expression falls back to friendly Idle mood'
+$activeMoods = @('Idle','Happy','Excited','Curious','Thinking','Confused','Smug','Laughing','Sleepy','Surprised','Mischievous','Sad')
+$missingActive = @(); foreach($mood in $activeMoods){ if(-not(Test-Path (Join-Path $src "CommonPictures\VerityMood$mood\Ext\Picture\Picture.png"))){$missingActive += $mood} }
+Add 'active_mascot_resources' ($missingActive.Count -eq 0 -and (Test-Path (Join-Path $src 'CommonPictures\VerityMascotCompanion\Ext\Picture\Picture.png'))) ("missing=" + ($missingActive -join ','))
+Add 'mascot_artwork_fallback' ($f -match 'Items\.MascotFallback\.Visible = True') 'guarded picture dispatch falls back to artwork-free placeholder'
 Add 'form_history_navigation' ($f -match 'Procedure OpenConversationExecute' -and $f -match 'Procedure DeleteConversationExecute' -and $f -match 'Procedure RefreshConversationsExecute' -and $f -match 'Procedure NewConversationExecute') 'new/open/delete/refresh handlers'
 Add 'form_delete_confirmation' ($f -match 'DoQueryBox' -and $f -match 'QuestionDialogMode\.YesNo' -and $f -match 'DialogReturnCode\.Yes') 'modal confirmation before deletion'
 Add 'form_duplicate_submission_guard' ($f -match 'ThisObject\.SendBusy' -and $f -match 'Items\.SendButton\.Enabled = False') 're-entrancy guard around send'

@@ -36,7 +36,7 @@
 			<Synonym>
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>VERITY ALISA AI</v8:content>
+					<v8:content>VERITY ALISA — AI Content Studio</v8:content>
 				</v8:item>
 			</Synonym>
 			<Comment>Powered by 1C x DeepSeek x Kimi</Comment>
@@ -265,11 +265,31 @@
 			<CommonPicture>VerityExpressionChaos</CommonPicture>
 			<CommonPicture>VerityExpressionGenius</CommonPicture>
 			<CommonPicture>VerityExpressionShocked</CommonPicture>
+			<CommonPicture>VerityMascotCompanion</CommonPicture>
+			<CommonPicture>VerityMoodIdle</CommonPicture>
+			<CommonPicture>VerityMoodHappy</CommonPicture>
+			<CommonPicture>VerityMoodExcited</CommonPicture>
+			<CommonPicture>VerityMoodCurious</CommonPicture>
+			<CommonPicture>VerityMoodThinking</CommonPicture>
+			<CommonPicture>VerityMoodConfused</CommonPicture>
+			<CommonPicture>VerityMoodSmug</CommonPicture>
+			<CommonPicture>VerityMoodLaughing</CommonPicture>
+			<CommonPicture>VerityMoodSleepy</CommonPicture>
+			<CommonPicture>VerityMoodSurprised</CommonPicture>
+			<CommonPicture>VerityMoodMischievous</CommonPicture>
+			<CommonPicture>VerityMoodSad</CommonPicture>
 			<CommonModule>VerityProviderContract</CommonModule>
 			<CommonModule>VerityStartup</CommonModule>
 			<CommonModule>VerityVerityEngine</CommonModule>
 			<CommonModule>VerityConversationCore</CommonModule>
 			<CommonModule>VerityConversationController</CommonModule>
+			<CommonModule>VerityMascotCatalog</CommonModule>
+			<CommonModule>VerityContentStudioCore</CommonModule>
+			<CommonModule>VeritySecretStoreServer</CommonModule>
+			<CommonModule>VerityHttpTransportServer</CommonModule>
+			<CommonModule>VerityJson</CommonModule>
+			<CommonModule>VerityImageProviderServer</CommonModule>
+			<CommonModule>VerityContentStudioService</CommonModule>
 			<Constant>AppTitle</Constant>
 			<Constant>BrandLockup</Constant>
 			<Constant>ReducedMotion</Constant>

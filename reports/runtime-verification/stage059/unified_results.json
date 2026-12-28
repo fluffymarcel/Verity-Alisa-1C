@@ -1,0 +1,1589 @@
+{
+    "timestamp":  "2026-12-26T10:44:58.2094553+02:00",
+    "platform":  "8.3.27.1859",
+    "summary":  {
+                    "PASS":  214,
+                    "FAIL":  0,
+                    "BLOCKED":  3,
+                    "NOT RUN":  0
+                },
+    "layers":  [
+                   {
+                       "layer":  "static_metadata",
+                       "PASS":  103,
+                       "FAIL":  0,
+                       "BLOCKED":  0,
+                       "NOT RUN":  0
+                   },
+                   {
+                       "layer":  "bsl_execution",
+                       "PASS":  54,
+                       "FAIL":  0,
+                       "BLOCKED":  0,
+                       "NOT RUN":  0
+                   },
+                   {
+                       "layer":  "persistence",
+                       "PASS":  24,
+                       "FAIL":  0,
+                       "BLOCKED":  2,
+                       "NOT RUN":  0
+                   },
+                   {
+                       "layer":  "native_process",
+                       "PASS":  11,
+                       "FAIL":  0,
+                       "BLOCKED":  0,
+                       "NOT RUN":  0
+                   },
+                   {
+                       "layer":  "gui_input",
+                       "PASS":  12,
+                       "FAIL":  0,
+                       "BLOCKED":  0,
+                       "NOT RUN":  0
+                   },
+                   {
+                       "layer":  "visual_rendering",
+                       "PASS":  5,
+                       "FAIL":  0,
+                       "BLOCKED":  0,
+                       "NOT RUN":  0
+                   },
+                   {
+                       "layer":  "deployment",
+                       "PASS":  3,
+                       "FAIL":  0,
+                       "BLOCKED":  1,
+                       "NOT RUN":  0
+                   },
+                   {
+                       "layer":  "packaging",
+                       "PASS":  2,
+                       "FAIL":  0,
+                       "BLOCKED":  0,
+                       "NOT RUN":  0
+                   }
+               ],
+    "tests":  [
+                  {
+                      "group":  "static",
+                      "name":  "core_module_exists",
+                      "status":  "PASS",
+                      "detail":  "",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "core_exports",
+                      "status":  "PASS",
+                      "detail":  "18",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "core_persistence",
+                      "status":  "PASS",
+                      "detail":  "SystemSettingsStorage (per authenticated user)",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "core_session_isolation",
+                      "status":  "PASS",
+                      "detail":  "namespaced conversation IDs validated by Core",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "core_migration",
+                      "status":  "PASS",
+                      "detail":  "legacy preserved, never reassigned",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "core_engine_call",
+                      "status":  "PASS",
+                      "detail":  "real production engine",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "core_history_metadata",
+                      "status":  "PASS",
+                      "detail":  "title/created/updated/count/active summary fields",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "core_title_from_first_message",
+                      "status":  "PASS",
+                      "detail":  "derived title, no summarizer",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "core_delete_validation",
+                      "status":  "PASS",
+                      "detail":  "delete gated by registered user conversation ID",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "core_bounded_context",
+                      "status":  "PASS",
+                      "detail":  "active history bounded to 24 entries",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "core_language_passthrough",
+                      "status":  "PASS",
+                      "detail":  "language preference reaches the engine",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_calls_core",
+                      "status":  "PASS",
+                      "detail":  "send/say/history via controller",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_no_engine_duplicate",
+                      "status":  "PASS",
+                      "detail":  "no duplicated generation",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "mascot_binding",
+                      "status":  "PASS",
+                      "detail":  "12",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "expression_fallback",
+                      "status":  "PASS",
+                      "detail":  "unknown expression falls back to friendly Idle mood",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "active_mascot_resources",
+                      "status":  "PASS",
+                      "detail":  "missing=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "mascot_artwork_fallback",
+                      "status":  "PASS",
+                      "detail":  "guarded picture dispatch falls back to artwork-free placeholder",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_history_navigation",
+                      "status":  "PASS",
+                      "detail":  "new/open/delete/refresh handlers",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_delete_confirmation",
+                      "status":  "PASS",
+                      "detail":  "modal confirmation before deletion",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_duplicate_submission_guard",
+                      "status":  "PASS",
+                      "detail":  "re-entrancy guard around send",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_no_false_success",
+                      "status":  "PASS",
+                      "detail":  "failed generation is not rendered as a successful reply",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_single_view_refresh",
+                      "status":  "PASS",
+                      "detail":  "view uses one authoritative refresh from server state",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_preferences_applied",
+                      "status":  "PASS",
+                      "detail":  "visibility preferences drive real controls",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_preference_input_validation",
+                      "status":  "PASS",
+                      "detail":  "invalid theme/language input is not silently saved and does not overwrite the field",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_visibility_property",
+                      "status":  "PASS",
+                      "detail":  "English script uses Visible for form items (Visibility is not a field)",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_diagnostics",
+                      "status":  "PASS",
+                      "detail":  "diagnostics read real Core state",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "controller_module_exists",
+                      "status":  "PASS",
+                      "detail":  "",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "controller_exports",
+                      "status":  "PASS",
+                      "detail":  "23",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "controller_preferences",
+                      "status":  "PASS",
+                      "detail":  "preferences persistence",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "controller_delegation",
+                      "status":  "PASS",
+                      "detail":  "delegates to conversation core with language mode",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "controller_preference_validation",
+                      "status":  "PASS",
+                      "detail":  "allowed-value validation with safe defaults",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "controller_language_honesty",
+                      "status":  "PASS",
+                      "detail":  "only Auto/Russian offered; Ukrainian/Surzhyk not faked",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "controller_history_api",
+                      "status":  "PASS",
+                      "detail":  "history API shared by form and bridge",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "engine_language_mode",
+                      "status":  "PASS",
+                      "detail":  "Russian mode suppresses English slang tags",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "engine_slang_gating",
+                      "status":  "PASS",
+                      "detail":  "Russian mode replaces the slang clause, not just the trailing tag",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "engine_spontaneous_language",
+                      "status":  "PASS",
+                      "detail":  "spontaneous phrases honour the language mode",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "controller_say_language",
+                      "status":  "PASS",
+                      "detail":  "say-something passes the stored language mode",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "engine_personalities",
+                      "status":  "PASS",
+                      "detail":  "six personalities preserved",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "bridge_history_api",
+                      "status":  "PASS",
+                      "detail":  "detailed list and delete exposed over COM",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "bridge_preferences_api",
+                      "status":  "PASS",
+                      "detail":  "preferences exposed over COM",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "bridge_while_loops",
+                      "status":  "PASS",
+                      "detail":  "ExternalConnectionModule avoids For loops (platform constraint)",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "config_registration",
+                      "status":  "PASS",
+                      "detail":  "Core, Controller and ExternalConnectionModule registered",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "config_script_variant",
+                      "status":  "PASS",
+                      "detail":  "English script variant",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "expression_resources",
+                      "status":  "PASS",
+                      "detail":  "",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "mascot_resource",
+                      "status":  "PASS",
+                      "detail":  "base mascot picture",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_items_exist",
+                      "status":  "PASS",
+                      "detail":  "refs=28 missing=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "expression_artwork_size",
+                      "status":  "PASS",
+                      "detail":  "oversized=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_attributes_exist",
+                      "status":  "PASS",
+                      "detail":  "refs=65 missing=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_commands_exist",
+                      "status":  "PASS",
+                      "detail":  "refs=ChaosGenerate,CharacterGenerate,DeleteConversation,Diagnostics,ImageCancel,ImageGenerate,LibraryCopy,LibraryDelete,LibraryExportImage,LibraryExportMd,LibraryExportTxt,LibraryExportZip,LibraryFavorite,LibraryPreview,LibraryRefresh,LibraryRegenerate,MemeGenerate,NavChaos,NavCharacter,NavChat,NavImage,NavLibrary,NavMeme,NavQuickSlop,NavSettings,NavSocial,NavStory,NewConversation,OpenConversation,QuickSlopGenerate,RefreshConversations,SaveAiSettings,SaySomething,SendMessage,SocialGenerate,StoryGenerate missing=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_commands_have_handlers",
+                      "status":  "PASS",
+                      "detail":  "actions=36 missing=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_events_have_handlers",
+                      "status":  "PASS",
+                      "detail":  "events=OnCreateAtServer,OnOpen,PreferencesOnChange missing=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_datapaths_exist",
+                      "status":  "PASS",
+                      "detail":  "datapaths=61 missing=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_picture_refs_exist",
+                      "status":  "PASS",
+                      "detail":  "pictures=13 missing=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "static",
+                      "name":  "form_no_duplicate_items",
+                      "status":  "PASS",
+                      "detail":  "",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "config",
+                      "name":  "configuration_registration",
+                      "status":  "PASS",
+                      "detail":  "Core, Controller and ExternalConnectionModule registered",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "config",
+                      "name":  "LoadConfigFromFiles",
+                      "status":  "PASS",
+                      "detail":  "exit=0",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "config",
+                      "name":  "CheckConfig",
+                      "status":  "PASS",
+                      "detail":  "exit=0",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "config",
+                      "name":  "UpdateDBCfg",
+                      "status":  "PASS",
+                      "detail":  "exit=0",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "com_object",
+                      "status":  "PASS",
+                      "detail":  "V83.COMConnector created",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "com_connection",
+                      "status":  "PASS",
+                      "detail":  "connected to disposable file infobase",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "bridge_ping",
+                      "status":  "PASS",
+                      "detail":  "ExternalConnectionModule reached",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "core_delegation",
+                      "status":  "PASS",
+                      "detail":  "Ping read live Core state",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "send_message",
+                      "status":  "PASS",
+                      "detail":  "legacy SendMessage delegated",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "get_history",
+                      "status":  "PASS",
+                      "detail":  "history roles/ordering",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "get_state",
+                      "status":  "PASS",
+                      "detail":  "state read through Core",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "say_something",
+                      "status":  "PASS",
+                      "detail":  "SaySomething appended one entry to a clean conversation",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "reset_session",
+                      "status":  "PASS",
+                      "detail":  "active session reset",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "persistence_reconnect",
+                      "status":  "PASS",
+                      "detail":  "same/new connection and new process",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "session_isolation",
+                      "status":  "PASS",
+                      "detail":  "two conversations isolated and restored after reconnect",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "session_reset_isolation",
+                      "status":  "PASS",
+                      "detail":  "reset affects only target conversation",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "user_isolation",
+                      "status":  "BLOCKED",
+                      "detail":  "SystemSettingsStorage is per authenticated 1C user by platform design, but no second authorized infobase user was provisioned; isolation was not simulated with a caller-supplied string.",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "migration_status",
+                      "status":  "PASS",
+                      "detail":  "legacy data preserved; ownership ambiguity never assigned",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "error_handling",
+                      "status":  "PASS",
+                      "detail":  "invalid ID, blank and long input handled safely",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "dialogue_extended",
+                      "status":  "PASS",
+                      "detail":  "RU/UK/Surzhyk/Unicode/punctuation/empty through production BSL",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "expression_mapping",
+                      "status":  "PASS",
+                      "detail":  "BSL-selected expressions map to the 12 expression resources; GUI picture update tested separately",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "preferences_defaults",
+                      "status":  "PASS",
+                      "detail":  "preference set readable with validated values",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "preferences_save_restore",
+                      "status":  "PASS",
+                      "detail":  "save returns normalized stored values",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "preferences_persistence_reconnect",
+                      "status":  "PASS",
+                      "detail":  "preferences survive a new COM connection",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "preferences_invalid_values",
+                      "status":  "PASS",
+                      "detail":  "unknown theme/language rejected; booleans coerced; no fake Ukrainian mode",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "conversation_title_fallback",
+                      "status":  "PASS",
+                      "detail":  "empty conversation has fallback title, zero count, created timestamp",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "conversation_title_derived",
+                      "status":  "PASS",
+                      "detail":  "title derived from first user message, truncated, 2 stored entries",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "conversation_listing_active",
+                      "status":  "PASS",
+                      "detail":  "exactly one active conversation marker after restore",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "conversation_open_continue",
+                      "status":  "PASS",
+                      "detail":  "restored conversation continues and appends 2 entries",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "conversation_delete",
+                      "status":  "PASS",
+                      "detail":  "targeted deletion clears only the selected conversation",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "conversation_delete_invalid",
+                      "status":  "PASS",
+                      "detail":  "unregistered ID cannot be deleted",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "conversation_delete_active_switch",
+                      "status":  "PASS",
+                      "detail":  "deleting the active conversation selects a valid active replacement",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "expression_default_state",
+                      "status":  "PASS",
+                      "detail":  "new conversation starts Idle/Idle",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "expression_state_restored",
+                      "status":  "PASS",
+                      "detail":  "stored state matches the generated reply after send",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "language_mode_russian",
+                      "status":  "PASS",
+                      "detail":  "Russian mode produces no English slang tags across 14 replies and 6 spontaneous phrases",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "com_bsl",
+                      "name":  "preferences_restored_after_tests",
+                      "status":  "PASS",
+                      "detail":  "original preferences restored after the suite",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "platform_version",
+                      "status":  "PASS",
+                      "detail":  "8.3.27.1859",
+                      "layer":  "native_process"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "client_window",
+                      "status":  "PASS",
+                      "detail":  "VERITY ALISA — AI Content Studio",
+                      "layer":  "native_process"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "foreground_pid",
+                      "status":  "PASS",
+                      "detail":  "fg=22480 target=22480 fgWindow=[11733104|V8TopLevelFrameSDI|VERITY ALISA — AI Content Studio]",
+                      "layer":  "native_process"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "visual_capture",
+                      "status":  "PASS",
+                      "detail":  "native_startup.png 1536x864",
+                      "layer":  "native_process"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "studio_navigation_controls",
+                      "status":  "PASS",
+                      "detail":  "ten AI Content Studio navigation workspaces visible in UIA",
+                      "layer":  "native_process"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "ui_controls",
+                      "status":  "PASS",
+                      "detail":  "input=True send=True say=True history=True",
+                      "layer":  "gui_input"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "history_navigation_controls",
+                      "status":  "PASS",
+                      "detail":  "5/5 history navigation controls visible in UIA",
+                      "layer":  "native_process"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "preference_controls",
+                      "status":  "PASS",
+                      "detail":  "4/4 persisted preference controls visible in Settings workspace",
+                      "layer":  "native_process"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "chat_submissions",
+                      "status":  "PASS",
+                      "detail":  "5/5 messages persisted via verified-foreground keyboard input (freshConversation=True)",
+                      "layer":  "gui_input"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "history_nonempty",
+                      "status":  "PASS",
+                      "detail":  "len=747 containsLastSent=True via Edit ValuePattern",
+                      "layer":  "gui_input"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "expression_resources",
+                      "status":  "PASS",
+                      "detail":  "missing=",
+                      "layer":  "visual_rendering"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "active_mascot_resources",
+                      "status":  "PASS",
+                      "detail":  "missing=",
+                      "layer":  "visual_rendering"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "expression_bindings",
+                      "status":  "PASS",
+                      "detail":  "12",
+                      "layer":  "visual_rendering"
+                  },
+                  {
+                      "group":  "native_gui",
+                      "name":  "managed_form_no_child_hwnd",
+                      "status":  "PASS",
+                      "detail":  "childWindows=0; UIA elements=117",
+                      "layer":  "native_process"
+                  },
+                  {
+                      "group":  "gui_input",
+                      "name":  "form_ready",
+                      "status":  "PASS",
+                      "detail":  "pid=17540 mainHwnd=2427424 input=True send=True history=True",
+                      "layer":  "gui_input"
+                  },
+                  {
+                      "group":  "gui_input",
+                      "name":  "edit_value_after_insert",
+                      "status":  "PASS",
+                      "detail":  "method=SendInput unicode called=True returned=46/46 error=0 notes= value=[Stage055 keyboard probe]",
+                      "layer":  "gui_input"
+                  },
+                  {
+                      "group":  "gui_input",
+                      "name":  "history_changed",
+                      "status":  "PASS",
+                      "detail":  "before=747 after=900; activation=Space on UIA-focused Send called=True returned=2/2 error=0 notes=",
+                      "layer":  "gui_input"
+                  },
+                  {
+                      "group":  "gui_input",
+                      "name":  "keyboard_input_capability",
+                      "status":  "PASS",
+                      "detail":  "verified-foreground keyboard input reached the 1C Edit and Space on Send changed History",
+                      "layer":  "gui_input"
+                  },
+                  {
+                      "group":  "gui_input",
+                      "name":  "gui_chat_automation",
+                      "status":  "PASS",
+                      "detail":  "native GUI keyboard path verified end-to-end (submission, history, probe); COM BSL alone is not GUI PASS",
+                      "layer":  "gui_input"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "modules_registered",
+                      "status":  "PASS",
+                      "detail":  "missing=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "server_external_connection_metadata",
+                      "status":  "PASS",
+                      "detail":  "missing server/external flags=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "secret_store_not_client",
+                      "status":  "PASS",
+                      "detail":  "server-only secret reference resolution",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "openai_adapter_contract",
+                      "status":  "PASS",
+                      "detail":  "documented Images API + operator secret reference",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "provider_classification_labels",
+                      "status":  "PASS",
+                      "detail":  "REAL/MOCK ONLY/NOT IMPLEMENTED/UNVERIFIED labels",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "provider_error_codes_structured",
+                      "status":  "PASS",
+                      "detail":  "missing=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "no_hardcoded_credentials",
+                      "status":  "PASS",
+                      "detail":  "no key literals, no credential form fields",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "no_secret_in_result_contract",
+                      "status":  "PASS",
+                      "detail":  "provider result structure contains no credential field",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "http_transport_tls_timeout",
+                      "status":  "PASS",
+                      "detail":  "HTTPS + timeout + response size cap",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "retry_policy_bounded",
+                      "status":  "PASS",
+                      "detail":  "retry only transient errors, max 3 attempts",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "mock_isolated_from_real",
+                      "status":  "PASS",
+                      "detail":  "Mock deterministic provider separated from OpenAI path",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "mock_trigger_contract",
+                      "status":  "PASS",
+                      "detail":  "deterministic error triggers",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "provider_neutral_service",
+                      "status":  "PASS",
+                      "detail":  "service delegates to provider module, no direct network/UI code",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "no_automatic_social_publishing",
+                      "status":  "PASS",
+                      "detail":  "no social network endpoints or auto-publish path",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "metadata_no_image_binary",
+                      "status":  "PASS",
+                      "detail":  "records store path/mime/size/hash, never image bytes",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "asset_path_safety",
+                      "status":  "PASS",
+                      "detail":  "ID+extension filenames, traversal rejection, SHA-256 hash",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "asset_cleanup_on_delete",
+                      "status":  "PASS",
+                      "detail":  "asset deleted with metadata",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "library_crud_existence_guards",
+                      "status":  "PASS",
+                      "detail":  "preview/favorite/regenerate/delete/export reject missing IDs",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "settings_bounds",
+                      "status":  "PASS",
+                      "detail":  "timeout/attempts/batch/cost normalized",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "batch_limits",
+                      "status":  "PASS",
+                      "detail":  "social batch count validated against per-user max",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "cost_safeguard",
+                      "status":  "PASS",
+                      "detail":  "cost units guard + usage summary",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "cancel_support",
+                      "status":  "PASS",
+                      "detail":  "cooperative cancellation before request/attempt/batch",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "export_formats",
+                      "status":  "PASS",
+                      "detail":  "TXT/Markdown/JSON/Image/Combined/ZIP",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "export_no_overwrite",
+                      "status":  "PASS",
+                      "detail":  "timestamped unique base checked across extensions",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "migrations_preserve_legacy",
+                      "status":  "PASS",
+                      "detail":  "legacy metadata read with safe defaults, schema recorded",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "form_ten_workspaces",
+                      "status":  "PASS",
+                      "detail":  "10 nav buttons with handlers including Random Chaos",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "workspaces_hidden_by_default",
+                      "status":  "PASS",
+                      "detail":  "not hidden=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "quick_slop_default_visible",
+                      "status":  "PASS",
+                      "detail":  "Quick Slop and shared result visible on open",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "form_content_studio_title",
+                      "status":  "PASS",
+                      "detail":  "root title and form heading updated",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "form_all_buttons_wired",
+                      "status":  "PASS",
+                      "detail":  "unwired=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "form_no_legacy_mascot_refs",
+                      "status":  "PASS",
+                      "detail":  "active form references no historical scary artwork",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "form_active_mascot_refs",
+                      "status":  "PASS",
+                      "detail":  "missing=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "form_mascot_guarded_fallback",
+                      "status":  "PASS",
+                      "detail":  "picture assignment guarded, artwork-free placeholder",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "form_preview_guarded",
+                      "status":  "PASS",
+                      "detail":  "local file preview attempt guarded with companion fallback (thin-client rendering NOT VERIFIED)",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "form_copy_fallback_honest",
+                      "status":  "PASS",
+                      "detail":  "copy uses selectable output fallback, no unverified clipboard API claim",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "quick_slop_studio_workflow",
+                      "status":  "PASS",
+                      "detail":  "Quick Slop plan -\u003e visual prompt -\u003e caption -\u003e image -\u003e library",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "random_chaos_workflow",
+                      "status":  "PASS",
+                      "detail":  "Random Chaos factory wired in service, form and COM",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "bridge_content_api_exposed",
+                      "status":  "PASS",
+                      "detail":  "26 COM bridge functions",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "mascot_catalog_twelve",
+                      "status":  "PASS",
+                      "detail":  "names=Idle,Happy,Excited,Curious,Thinking,Confused,Smug,Laughing,Sleepy,Surprised,Mischievous,Sad",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "mascot_legacy_mapping",
+                      "status":  "PASS",
+                      "detail":  "legacy expression names map to friendly moods",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "mascot_compliance_terms",
+                      "status":  "PASS",
+                      "detail":  "catalog declares no fangs/claws/horror and fallback",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "mascot_manifest_schema",
+                      "status":  "PASS",
+                      "detail":  "manifest has date, prompt, 12 expressions, unresolved terms",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "mascot_asset_hashes",
+                      "status":  "PASS",
+                      "detail":  "missing= hashMismatch=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "mascot_provenance_document",
+                      "status":  "PASS",
+                      "detail":  "date, stage, prompt, unresolved terms recorded",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "historical_artwork_preserved",
+                      "status":  "PASS",
+                      "detail":  "v0.2.0 masters and legacy CommonPictures retained",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "mascot_companion_resource",
+                      "status":  "PASS",
+                      "detail":  "default companion resource present",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "mascot_dimensions",
+                      "status":  "PASS",
+                      "detail":  "masters=512 active=128; bad=",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "stage058_archive_preserved",
+                      "status":  "PASS",
+                      "detail":  "sha256=8b1f5dc7d7ff5a73a0b104e4b7687bbeb776a7239e9e04747814326cfbb04815 bytes=279885",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_static",
+                      "name":  "stage058_baseline_preserved",
+                      "status":  "PASS",
+                      "detail":  "PASS=109 FAIL=0 BLOCKED=3 NOT RUN=0",
+                      "layer":  "static_metadata"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "provider_openai_capability",
+                      "status":  "PASS",
+                      "detail":  "classification=REAL; configured=false; verified=false; status=REAL - NOT CONFIGURED - NOT VERIFIED; secretFilePresent=False",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "provider_mock_capability",
+                      "status":  "PASS",
+                      "detail":  "classification=MOCK ONLY; status=MOCK ONLY - deterministic test provider; models=verity-mock-v1",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "provider_unsupported_capability",
+                      "status":  "PASS",
+                      "detail":  "classification=NOT IMPLEMENTED; status=NOT IMPLEMENTED",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "provider_status_text",
+                      "status":  "PASS",
+                      "detail":  "status includes REAL/unverified, MOCK ONLY and manual publishing policy; no key material",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "settings_persistence_and_bounds",
+                      "status":  "PASS",
+                      "detail":  "reconnect persisted=True; out-of-range normalized to timeout=45 attempts=2 batch=4 cost=4",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "image_openai_missing_credential",
+                      "status":  "PASS",
+                      "detail":  "success=false; code=MissingCredential; classification=REAL; failedRecord=ct-405; assetPath=\u0027\u0027",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "image_mock_success",
+                      "status":  "PASS",
+                      "detail":  "id=ct-406; model=verity-mock-v1; size=size=1024x1024;attempts=1;classification=MOCK ONLY; png=16x16; bytes=148; sha256=f040e3f6b665415ed3bb9a06436da48defb185193921445972a4881da55c46dc",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "mock_deterministic_fixture",
+                      "status":  "PASS",
+                      "detail":  "id1=ct-406 hash1=f040e3f6b665415ed3bb9a06436da48defb185193921445972a4881da55c46dc; id2=ct-407",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "mock_deterministic_hash",
+                      "status":  "PASS",
+                      "detail":  "hash1=f040e3f6b665415ed3bb9a06436da48defb185193921445972a4881da55c46dc; hash2=f040e3f6b665415ed3bb9a06436da48defb185193921445972a4881da55c46dc; differentAssetFiles=True",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "mock_trigger_Timeout",
+                      "status":  "PASS",
+                      "detail":  "code=Timeout; record=ct-408; parameters=size=1024x1024;attempts=2;classification=MOCK ONLY; transition=Failed",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "mock_trigger_RateLimited",
+                      "status":  "PASS",
+                      "detail":  "code=RateLimited; record=ct-409; parameters=size=1024x1024;attempts=2;classification=MOCK ONLY; transition=Failed",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "mock_trigger_InvalidResponse",
+                      "status":  "PASS",
+                      "detail":  "code=InvalidResponse; record=ct-410; parameters=size=1024x1024;attempts=1;classification=MOCK ONLY; transition=Failed",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "mock_trigger_InvalidCredential",
+                      "status":  "PASS",
+                      "detail":  "code=InvalidCredential; record=ct-411; parameters=size=1024x1024;attempts=1;classification=MOCK ONLY; transition=Failed",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "image_input_validation",
+                      "status":  "PASS",
+                      "detail":  "empty=EmptyPrompt; unsupported=UnsupportedProvider; libraryUnchanged=True",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "image_cancellation",
+                      "status":  "PASS",
+                      "detail":  "cancelFlagBefore=true; code=Cancelled; flagAfter=false; libraryUnchanged=True",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "quick_slop_russian",
+                      "status":  "PASS",
+                      "detail":  "id=ct-412; type=QuickSlop; params=format=Post;language=Russian; length=517",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "quick_slop_ukrainian",
+                      "status":  "PASS",
+                      "detail":  "id=ct-413; params=format=Idea;language=Ukrainian; length=522",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "quick_slop_empty_topic",
+                      "status":  "PASS",
+                      "detail":  "code=EmptyTopic; unchanged=True",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "quick_slop_studio_mock_pack",
+                      "status":  "PASS",
+                      "detail":  "text=ct-414 image=ct-415; classification=MOCK ONLY; caption=Verity approved this idea: zero fangs, maximum chaotic charm.; preview=True",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "quick_slop_studio_missing_credential",
+                      "status":  "PASS",
+                      "detail":  "text=ct-416; imageErrorCode=MissingCredential; imageClassification=REAL; previewPath=\u0027\u0027; hasErrorText=True; hasCaption=True; hasVisual=True; metaHasError=True; success=true",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "quick_slop_variations_and_regenerate",
+                      "status":  "PASS",
+                      "detail":  "base=ct-418 var1=ct-419 var2=ct-420; distinctText=True",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "random_chaos_factory",
+                      "status":  "PASS",
+                      "detail":  "mode=Character; seedModeSame=True; preview=True; record=ct-422",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "meme_factory",
+                      "status":  "PASS",
+                      "detail":  "id=ct-426; params=top=TOP LINE;bottom=BOTTOM LINE;language=English",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "social_factory_batch",
+                      "status":  "PASS",
+                      "detail":  "batchCount=2; records=2; variants=1,2",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "social_batch_limits",
+                      "status":  "PASS",
+                      "detail":  "overLimit=BatchLimitExceeded; nonNumeric=InvalidBatchCount; zero=InvalidBatchCount; countBefore=2 countAfter=2",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "character_studio",
+                      "status":  "PASS",
+                      "detail":  "id=ct-429; type=Character; title=Character: Mira-cs059-0b624f8d",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "character_empty_name",
+                      "status":  "PASS",
+                      "detail":  "code=EmptyCharacterName",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "story_generator_lengths",
+                      "status":  "PASS",
+                      "detail":  "shortId=ct-430 shortLen=499; longId=ct-431 longLen=800",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "story_empty_premise",
+                      "status":  "PASS",
+                      "detail":  "code=EmptyPremise",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "library_search_filter_favorites",
+                      "status":  "PASS",
+                      "detail":  "queryCount=1 categoryQuickSlop=1 categoryImage=0 favoritesBefore=0 favoritesAfter=1",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "library_preview_number_and_id",
+                      "status":  "PASS",
+                      "detail":  "number1=ct-432; listFirst=ct-432; missing=InvalidSelection",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "library_missing_record_errors",
+                      "status":  "PASS",
+                      "detail":  "preview=InvalidContentId; favorite=InvalidContentId; regenerate=InvalidContentId; delete=InvalidContentId; export=InvalidContentId; invalid=InvalidContentId",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "regenerate_text",
+                      "status":  "PASS",
+                      "detail":  "old=ct-432 new=ct-433; type=QuickSlop; promptPreserved=True",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "regenerate_image_mock",
+                      "status":  "PASS",
+                      "detail":  "old=ct-406 new=ct-434; classification=MOCK ONLY; newAsset=ct-434.png",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "export_text_formats_no_overwrite",
+                      "status":  "PASS",
+                      "detail":  "txt=C:\\ProgramData\\VERITY\\content-exports\\ct-432-20261226-084328.txt; txt2=C:\\ProgramData\\VERITY\\content-exports\\ct-432-20261226-084328-4.txt; md=C:\\ProgramData\\VERITY\\content-exports\\ct-432-20261226-084328-2.md; json=C:\\ProgramData\\VERITY\\content-exports\\ct-432-20261226-084328-3.json; firstUnchanged=True",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "export_validation_errors",
+                      "status":  "PASS",
+                      "detail":  "badFormat=UnsupportedExportFormat; noAsset=NoAsset",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "export_image_combined_zip",
+                      "status":  "PASS",
+                      "detail":  "image1=C:\\ProgramData\\VERITY\\content-exports\\ct-406-20261226-084328-3.png; image2=C:\\ProgramData\\VERITY\\content-exports\\ct-406-20261226-084328-4.png; combined=C:\\ProgramData\\VERITY\\content-exports\\ct-406-20261226-084328-5.md imageHashMatches=True; zip=C:\\ProgramData\\VERITY\\content-exports\\ct-406-20261226-084328-6.zip; zipEntries=ct-406-20261226-084328-6.md,ct-406-20261226-084328-6-image.png",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "metadata_no_image_binary",
+                      "status":  "PASS",
+                      "detail":  "recordJsonBytes=817; assetBytes=148; assetPath=ct-406.png; settingsHasBase64=False",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "usage_tracking",
+                      "status":  "PASS",
+                      "detail":  "items 423-\u003e424-\u003e425; units 107-\u003e108-\u003e108; failureUnits=0",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "delete_removes_record_and_asset",
+                      "status":  "PASS",
+                      "detail":  "id=ct-437; assetExisted=True; assetAfterDelete=False; previewAfter=InvalidContentId",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "mascot_catalog_and_legacy_mapping",
+                      "status":  "PASS",
+                      "detail":  "names=Idle,Happy,Excited,Curious,Thinking,Confused,Smug,Laughing,Sleepy,Surprised,Mischievous,Sad; mappings=EvilGrin-\u003eMischievous, Suspicious-\u003eSmug, Offended-\u003eSad, Wholesome-\u003eHappy, Chaos-\u003eLaughing, Genius-\u003eThinking, Shocked-\u003eSurprised, UnknownValue-\u003eIdle; compliance=friendly-yellow-sphere|expressions=12|fangs=no|claws=no|horror=no|artwork-free-fallback=yes",
+                      "layer":  "bsl_execution"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "migration_status_preserves_data",
+                      "status":  "PASS",
+                      "detail":  "first=current-2; second=current-2; items=425/425",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "content_com",
+                      "name":  "existing_chat_and_preferences_preserved",
+                      "status":  "PASS",
+                      "detail":  "preferencesPersistedAcrossConnection=True; stateMood=Chaos; stateExpression=Chaos",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "content_gui",
+                      "name":  "gui_client_launch",
+                      "status":  "PASS",
+                      "detail":  "title=VERITY ALISA — AI Content Studio hwnd=788928 fg=True",
+                      "layer":  "native_process"
+                  },
+                  {
+                      "group":  "content_gui",
+                      "name":  "gui_ten_workspaces",
+                      "status":  "PASS",
+                      "detail":  "found=10/10; controls=117",
+                      "layer":  "native_process"
+                  },
+                  {
+                      "group":  "content_gui",
+                      "name":  "gui_mascot_and_fallback",
+                      "status":  "PASS",
+                      "detail":  "companionTooltip=True; imageElements=1",
+                      "layer":  "visual_rendering"
+                  },
+                  {
+                      "group":  "content_gui",
+                      "name":  "gui_quick_slop_pack",
+                      "status":  "PASS",
+                      "detail":  "typed=156/156 includeImageControl=True toggleState=True status=Quick Slop pack ready (ct-438 + ct-439): MOCK ONLY; outputHasCaption=True; outputHasMockImage=True; capture=stage059-quick-slop-result.png:1920x1080",
+                      "layer":  "gui_input"
+                  },
+                  {
+                      "group":  "content_gui",
+                      "name":  "gui_image_generator_mock",
+                      "status":  "PASS",
+                      "detail":  "progress=MOCK ONLY · Mock · ct-440; outputContainsMockLabel=True; capture=stage059-image-result.png:1920x1080",
+                      "layer":  "gui_input"
+                  },
+                  {
+                      "group":  "content_gui",
+                      "name":  "gui_library_preview",
+                      "status":  "PASS",
+                      "detail":  "firstId=ct-440; listLines=428; status=Предпросмотр: ct-440; capture=stage059-library.png:1920x1080",
+                      "layer":  "gui_input"
+                  },
+                  {
+                      "group":  "content_gui",
+                      "name":  "gui_random_chaos",
+                      "status":  "PASS",
+                      "detail":  "outputPrefix=RANDOM CHAOS [Story | seed=2026]; capture=stage059-chaos.png:1920x1080",
+                      "layer":  "gui_input"
+                  },
+                  {
+                      "group":  "content_gui",
+                      "name":  "gui_no_runtime_errors",
+                      "status":  "PASS",
+                      "detail":  "errorMatches=0; status=Random Chaos [Story]: MOCK ONLY | MOCK ONLY: тестовое изображение сохранено (ct-442). Это не реальная AI-генерация.",
+                      "layer":  "native_process"
+                  },
+                  {
+                      "group":  "content_gui",
+                      "name":  "gui_1920x1080_layout_capture",
+                      "status":  "PASS",
+                      "detail":  "screen=1920x1080; designTarget=1920x1080; capture=stage059-quick-slop.png:1920x1080",
+                      "layer":  "visual_rendering"
+                  },
+                  {
+                      "group":  "isolation",
+                      "name":  "multi_user_isolation",
+                      "status":  "BLOCKED",
+                      "detail":  "no second authenticated 1C user safely provisioned; no caller-supplied user-ID simulation",
+                      "layer":  "persistence"
+                  },
+                  {
+                      "group":  "installer",
+                      "name":  "script_syntax",
+                      "status":  "PASS",
+                      "detail":  "PowerShell parser",
+                      "layer":  "deployment"
+                  },
+                  {
+                      "group":  "installer",
+                      "name":  "idempotent_install_uninstall",
+                      "status":  "PASS",
+                      "detail":  "disposable installer lifecycle 22 PASS / 0 FAIL; packageSha256=8b1f5dc7d7ff5a73a0b104e4b7687bbeb776a7239e9e04747814326cfbb04815; evidence=installer-lifecycle.json",
+                      "layer":  "deployment"
+                  },
+                  {
+                      "group":  "bundle",
+                      "name":  "internal_checksums",
+                      "status":  "PASS",
+                      "detail":  "bundle=VERITY-ALISA-1C-Offline-stage048 checked=170 mismatches=0",
+                      "layer":  "packaging"
+                  },
+                  {
+                      "group":  "bundle",
+                      "name":  "picture_completeness",
+                      "status":  "PASS",
+                      "detail":  "pictures=13 missing=",
+                      "layer":  "packaging"
+                  },
+                  {
+                      "group":  "license",
+                      "name":  "diagnostic_executed",
+                      "status":  "PASS",
+                      "detail":  "tools/install/Diagnose-License.ps1",
+                      "layer":  "deployment"
+                  },
+                  {
+                      "group":  "license",
+                      "name":  "license_activation",
+                      "status":  "BLOCKED",
+                      "detail":  "genuine license/owner action required; no credentials or bypass bundled",
+                      "layer":  "deployment"
+                  }
+              ]
+}

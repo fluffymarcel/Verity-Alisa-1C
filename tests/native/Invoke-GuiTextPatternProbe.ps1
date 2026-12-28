@@ -27,14 +27,20 @@ try{
   if($mainHwnd -ne 0){$mainWindowDesc=[VerityGuiInput]::Desc($mainHwnd)}
   [void](Set-VerityMainForeground -TargetPid $target -TargetHwnd $mainHwnd)
 
-  $treeDeadline=(Get-Date).AddSeconds(25);$all=$null;$edit=$null;$send=$null;$hist=$null
+  $treeDeadline=(Get-Date).AddSeconds(60);$all=$null;$edit=$null;$send=$null;$hist=$null
   do{
+    [void](Set-VerityMainForeground -TargetPid $target -TargetHwnd $mainHwnd)
     $all=Get-VerityUiaControls -TargetPid $target
     $edit=Find-VerityEdit -All $all -Name 'Your message'
     $send=Find-VerityButton -All $all -Name 'Send'
     $hist=Find-VerityEdit -All $all -Name 'History'
     if($edit -and $send -and $hist){break}
-    Start-Sleep -Milliseconds 250
+    $navChat=Find-VerityButton -All $all -Name 'Verity Chat'
+    if($navChat){
+      $navChatResult=Invoke-VerityButton -Button $navChat -TargetPid $target -TargetHwnd $mainHwnd -Name 'Verity Chat'
+      if(-not $navChatResult.SendInputCalled){throw "Verity Chat navigation refused: $($navChatResult.Notes)"}
+      Start-Sleep -Milliseconds 1200
+    }
   }while((Get-Date) -lt $treeDeadline)
   Check 'form_ready' ($q -ne $null -and $q.MainWindowTitle -like '*VERITY*' -and $edit -and $send -and $hist) ("pid=$target mainHwnd=$mainHwnd input=$($edit -ne $null) send=$($send -ne $null) history=$($hist -ne $null)")
   if(-not($edit -and $send -and $hist)){throw 'target UIA controls were not found'}
@@ -45,6 +51,8 @@ try{
   try{
     if(-not (Set-VerityFocus -Element $edit -TargetPid $target -TargetHwnd $mainHwnd -What 'message edit')){throw 'foreground/focus not verified for the message Edit'}
     if(-not (Clear-VerityText -Element $edit -TargetPid $target -TargetHwnd $mainHwnd -Phase 'probe:clear')){throw 'input field did not clear before probe typing'}
+    [void](Set-VerityMainForeground -TargetPid $target -TargetHwnd $mainHwnd)
+    if(-not (Set-VerityFocus -Element $edit -TargetPid $target -TargetHwnd $mainHwnd -What 'message edit before probe type')){throw 'foreground/focus not verified before probe typing'}
     $typeResult=Send-VerityText -Text $probeText -TargetPid $target -TargetHwnd $mainHwnd -Phase 'probe:type'
     $inputDetail="method=SendInput unicode called=$($typeResult.SendInputCalled) returned=$($typeResult.Returned)/$($typeResult.Requested) error=$($typeResult.LastError) notes=$($typeResult.Notes)"
     if(-not $typeResult.SendInputCalled){throw "typing preflight refused: $($typeResult.Notes)"}
