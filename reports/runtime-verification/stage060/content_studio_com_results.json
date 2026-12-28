@@ -1,0 +1,222 @@
+{
+    "timestamp":  "2026-12-28T10:37:38.3316609+02:00",
+    "infobase":  "D:\\1C-Infobases\\VERITY-ALISA-LOADTEST-003",
+    "runTag":  "cs059-058f5409",
+    "tests":  [
+                  {
+                      "name":  "provider_openai_capability",
+                      "status":  "PASS",
+                      "detail":  "classification=REAL; configured=false; verified=false; status=REAL - NOT CONFIGURED - NOT VERIFIED; secretFilePresent=False"
+                  },
+                  {
+                      "name":  "provider_mock_capability",
+                      "status":  "PASS",
+                      "detail":  "classification=MOCK ONLY; status=MOCK ONLY - deterministic test provider; models=verity-mock-v1"
+                  },
+                  {
+                      "name":  "provider_unsupported_capability",
+                      "status":  "PASS",
+                      "detail":  "classification=NOT IMPLEMENTED; status=NOT IMPLEMENTED"
+                  },
+                  {
+                      "name":  "provider_status_text",
+                      "status":  "PASS",
+                      "detail":  "status includes REAL/unverified, MOCK ONLY and manual publishing policy; no key material"
+                  },
+                  {
+                      "name":  "settings_persistence_and_bounds",
+                      "status":  "PASS",
+                      "detail":  "reconnect persisted=True; out-of-range normalized to timeout=45 attempts=2 batch=4 cost=4"
+                  },
+                  {
+                      "name":  "image_openai_missing_credential",
+                      "status":  "PASS",
+                      "detail":  "success=false; code=MissingCredential; classification=REAL; failedRecord=ct-597; assetPath=\u0027\u0027"
+                  },
+                  {
+                      "name":  "image_mock_success",
+                      "status":  "PASS",
+                      "detail":  "id=ct-598; model=verity-mock-v1; size=size=1024x1024;width=16;height=16;quality=hd;style=;attempts=1;classification=MOCK ONLY; png=16x16; bytes=148; sha256=f040e3f6b665415ed3bb9a06436da48defb185193921445972a4881da55c46dc"
+                  },
+                  {
+                      "name":  "mock_deterministic_fixture",
+                      "status":  "PASS",
+                      "detail":  "id1=ct-598 hash1=f040e3f6b665415ed3bb9a06436da48defb185193921445972a4881da55c46dc; id2=ct-599"
+                  },
+                  {
+                      "name":  "mock_deterministic_hash",
+                      "status":  "PASS",
+                      "detail":  "hash1=f040e3f6b665415ed3bb9a06436da48defb185193921445972a4881da55c46dc; hash2=f040e3f6b665415ed3bb9a06436da48defb185193921445972a4881da55c46dc; differentAssetFiles=True"
+                  },
+                  {
+                      "name":  "mock_trigger_Timeout",
+                      "status":  "PASS",
+                      "detail":  "code=Timeout; record=ct-600; parameters=size=1024x1024;attempts=2;classification=MOCK ONLY; transition=Failed"
+                  },
+                  {
+                      "name":  "mock_trigger_RateLimited",
+                      "status":  "PASS",
+                      "detail":  "code=RateLimited; record=ct-601; parameters=size=1024x1024;attempts=2;classification=MOCK ONLY; transition=Failed"
+                  },
+                  {
+                      "name":  "mock_trigger_InvalidResponse",
+                      "status":  "PASS",
+                      "detail":  "code=InvalidResponse; record=ct-602; parameters=size=1024x1024;attempts=1;classification=MOCK ONLY; transition=Failed"
+                  },
+                  {
+                      "name":  "mock_trigger_InvalidCredential",
+                      "status":  "PASS",
+                      "detail":  "code=InvalidCredential; record=ct-603; parameters=size=1024x1024;attempts=1;classification=MOCK ONLY; transition=Failed"
+                  },
+                  {
+                      "name":  "image_input_validation",
+                      "status":  "PASS",
+                      "detail":  "empty=EmptyPrompt; unsupported=UnsupportedProvider; libraryUnchanged=True"
+                  },
+                  {
+                      "name":  "image_cancellation",
+                      "status":  "PASS",
+                      "detail":  "cancelFlagBefore=true; code=Cancelled; flagAfter=false; libraryUnchanged=True"
+                  },
+                  {
+                      "name":  "quick_slop_russian",
+                      "status":  "PASS",
+                      "detail":  "id=ct-604; type=QuickSlop; params=format=Post;language=Russian; length=517"
+                  },
+                  {
+                      "name":  "quick_slop_ukrainian",
+                      "status":  "PASS",
+                      "detail":  "id=ct-605; params=format=Idea;language=Ukrainian; length=522"
+                  },
+                  {
+                      "name":  "quick_slop_empty_topic",
+                      "status":  "PASS",
+                      "detail":  "code=EmptyTopic; unchanged=True"
+                  },
+                  {
+                      "name":  "quick_slop_studio_mock_pack",
+                      "status":  "PASS",
+                      "detail":  "text=ct-606 image=ct-607; classification=MOCK ONLY; caption=Verity approved this idea: zero fangs, maximum chaotic charm.; preview=True"
+                  },
+                  {
+                      "name":  "quick_slop_studio_missing_credential",
+                      "status":  "PASS",
+                      "detail":  "text=ct-608; imageErrorCode=MissingCredential; imageClassification=REAL; previewPath=\u0027\u0027; hasErrorText=True; hasCaption=True; hasVisual=True; metaHasError=True; success=true"
+                  },
+                  {
+                      "name":  "quick_slop_variations_and_regenerate",
+                      "status":  "PASS",
+                      "detail":  "base=ct-610 var1=ct-611 var2=ct-612; distinctText=True"
+                  },
+                  {
+                      "name":  "random_chaos_factory",
+                      "status":  "PASS",
+                      "detail":  "mode=Character; seedModeSame=True; preview=True; record=ct-614"
+                  },
+                  {
+                      "name":  "meme_factory",
+                      "status":  "PASS",
+                      "detail":  "id=ct-618; params=top=TOP LINE;bottom=BOTTOM LINE;language=English"
+                  },
+                  {
+                      "name":  "social_factory_batch",
+                      "status":  "PASS",
+                      "detail":  "batchCount=2; records=2; variants=1,2"
+                  },
+                  {
+                      "name":  "social_batch_limits",
+                      "status":  "PASS",
+                      "detail":  "overLimit=BatchLimitExceeded; nonNumeric=InvalidBatchCount; zero=InvalidBatchCount; countBefore=2 countAfter=2"
+                  },
+                  {
+                      "name":  "character_studio",
+                      "status":  "PASS",
+                      "detail":  "id=ct-621; type=Character; title=Character: Mira-cs059-058f5409"
+                  },
+                  {
+                      "name":  "character_empty_name",
+                      "status":  "PASS",
+                      "detail":  "code=EmptyCharacterName"
+                  },
+                  {
+                      "name":  "story_generator_lengths",
+                      "status":  "PASS",
+                      "detail":  "shortId=ct-622 shortLen=499; longId=ct-623 longLen=800"
+                  },
+                  {
+                      "name":  "story_empty_premise",
+                      "status":  "PASS",
+                      "detail":  "code=EmptyPremise"
+                  },
+                  {
+                      "name":  "library_search_filter_favorites",
+                      "status":  "PASS",
+                      "detail":  "queryCount=1 categoryQuickSlop=1 categoryImage=0 favoritesBefore=0 favoritesAfter=1"
+                  },
+                  {
+                      "name":  "library_preview_number_and_id",
+                      "status":  "PASS",
+                      "detail":  "number1=ct-624; listFirst=ct-624; missing=InvalidSelection"
+                  },
+                  {
+                      "name":  "library_missing_record_errors",
+                      "status":  "PASS",
+                      "detail":  "preview=InvalidContentId; favorite=InvalidContentId; regenerate=InvalidContentId; delete=InvalidContentId; export=InvalidContentId; invalid=InvalidContentId"
+                  },
+                  {
+                      "name":  "regenerate_text",
+                      "status":  "PASS",
+                      "detail":  "old=ct-624 new=ct-625; type=QuickSlop; promptPreserved=True"
+                  },
+                  {
+                      "name":  "regenerate_image_mock",
+                      "status":  "PASS",
+                      "detail":  "old=ct-598 new=ct-626; classification=MOCK ONLY; newAsset=ct-626.png"
+                  },
+                  {
+                      "name":  "export_text_formats_no_overwrite",
+                      "status":  "PASS",
+                      "detail":  "txt=C:\\ProgramData\\VERITY\\content-exports-stage060-test\\ct-624-20261228-083713-2.txt; txt2=C:\\ProgramData\\VERITY\\content-exports-stage060-test\\ct-624-20261228-083713-5.txt; md=C:\\ProgramData\\VERITY\\content-exports-stage060-test\\ct-624-20261228-083713-3.md; json=C:\\ProgramData\\VERITY\\content-exports-stage060-test\\ct-624-20261228-083713-4.json; firstUnchanged=True"
+                  },
+                  {
+                      "name":  "export_validation_errors",
+                      "status":  "PASS",
+                      "detail":  "badFormat=UnsupportedExportFormat; noAsset=NoAsset"
+                  },
+                  {
+                      "name":  "export_image_combined_zip",
+                      "status":  "PASS",
+                      "detail":  "image1=C:\\ProgramData\\VERITY\\content-exports-stage060-test\\ct-598-20261228-083713-3.png; image2=C:\\ProgramData\\VERITY\\content-exports-stage060-test\\ct-598-20261228-083713-4.png; combined=C:\\ProgramData\\VERITY\\content-exports-stage060-test\\ct-598-20261228-083713-5.md imageHashMatches=True; zip=C:\\ProgramData\\VERITY\\content-exports-stage060-test\\ct-598-20261228-083713-6.zip; zipEntries=ct-598-20261228-083713-6.md,ct-598-20261228-083713-6-image.png"
+                  },
+                  {
+                      "name":  "metadata_no_image_binary",
+                      "status":  "PASS",
+                      "detail":  "recordJsonBytes=953; assetBytes=148; assetPath=ct-598.png; settingsHasBase64=False"
+                  },
+                  {
+                      "name":  "usage_tracking",
+                      "status":  "PASS",
+                      "detail":  "items 609-\u003e610-\u003e611; units 139-\u003e140-\u003e140; failureUnits=0"
+                  },
+                  {
+                      "name":  "delete_removes_record_and_asset",
+                      "status":  "PASS",
+                      "detail":  "id=ct-629; assetExisted=True; assetAfterDelete=False; previewAfter=InvalidContentId"
+                  },
+                  {
+                      "name":  "mascot_catalog_and_legacy_mapping",
+                      "status":  "PASS",
+                      "detail":  "names=Idle,Happy,Excited,Curious,Thinking,Confused,Smug,Laughing,Sleepy,Surprised,Mischievous,Sad; mappings=EvilGrin-\u003eMischievous, Suspicious-\u003eSmug, Offended-\u003eSad, Wholesome-\u003eHappy, Chaos-\u003eLaughing, Genius-\u003eThinking, Shocked-\u003eSurprised, UnknownValue-\u003eIdle; compliance=friendly-yellow-sphere|expressions=12|fangs=no|claws=no|horror=no|artwork-free-fallback=yes"
+                  },
+                  {
+                      "name":  "migration_status_preserves_data",
+                      "status":  "PASS",
+                      "detail":  "first=current-2; second=current-2; items=611/611"
+                  },
+                  {
+                      "name":  "existing_chat_and_preferences_preserved",
+                      "status":  "PASS",
+                      "detail":  "preferencesPersistedAcrossConnection=True; stateMood=Chaos; stateExpression=Chaos"
+                  }
+              ]
+}

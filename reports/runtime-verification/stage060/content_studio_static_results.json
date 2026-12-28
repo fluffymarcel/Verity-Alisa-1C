@@ -1,0 +1,272 @@
+﻿[
+    {
+        "name":  "modules_registered",
+        "status":  "PASS",
+        "detail":  "missing="
+    },
+    {
+        "name":  "server_external_connection_metadata",
+        "status":  "PASS",
+        "detail":  "missing server/external flags="
+    },
+    {
+        "name":  "secret_store_not_client",
+        "status":  "PASS",
+        "detail":  "server-only secret reference resolution"
+    },
+    {
+        "name":  "openai_adapter_contract",
+        "status":  "PASS",
+        "detail":  "documented Images API + operator secret reference"
+    },
+    {
+        "name":  "provider_classification_labels",
+        "status":  "PASS",
+        "detail":  "REAL/MOCK ONLY/NOT IMPLEMENTED/UNVERIFIED labels"
+    },
+    {
+        "name":  "provider_error_codes_structured",
+        "status":  "PASS",
+        "detail":  "missing="
+    },
+    {
+        "name":  "no_hardcoded_credentials",
+        "status":  "PASS",
+        "detail":  "no key literals, no credential form fields"
+    },
+    {
+        "name":  "no_secret_in_result_contract",
+        "status":  "PASS",
+        "detail":  "provider result structure contains no credential field"
+    },
+    {
+        "name":  "http_transport_tls_timeout",
+        "status":  "PASS",
+        "detail":  "HTTPS + timeout + response size cap"
+    },
+    {
+        "name":  "retry_policy_bounded",
+        "status":  "PASS",
+        "detail":  "retry only transient errors, max 3 attempts"
+    },
+    {
+        "name":  "mock_isolated_from_real",
+        "status":  "PASS",
+        "detail":  "Mock deterministic provider separated from OpenAI path"
+    },
+    {
+        "name":  "mock_trigger_contract",
+        "status":  "PASS",
+        "detail":  "deterministic error triggers"
+    },
+    {
+        "name":  "provider_neutral_service",
+        "status":  "PASS",
+        "detail":  "service delegates to provider module, no direct network/UI code"
+    },
+    {
+        "name":  "no_automatic_social_publishing",
+        "status":  "PASS",
+        "detail":  "no social network endpoints or auto-publish path"
+    },
+    {
+        "name":  "metadata_no_image_binary",
+        "status":  "PASS",
+        "detail":  "records store path/mime/size/hash, never image bytes"
+    },
+    {
+        "name":  "asset_path_safety",
+        "status":  "PASS",
+        "detail":  "ID+extension filenames, traversal rejection, SHA-256 hash"
+    },
+    {
+        "name":  "asset_cleanup_on_delete",
+        "status":  "PASS",
+        "detail":  "asset deleted with metadata"
+    },
+    {
+        "name":  "library_crud_existence_guards",
+        "status":  "PASS",
+        "detail":  "preview/favorite/regenerate/delete/export reject missing IDs"
+    },
+    {
+        "name":  "settings_bounds",
+        "status":  "PASS",
+        "detail":  "timeout/attempts/batch/cost normalized"
+    },
+    {
+        "name":  "batch_limits",
+        "status":  "PASS",
+        "detail":  "social batch count validated against per-user max"
+    },
+    {
+        "name":  "cost_safeguard",
+        "status":  "PASS",
+        "detail":  "cost units guard + usage summary"
+    },
+    {
+        "name":  "cancel_support",
+        "status":  "PASS",
+        "detail":  "cooperative cancellation before request/attempt/batch"
+    },
+    {
+        "name":  "export_formats",
+        "status":  "PASS",
+        "detail":  "TXT/Markdown/JSON/Image/Combined/ZIP"
+    },
+    {
+        "name":  "export_no_overwrite",
+        "status":  "PASS",
+        "detail":  "timestamped unique base checked across extensions"
+    },
+    {
+        "name":  "migrations_preserve_legacy",
+        "status":  "PASS",
+        "detail":  "legacy metadata read with safe defaults, schema recorded"
+    },
+    {
+        "name":  "form_ten_workspaces",
+        "status":  "PASS",
+        "detail":  "10 nav buttons with handlers including Random Chaos"
+    },
+    {
+        "name":  "workspaces_hidden_by_default",
+        "status":  "PASS",
+        "detail":  "not hidden="
+    },
+    {
+        "name":  "quick_slop_default_visible",
+        "status":  "PASS",
+        "detail":  "Quick Slop and shared result visible on open"
+    },
+    {
+        "name":  "form_content_studio_title",
+        "status":  "PASS",
+        "detail":  "root title and form heading updated"
+    },
+    {
+        "name":  "form_all_buttons_wired",
+        "status":  "PASS",
+        "detail":  "unwired="
+    },
+    {
+        "name":  "form_no_legacy_mascot_refs",
+        "status":  "PASS",
+        "detail":  "active form references no historical scary artwork"
+    },
+    {
+        "name":  "form_active_mascot_refs",
+        "status":  "PASS",
+        "detail":  "missing="
+    },
+    {
+        "name":  "form_mascot_guarded_fallback",
+        "status":  "PASS",
+        "detail":  "picture assignment guarded, artwork-free placeholder"
+    },
+    {
+        "name":  "form_preview_guarded",
+        "status":  "PASS",
+        "detail":  "local file preview attempt guarded with companion fallback (thin-client rendering NOT VERIFIED)"
+    },
+    {
+        "name":  "form_copy_fallback_honest",
+        "status":  "PASS",
+        "detail":  "copy uses selectable output fallback, no unverified clipboard API claim"
+    },
+    {
+        "name":  "quick_slop_studio_workflow",
+        "status":  "PASS",
+        "detail":  "Quick Slop plan -\u003e visual prompt -\u003e caption -\u003e image -\u003e library"
+    },
+    {
+        "name":  "random_chaos_workflow",
+        "status":  "PASS",
+        "detail":  "Random Chaos factory wired in service, form and COM"
+    },
+    {
+        "name":  "bridge_content_api_exposed",
+        "status":  "PASS",
+        "detail":  "30 COM bridge functions"
+    },
+    {
+        "name":  "mascot_catalog_twelve",
+        "status":  "PASS",
+        "detail":  "names=Idle,Happy,Excited,Curious,Thinking,Confused,Smug,Laughing,Sleepy,Surprised,Mischievous,Sad"
+    },
+    {
+        "name":  "mascot_legacy_mapping",
+        "status":  "PASS",
+        "detail":  "legacy expression names map to friendly moods"
+    },
+    {
+        "name":  "mascot_compliance_terms",
+        "status":  "PASS",
+        "detail":  "catalog declares no fangs/claws/horror and fallback"
+    },
+    {
+        "name":  "mascot_manifest_schema",
+        "status":  "PASS",
+        "detail":  "manifest has date, prompt, 12 expressions, unresolved terms"
+    },
+    {
+        "name":  "mascot_asset_hashes",
+        "status":  "PASS",
+        "detail":  "missing= hashMismatch="
+    },
+    {
+        "name":  "mascot_provenance_document",
+        "status":  "PASS",
+        "detail":  "date, stage, prompt, unresolved terms recorded"
+    },
+    {
+        "name":  "historical_artwork_preserved",
+        "status":  "PASS",
+        "detail":  "v0.2.0 masters and legacy CommonPictures retained"
+    },
+    {
+        "name":  "mascot_companion_resource",
+        "status":  "PASS",
+        "detail":  "default companion resource present"
+    },
+    {
+        "name":  "mascot_dimensions",
+        "status":  "PASS",
+        "detail":  "masters=512 active=128; bad="
+    },
+    {
+        "name":  "stage058_archive_preserved",
+        "status":  "PASS",
+        "detail":  "sha256=8b1f5dc7d7ff5a73a0b104e4b7687bbeb776a7239e9e04747814326cfbb04815 bytes=279885"
+    },
+    {
+        "name":  "stage058_baseline_preserved",
+        "status":  "PASS",
+        "detail":  "PASS=109 FAIL=0 BLOCKED=3 NOT RUN=0"
+    },
+    {
+        "name":  "image_payload_validation",
+        "status":  "PASS",
+        "detail":  "PNG/JPEG signature, dimensions and size validation"
+    },
+    {
+        "name":  "documented_openai_options",
+        "status":  "PASS",
+        "detail":  "documented quality/style/output_format and no uncertain paid retry"
+    },
+    {
+        "name":  "paid_confirmation_and_duplicate_guard",
+        "status":  "PASS",
+        "detail":  "explicit paid confirmation + duplicate request fingerprint"
+    },
+    {
+        "name":  "content_pack_and_export_dir",
+        "status":  "PASS",
+        "detail":  "pack relationship, pack ZIP/delete, safe export dir and quality/style settings"
+    },
+    {
+        "name":  "stage060_docs_present",
+        "status":  "PASS",
+        "detail":  "Stage 060 provider/library/setup/Quick Slop docs"
+    }
+]

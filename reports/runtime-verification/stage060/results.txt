@@ -1,0 +1,13 @@
+platform_version | PASS | 8.3.27.1859
+client_window | PASS | VERITY ALISA — AI Content Studio
+foreground_pid | PASS | fg=25088 target=25088 fgWindow=[3278414|V8TopLevelFrameSDI|VERITY ALISA — AI Content Studio]
+visual_capture | PASS | native_startup.png 1536x864
+studio_navigation_controls | PASS | ten AI Content Studio navigation workspaces visible in UIA
+ui_controls | PASS | input=True send=True say=True history=True
+history_navigation_controls | PASS | 5/5 history navigation controls visible in UIA
+preference_controls | PASS | 4/4 persisted preference controls visible in Settings workspace
+chat_submissions | PASS | 5/5 messages persisted via verified-foreground keyboard input (freshConversation=True)
+history_nonempty | PASS | len=831 containsLastSent=True via Edit ValuePattern
+expression_resources | PASS | missing=
+active_mascot_resources | PASS | missing=
+expression_bindings | PASS | 12

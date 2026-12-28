@@ -1,0 +1,45 @@
+{
+    "timestamp":  "2026-12-28T10:38:42.9941493+02:00",
+    "tests":  [
+                  {
+                      "name":  "image_validation_valid_png",
+                      "status":  "PASS",
+                      "detail":  "ok=true; format=png; 16x16; bytes=148"
+                  },
+                  {
+                      "name":  "image_validation_rejects_invalid",
+                      "status":  "PASS",
+                      "detail":  "badBase64=InvalidResponse; badSignature=InvalidResponse; formatMismatch=InvalidResponse"
+                  },
+                  {
+                      "name":  "paid_request_confirmation_required",
+                      "status":  "PASS",
+                      "detail":  "direct=ConfirmationRequired; quickSlopText=ct-635; imageErrorCode=ConfirmationRequired; recordsAdded=1"
+                  },
+                  {
+                      "name":  "duplicate_request_detection",
+                      "status":  "PASS",
+                      "detail":  "first=ct-636; duplicate=DuplicateRequest-\u003ect-636; count=2/2/3; forced=ct-637"
+                  },
+                  {
+                      "name":  "settings_quality_style_export_dir",
+                      "status":  "PASS",
+                      "detail":  "exportDir=C:\\ProgramData\\VERITY\\content-exports-stage060-test; quality=hd; style=natural; exported=C:\\ProgramData\\VERITY\\content-exports-stage060-test\\ct-636-20261228-083832.txt"
+                  },
+                  {
+                      "name":  "content_pack_relationship_and_export",
+                      "status":  "PASS",
+                      "detail":  "packId=ct-638; text=ct-638; image=ct-639; zipEntries=ct-639.png,ct-638-20261228-083837-pack.md"
+                  },
+                  {
+                      "name":  "delete_pack_removes_all_items_and_assets",
+                      "status":  "PASS",
+                      "detail":  "status=Content pack deleted: 2 item(s) for ct-638; assetBefore=True assetAfter=False; textAfter=InvalidContentId imageAfter=InvalidContentId"
+                  },
+                  {
+                      "name":  "no_secret_leakage_and_cost_note",
+                      "status":  "PASS",
+                      "detail":  "no key pattern in status/capability/settings; cost note present"
+                  }
+              ]
+}

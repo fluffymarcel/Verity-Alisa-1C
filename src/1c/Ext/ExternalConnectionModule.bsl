@@ -222,6 +222,16 @@ Function VerityBridge_ContentResult(R) Export
 	S = S + "|exportedPath=" + VerityBridge_ContentEsc(R.ExportedPath);
 	S = S + "|exportFormat=" + VerityBridge_ContentEsc(R.ExportFormat);
 	S = S + "|provider=" + VerityBridge_ContentEsc(P);
+	Try
+		S = S + "|packId=" + VerityBridge_ContentEsc(R.PackId);
+	Except
+		S = S + "|packId=";
+	EndTry;
+	Try
+		S = S + "|width=" + String(R.Width) + "|height=" + String(R.Height);
+	Except
+		S = S + "|width=0|height=0";
+	EndTry;
 	Return S;
 EndFunction
 
@@ -270,7 +280,7 @@ Function VerityBridge_Content_QuickSlop(Topic, FormatCode, Language) Export
 	Return VerityBridge_ContentResult(R);
 EndFunction
 
-Function VerityBridge_Content_QuickSlopStudio(Topic, FormatCode, Language, IncludeImage, VariationSeed = 0) Export
+Function VerityBridge_Content_QuickSlopStudio(Topic, FormatCode, Language, IncludeImage, VariationSeed = 0, ConfirmPaid = True) Export
 	If TypeOf(Topic) <> Type("String") Then
 		Topic = "";
 	EndIf;
@@ -284,7 +294,7 @@ Function VerityBridge_Content_QuickSlopStudio(Topic, FormatCode, Language, Inclu
 	If TypeOf(VariationSeed) = Type("Number") Then
 		Seed = Int(VariationSeed);
 	EndIf;
-	R = VerityContentStudioService.QuickSlopStudio(Topic, FormatCode, Language, IncludeImage, Seed);
+	R = VerityContentStudioService.QuickSlopStudio(Topic, FormatCode, Language, IncludeImage, Seed, ConfirmPaid);
 	S = VerityBridge_ContentResult(R);
 	Try
 		S = S + "|textContentId=" + VerityBridge_ContentEsc(R.TextContentId);
@@ -429,7 +439,7 @@ Function VerityBridge_Content_Story(Genre, Hero, Premise, Length, Language) Expo
 	Return VerityBridge_ContentResult(R);
 EndFunction
 
-Function VerityBridge_Content_GenerateImage(Prompt, ProviderCode, ModelCode, SizeCode) Export
+Function VerityBridge_Content_GenerateImage(Prompt, ProviderCode, ModelCode, SizeCode, ConfirmPaid = True, AllowDuplicate = False) Export
 	If TypeOf(Prompt) <> Type("String") Then
 		Prompt = "";
 	EndIf;
@@ -442,7 +452,7 @@ Function VerityBridge_Content_GenerateImage(Prompt, ProviderCode, ModelCode, Siz
 	If TypeOf(SizeCode) <> Type("String") Then
 		SizeCode = "";
 	EndIf;
-	R = VerityContentStudioService.GenerateImageContent(Prompt, ProviderCode, ModelCode, SizeCode, 0, 0);
+	R = VerityContentStudioService.GenerateImageContent(Prompt, ProviderCode, ModelCode, SizeCode, 0, 0, ConfirmPaid, AllowDuplicate);
 	Return VerityBridge_ContentResult(R);
 EndFunction
 
@@ -517,6 +527,33 @@ Function VerityBridge_Content_Delete(Id) Export
 	Return VerityBridge_ContentResult(R);
 EndFunction
 
+Function VerityBridge_Content_DeletePack(Id) Export
+	If TypeOf(Id) <> Type("String") Then
+		Id = "";
+	EndIf;
+	Return VerityBridge_ContentResult(VerityContentStudioService.DeletePack(Id));
+EndFunction
+
+Function VerityBridge_Content_ExportPack(Id) Export
+	If TypeOf(Id) <> Type("String") Then
+		Id = "";
+	EndIf;
+	Return VerityBridge_ContentResult(VerityContentStudioService.ExportPackZip(Id));
+EndFunction
+
+Function VerityBridge_Content_Base64Byte(Base64Text, Index) Export
+	If TypeOf(Base64Text) <> Type("String") Then Base64Text = ""; EndIf;
+	Return VerityImageProviderServer.Base64Byte(Base64Text, Index);
+EndFunction
+
+Function VerityBridge_Content_ValidateImage(Base64Text, ExpectedFormat) Export
+	If TypeOf(Base64Text) <> Type("String") Then Base64Text = ""; EndIf;
+	If TypeOf(ExpectedFormat) <> Type("String") Then ExpectedFormat = ""; EndIf;
+	V = VerityImageProviderServer.ValidateImageBase64(Base64Text, ExpectedFormat);
+	Return "ok=" + VerityBridge_ContentBool(V.Ok) + "|errorCode=" + VerityBridge_ContentEsc(V.ErrorCode)
+		+ "|format=" + V.Format + "|mime=" + V.Mime + "|width=" + String(V.Width) + "|height=" + String(V.Height) + "|bytes=" + String(V.Bytes);
+EndFunction
+
 Function VerityBridge_Content_Export(Id, FormatCode) Export
 	If TypeOf(Id) <> Type("String") Then
 		Id = "";
@@ -537,11 +574,14 @@ Function VerityBridge_Content_GetSettings() Export
 	Out = Out + "|maxAttempts=" + String(S.MaxAttempts);
 	Out = Out + "|maxBatch=" + String(S.MaxBatch);
 	Out = Out + "|costLimitUnits=" + String(S.CostLimitUnits);
+	Out = Out + "|exportDirectory=" + VerityBridge_ContentEsc(S.ExportDirectory);
+	Out = Out + "|imageQuality=" + VerityBridge_ContentEsc(S.ImageQuality);
+	Out = Out + "|imageStyle=" + VerityBridge_ContentEsc(S.ImageStyle);
 	Out = Out + "|cancelRequested=" + VerityBridge_ContentBool(S.CancelRequested);
 	Return Out;
 EndFunction
 
-Function VerityBridge_Content_SaveSettings(ProviderCode, ModelCode, SizeCode, TimeoutSeconds, MaxAttempts, MaxBatch, CostLimit) Export
+Function VerityBridge_Content_SaveSettings(ProviderCode, ModelCode, SizeCode, TimeoutSeconds, MaxAttempts, MaxBatch, CostLimit, ExportDirectory = "", Quality = "", Style = "") Export
 	If TypeOf(ProviderCode) <> Type("String") Then
 		ProviderCode = "";
 	EndIf;
@@ -551,7 +591,7 @@ Function VerityBridge_Content_SaveSettings(ProviderCode, ModelCode, SizeCode, Ti
 	If TypeOf(SizeCode) <> Type("String") Then
 		SizeCode = "";
 	EndIf;
-	S = VerityContentStudioCore.SaveSettings(ProviderCode, ModelCode, SizeCode, TimeoutSeconds, MaxAttempts, MaxBatch, CostLimit);
+	S = VerityContentStudioCore.SaveSettings(ProviderCode, ModelCode, SizeCode, TimeoutSeconds, MaxAttempts, MaxBatch, CostLimit, ExportDirectory, Quality, Style);
 	Out = "imageProvider=" + S.ImageProvider;
 	Out = Out + "|imageModel=" + S.ImageModel;
 	Out = Out + "|imageSize=" + S.ImageSize;

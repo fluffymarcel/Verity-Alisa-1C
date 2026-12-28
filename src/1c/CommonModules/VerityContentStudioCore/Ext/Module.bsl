@@ -58,6 +58,8 @@ Function NewRecord() Export
 	R.Insert("ErrorDetail", "");
 	R.Insert("UsageUnits", 0);
 	R.Insert("GeneratedBy", "Local");
+	R.Insert("PackId", "");
+	R.Insert("RequestHash", "");
 	Return R;
 EndFunction
 
@@ -161,6 +163,8 @@ Procedure SaveRecord(Record) Export
 	SaveField(Id, "ErrorDetail", SafeString(Record.ErrorDetail));
 	SaveField(Id, "UsageUnits", SafeNumber(Record.UsageUnits));
 	SaveField(Id, "GeneratedBy", SafeString(Record.GeneratedBy));
+	SaveField(Id, "PackId", SafeString(Record.PackId));
+	SaveField(Id, "RequestHash", SafeString(Record.RequestHash));
 EndProcedure
 
 Function LoadRecord(Id) Export
@@ -190,6 +194,8 @@ Function LoadRecord(Id) Export
 	R.ErrorDetail = SafeString(LoadField(Id, "ErrorDetail"));
 	R.UsageUnits = SafeNumber(LoadField(Id, "UsageUnits"));
 	R.GeneratedBy = SafeString(LoadField(Id, "GeneratedBy"));
+	R.PackId = SafeString(LoadField(Id, "PackId"));
+	R.RequestHash = SafeString(LoadField(Id, "RequestHash"));
 	Return R;
 EndFunction
 
@@ -246,8 +252,31 @@ Function AssetRoot() Export
 	Return "C:\ProgramData\VERITY\content-assets";
 EndFunction
 
-Function ExportRoot() Export
+Function DefaultExportRoot() Export
 	Return "C:\ProgramData\VERITY\content-exports";
+EndFunction
+
+Function SafeExportRoot(Directory = "") Export
+	Root = DefaultExportRoot();
+	If Not IsBlankString(Directory) Then
+		Candidate = TrimAll(SafeString(Directory));
+		If Find(Candidate, "..") = 0 And Find(Candidate, """") = 0 And Left(Upper(Candidate), 22) = "C:\PROGRAMDATA\VERITY\" Then
+			Root = Candidate;
+		EndIf;
+	EndIf;
+	Return Root;
+EndFunction
+
+Function ExportRoot() Export
+	Return SafeExportRoot(SafeString(LoadMeta("ExportDirectory", "")));
+EndFunction
+
+Function RequestFingerprint(Provider, Model, Prompt, Size, Options) Export
+	Source = SafeString(Provider) + "|" + SafeString(Model) + "|" + SafeString(Size) + "|" + SafeString(Options) + "|" + SafeString(Prompt);
+	Data = GetBinaryDataFromString(Source, "UTF-8");
+	Hasher = New DataHashing(HashFunction.SHA256);
+	Hasher.Append(Data);
+	Return Lower(GetHexStringFromBinaryData(Hasher.HashSum));
 EndFunction
 
 Function SafeAssetRelative(Id, Extension)
@@ -286,6 +315,15 @@ Function SaveAssetBytes(Id, Extension, Base64Text) Export
 		Binary = GetBinaryDataFromBase64String(Base64Text);
 		If Binary.Size() < 8 Then
 			R.Error = "EmptyAssetData";
+			Return R;
+		EndIf;
+		If Binary.Size() > 20971520 Then
+			R.Error = "AssetTooLarge";
+			Return R;
+		EndIf;
+		Existing = New File(Full);
+		If Existing.Exists() Then
+			R.Error = "AssetAlreadyExists";
 			Return R;
 		EndIf;
 		Binary.Write(Full);
@@ -455,6 +493,9 @@ Function LoadSettings() Export
 	R.Insert("MaxAttempts", SafeNumber(LoadMeta("MaxAttempts", 2)));
 	R.Insert("MaxBatch", SafeNumber(LoadMeta("MaxBatch", 4)));
 	R.Insert("CostLimitUnits", SafeNumber(LoadMeta("CostLimitUnits", 4)));
+	R.Insert("ExportDirectory", SafeExportRoot(SafeString(LoadMeta("ExportDirectory", ""))));
+	R.Insert("ImageQuality", SafeString(LoadMeta("ImageQuality", "standard")));
+	R.Insert("ImageStyle", SafeString(LoadMeta("ImageStyle", "vivid")));
 	R.Insert("CancelRequested", SafeBool(LoadMeta("CancelRequested", False)));
 	If R.TimeoutSeconds < 5 Then R.TimeoutSeconds = 5; EndIf;
 	If R.TimeoutSeconds > 180 Then R.TimeoutSeconds = 180; EndIf;
@@ -514,7 +555,7 @@ Function ClampNumber(Value, MinValue, MaxValue, DefaultValue)
 	Return N;
 EndFunction
 
-Function SaveSettings(Provider, Model, Size, TimeoutSeconds, MaxAttempts, MaxBatch, CostLimit) Export
+Function SaveSettings(Provider, Model, Size, TimeoutSeconds, MaxAttempts, MaxBatch, CostLimit, ExportDirectory = "", Quality = "", Style = "") Export
 	P = NormalizeProvider(Provider);
 	If IsBlankString(P) Then P = "OpenAI"; EndIf;
 	M = NormalizeModel(P, Model);
@@ -526,6 +567,17 @@ Function SaveSettings(Provider, Model, Size, TimeoutSeconds, MaxAttempts, MaxBat
 	SaveMeta("MaxAttempts", ClampNumber(MaxAttempts, 1, 3, 2));
 	SaveMeta("MaxBatch", ClampNumber(MaxBatch, 1, 8, 4));
 	SaveMeta("CostLimitUnits", ClampNumber(CostLimit, 1, 100, 4));
+	If Not IsBlankString(ExportDirectory) Then
+		SaveMeta("ExportDirectory", SafeExportRoot(ExportDirectory));
+	EndIf;
+	Q = Lower(TrimAll(SafeString(Quality)));
+	If Q = "standard" Or Q = "hd" Or Q = "low" Or Q = "medium" Or Q = "high" Or Q = "auto" Then
+		SaveMeta("ImageQuality", Q);
+	EndIf;
+	St = Lower(TrimAll(SafeString(Style)));
+	If St = "vivid" Or St = "natural" Then
+		SaveMeta("ImageStyle", St);
+	EndIf;
 	Return LoadSettings();
 EndFunction
 

@@ -1,4 +1,4 @@
-﻿#region VerityImageProviderServer
+#region VerityImageProviderServer
 
 // Stage 059 - provider-neutral image generation.
 //
@@ -29,6 +29,10 @@ Function NewResult() Export
 	R.Insert("ImageBase64", "");
 	R.Insert("HttpStatus", 0);
 	R.Insert("Classification", "");
+	R.Insert("Width", 0);
+	R.Insert("Height", 0);
+	R.Insert("Bytes", 0);
+	R.Insert("CostNote", "not exposed by API");
 	Return R;
 EndFunction
 
@@ -129,6 +133,7 @@ Function ProviderStatusText() Export
 		Lines = Lines + " | " + C.Notes;
 		idx = idx + 1;
 	EndDo;
+	Lines = Lines + Chars.LF + "Cost estimate is not exposed by the API; review provider pricing before confirming a paid request.";
 	Lines = Lines + Chars.LF + "Unsupported providers are NOT IMPLEMENTED. Automatic social publishing is not implemented.";
 	Return Lines;
 EndFunction
@@ -168,7 +173,188 @@ Function NewAttemptResult(Provider, Model, Classification)
 	Return R;
 EndFunction
 
-Function GenerateOpenAI(ModelCode, Prompt, Size, TimeoutSeconds)
+Function Base64CharValue(Ch)
+	Code = CharCode(Ch);
+	If Code >= 65 And Code <= 90 Then
+		Return Code - 65;
+	ElsIf Code >= 97 And Code <= 122 Then
+		Return Code - 71;
+	ElsIf Code >= 48 And Code <= 57 Then
+		Return Code + 4;
+	ElsIf Code = 43 Then
+		Return 62;
+	ElsIf Code = 47 Then
+		Return 63;
+	EndIf;
+	Return -1;
+EndFunction
+
+Function Base64Byte(B64, Index) Export
+	Group = Int(Index / 3);
+	Rem = Index % 3;
+	Base = Group * 4 + 1;
+	C1 = Base64CharValue(Mid(B64, Base, 1));
+	C2 = Base64CharValue(Mid(B64, Base + 1, 1));
+	If C1 < 0 Or C2 < 0 Then
+		Return -1;
+	EndIf;
+	If Rem = 0 Then
+		Return (C1 * 4 + Int(C2 / 16)) % 256;
+	EndIf;
+	C3 = Base64CharValue(Mid(B64, Base + 2, 1));
+	If C3 < 0 Then
+		Return -1;
+	EndIf;
+	If Rem = 1 Then
+		Return ((C2 % 16) * 16 + Int(C3 / 4)) % 256;
+	EndIf;
+	C4 = Base64CharValue(Mid(B64, Base + 3, 1));
+	If C4 < 0 Then
+		Return -1;
+	EndIf;
+	Return ((C3 % 4) * 64 + C4) % 256;
+EndFunction
+
+Function Be32(B64, Offset)
+	B0 = Base64Byte(B64, Offset);
+	B1 = Base64Byte(B64, Offset + 1);
+	B2 = Base64Byte(B64, Offset + 2);
+	B3 = Base64Byte(B64, Offset + 3);
+	If B0 < 0 Or B1 < 0 Or B2 < 0 Or B3 < 0 Then
+		Return -1;
+	EndIf;
+	Return B0 * 16777216 + B1 * 65536 + B2 * 256 + B3;
+EndFunction
+
+Function Be16(B64, Offset)
+	B0 = Base64Byte(B64, Offset);
+	B1 = Base64Byte(B64, Offset + 1);
+	If B0 < 0 Or B1 < 0 Then
+		Return -1;
+	EndIf;
+	Return B0 * 256 + B1;
+EndFunction
+
+Function IsJpegSofMarker(Marker)
+	Return Marker = 192 Or Marker = 193 Or Marker = 194 Or Marker = 195 Or Marker = 197 Or Marker = 198 Or Marker = 199 Or Marker = 201 Or Marker = 202 Or Marker = 203 Or Marker = 205 Or Marker = 206 Or Marker = 207;
+EndFunction
+
+Function NormalizeQuality(ModelCode, Quality) Export
+	If TypeOf(Quality) <> Type("String") Then Quality = ""; EndIf;
+	Q = Lower(TrimAll(Quality));
+	If ModelCode = "gpt-image-1" Then
+		If Q = "low" Or Q = "medium" Or Q = "high" Or Q = "auto" Then
+			Return Q;
+		EndIf;
+		Return "medium";
+	EndIf;
+	If Q = "hd" Then
+		Return "hd";
+	EndIf;
+	Return "standard";
+EndFunction
+
+Function NormalizeStyle(ModelCode, Style) Export
+	If ModelCode <> "dall-e-3" Then
+		Return "";
+	EndIf;
+	If TypeOf(Style) <> Type("String") Then Style = ""; EndIf;
+	St = Lower(TrimAll(Style));
+	If St = "natural" Then
+		Return "natural";
+	EndIf;
+	Return "vivid";
+EndFunction
+Function ValidateImageBase64(B64, ExpectedFormat) Export
+	R = New Structure("Ok,ErrorCode,ErrorDetail,Format,Mime,Width,Height,Bytes,ImageBase64");
+	R.Ok = False; R.ErrorCode = ""; R.ErrorDetail = ""; R.Format = ""; R.Mime = "";
+	R.Width = 0; R.Height = 0; R.Bytes = 0; R.ImageBase64 = "";
+	If TypeOf(B64) <> Type("String") Or StrLen(B64) < 24 Or StrLen(B64) > 28000000 Then
+		R.ErrorCode = "InvalidResponse";
+		R.ErrorDetail = "Image payload length is outside allowed bounds.";
+		Return R;
+	EndIf;
+	Bin = DecodeBase64(B64);
+	If Bin = Undefined Then
+		R.ErrorCode = "InvalidResponse";
+		R.ErrorDetail = "Image payload is not valid base64.";
+		Return R;
+	EndIf;
+	If Bin.Size() < 16 Or Bin.Size() > 20971520 Then
+		R.ErrorCode = "InvalidResponse";
+		R.ErrorDetail = "Image byte size is outside allowed bounds (16 bytes to 20 MB).";
+		Return R;
+	EndIf;
+	B0 = Base64Byte(B64, 0); B1 = Base64Byte(B64, 1); B2 = Base64Byte(B64, 2);
+	IsPng = (B0 = 137 And B1 = 80 And B2 = 78 And Base64Byte(B64, 3) = 71 And Base64Byte(B64, 4) = 13 And Base64Byte(B64, 5) = 10 And Base64Byte(B64, 6) = 26 And Base64Byte(B64, 7) = 10);
+	IsJpeg = (B0 = 255 And B1 = 216 And B2 = 255);
+	If Not IsPng And Not IsJpeg Then
+		R.ErrorCode = "InvalidResponse";
+		R.ErrorDetail = "Image signature is neither PNG nor JPEG.";
+		Return R;
+	EndIf;
+	Detected = "png";
+	If IsJpeg Then Detected = "jpeg"; EndIf;
+	If Not IsBlankString(ExpectedFormat) And Lower(ExpectedFormat) <> Detected Then
+		R.ErrorCode = "InvalidResponse";
+		R.ErrorDetail = "Image format " + Detected + " does not match expected " + Lower(ExpectedFormat) + ".";
+		Return R;
+	EndIf;
+	If IsPng Then
+		W = Be32(B64, 16);
+		H = Be32(B64, 20);
+		If W < 16 Or W > 8192 Or H < 16 Or H > 8192 Then
+			R.ErrorCode = "InvalidResponse";
+			R.ErrorDetail = "PNG dimensions are invalid or outside 16-8192 pixels.";
+			Return R;
+		EndIf;
+		R.Width = W; R.Height = H;
+	Else
+		W = 0; H = 0;
+		Pos = 2;
+		Limit = Bin.Size() - 10;
+		While Pos < Limit And W = 0 Do
+			MarkerByte = Base64Byte(B64, Pos);
+			If MarkerByte <> 255 Then
+				Pos = Pos + 1;
+				Continue;
+			EndIf;
+			While Pos < Limit And Base64Byte(B64, Pos) = 255 Do
+				Pos = Pos + 1;
+			EndDo;
+			Marker = Base64Byte(B64, Pos);
+			If Marker = 216 Or Marker = 1 Or (Marker >= 208 And Marker <= 215) Then
+				Pos = Pos + 1;
+				Continue;
+			EndIf;
+			If IsJpegSofMarker(Marker) Then
+				H = Be16(B64, Pos + 5);
+				W = Be16(B64, Pos + 7);
+				Break;
+			EndIf;
+			SegLen = Be16(B64, Pos + 1);
+			If SegLen < 2 Then
+				Break;
+			EndIf;
+			Pos = Pos + 1 + SegLen;
+		EndDo;
+		If W < 16 Or W > 8192 Or H < 16 Or H > 8192 Then
+			R.ErrorCode = "InvalidResponse";
+			R.ErrorDetail = "JPEG dimensions are invalid or outside 16-8192 pixels.";
+			Return R;
+		EndIf;
+		R.Width = W; R.Height = H;
+	EndIf;
+	R.Ok = True;
+	R.Format = Detected;
+	R.Mime = "image/png";
+	If Detected = "jpeg" Then R.Mime = "image/jpeg"; EndIf;
+	R.Bytes = Bin.Size();
+	R.ImageBase64 = B64;
+	Return R;
+EndFunction
+
+Function GenerateOpenAI(ModelCode, Prompt, Size, TimeoutSeconds, Quality = "", Style = "")
 	R = NewAttemptResult("OpenAI", ModelCode, "REAL");
 	R.ErrorCode = "";
 	If IsCancelled() Then
@@ -190,7 +376,11 @@ Function GenerateOpenAI(ModelCode, Prompt, Size, TimeoutSeconds)
 	Payload.Insert("size", Size);
 	If ModelCode = "dall-e-3" Then
 		Payload.Insert("response_format", "b64_json");
-		Payload.Insert("quality", "standard");
+		Payload.Insert("quality", NormalizeQuality(ModelCode, Quality));
+		Payload.Insert("style", NormalizeStyle(ModelCode, Style));
+	ElsIf ModelCode = "gpt-image-1" Then
+		Payload.Insert("quality", NormalizeQuality(ModelCode, Quality));
+		Payload.Insert("output_format", "png");
 	EndIf;
 	Body = VerityJson.Stringify(Payload);
 	Headers = New Structure;
@@ -254,16 +444,19 @@ Function GenerateOpenAI(ModelCode, Prompt, Size, TimeoutSeconds)
 		EndIf;
 		Return R;
 	EndIf;
-	Bin = DecodeBase64(B64);
-	If Bin = Undefined Then
-		R.ErrorCode = "InvalidResponse";
-		R.ErrorDetail = "Provider returned invalid base64 image data.";
+	Validated = ValidateImageBase64(B64, "png");
+	If Not Validated.Ok Then
+		R.ErrorCode = Validated.ErrorCode;
+		R.ErrorDetail = "Provider image validation failed: " + Validated.ErrorDetail;
 		Return R;
 	EndIf;
 	R.Success = True;
-	R.ImageBase64 = B64;
-	R.Format = "png";
-	R.Mime = "image/png";
+	R.ImageBase64 = Validated.ImageBase64;
+	R.Format = Validated.Format;
+	R.Mime = Validated.Mime;
+	R.Width = Validated.Width;
+	R.Height = Validated.Height;
+	R.Bytes = Validated.Bytes;
 	R.UsageUnits = 1;
 	R.ErrorCode = "";
 	R.ErrorDetail = "";
@@ -300,16 +493,19 @@ Function GenerateMock(ModelCode, Prompt, Size)
 		R.ErrorDetail = "Simulated credential failure from deterministic mock provider.";
 		Return R;
 	EndIf;
-	Bin = DecodeBase64(MockPngBase64());
-	If Bin = Undefined Then
-		R.ErrorCode = "MockCodecFailure";
-		R.ErrorDetail = "Embedded mock PNG could not be decoded.";
+	Validated = ValidateImageBase64(MockPngBase64(), "png");
+	If Not Validated.Ok Then
+		R.ErrorCode = "InvalidResponse";
+		R.ErrorDetail = "Embedded mock PNG failed validation: " + Validated.ErrorDetail;
 		Return R;
 	EndIf;
 	R.Success = True;
-	R.ImageBase64 = MockPngBase64();
-	R.Format = "png";
-	R.Mime = "image/png";
+	R.ImageBase64 = Validated.ImageBase64;
+	R.Format = Validated.Format;
+	R.Mime = Validated.Mime;
+	R.Width = Validated.Width;
+	R.Height = Validated.Height;
+	R.Bytes = Validated.Bytes;
 	R.UsageUnits = 1;
 	Return R;
 EndFunction
@@ -379,7 +575,7 @@ Function Generate(Request) Export
 			Return R;
 		EndIf;
 		If P = "OpenAI" Then
-			One = GenerateOpenAI(Model, Prompt, Size, TimeoutSeconds);
+			One = GenerateOpenAI(Model, Prompt, Size, TimeoutSeconds, GetField(Request, "Quality", ""), GetField(Request, "Style", ""));
 		ElsIf P = "Mock" Then
 			One = GenerateMock(Model, Prompt, Size);
 		Else
@@ -391,6 +587,12 @@ Function Generate(Request) Export
 		One.Attempts = Attempt;
 		If One.Success Then
 			Return One;
+		EndIf;
+		If P = "OpenAI" And (One.ErrorCode = "Timeout" Or One.ErrorCode = "TransportFailure") Then
+			// Uncertain billing outcome: never silently resend a possibly paid request.
+			R = One;
+			R.Attempts = Attempt;
+			Return R;
 		EndIf;
 		If Not ShouldRetry(One.ErrorCode) Then
 			Return One;

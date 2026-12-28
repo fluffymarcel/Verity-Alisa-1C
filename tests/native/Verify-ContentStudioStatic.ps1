@@ -157,6 +157,13 @@ if (Test-Path -LiteralPath $stage058) {
   Add 'stage058_baseline_preserved' $false 'stage058 unified_results.json not found'
 }
 
+# Stage 060 hardening checks
+Add 'image_payload_validation' ($prov -match 'Function ValidateImageBase64' -and $prov -match 'Function Base64Byte' -and $prov -match 'B0 = 137 And B1 = 80 And B2 = 78' -and $prov -match 'Base = Group \* 4 \+ 1' -and $prov -match 'Bin\.Size\(\) > 20971520' -and $prov -match 'IsJpegSofMarker' -and $prov -match 'Provider image validation failed') 'PNG/JPEG signature, dimensions and size validation'
+Add 'documented_openai_options' ($prov -match 'Payload\.Insert\("quality", NormalizeQuality' -and $prov -match 'Payload\.Insert\("style", NormalizeStyle' -and $prov -match 'output_format' -and $prov -match 'Cost estimate is not exposed by the API' -and $prov -match 'Uncertain billing outcome') 'documented quality/style/output_format and no uncertain paid retry'
+Add 'paid_confirmation_and_duplicate_guard' ($svc -match 'ConfirmationRequired' -and $svc -match 'DuplicateRequest' -and $svc -match 'RequestFingerprint' -and $svc -match 'AllowDuplicate' -and $formXml -match 'SlopConfirmPaid' -and $formXml -match 'ImageConfirmPaid') 'explicit paid confirmation + duplicate request fingerprint'
+Add 'content_pack_and_export_dir' ($core -match 'R\.Insert\("PackId"' -and $core -match 'Function SafeExportRoot' -and $core -match 'AssetAlreadyExists' -and $svc -match 'Function DeletePack' -and $svc -match 'Function ExportPackZip' -and $formXml -match 'LibraryDeletePackButton' -and $formXml -match 'LibraryExportPackButton' -and $formXml -match 'AiExportDirectory' -and $formXml -match 'AiImageQuality' -and $formXml -match 'AiImageStyle') 'pack relationship, pack ZIP/delete, safe export dir and quality/style settings'
+Add 'stage060_docs_present' ((Test-Path -LiteralPath (Join-Path $Root 'docs\IMAGE_GENERATION.md')) -and (Test-Path -LiteralPath (Join-Path $Root 'docs\CONTENT_LIBRARY.md')) -and (Test-Path -LiteralPath (Join-Path $Root 'docs\AI_PROVIDER_SETUP.md')) -and (Test-Path -LiteralPath (Join-Path $Root 'docs\QUICK_SLOP.md'))) 'Stage 060 provider/library/setup/Quick Slop docs'
+
 $script:results | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $OutDir 'content_studio_static_results.json') -Encoding UTF8
 $script:results | ForEach-Object { "$($_.status) $($_.name) | $($_.detail)" }
 if (@($script:results | Where-Object { $_.status -ne 'PASS' }).Count -gt 0) { exit 1 }

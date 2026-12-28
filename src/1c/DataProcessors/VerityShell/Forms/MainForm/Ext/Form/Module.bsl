@@ -89,7 +89,7 @@ Procedure QuickSlopGenerateExecute(Command)
 	If TypeOf(ThisObject.SlopVariation) = Type("Number") Then
 		Seed = Int(ThisObject.SlopVariation);
 	EndIf;
-	Res = QuickSlopStudioServer(ThisObject.SlopTopic, ThisObject.SlopFormat, ThisObject.SlopLanguage, ThisObject.SlopIncludeImage, Seed);
+	Res = QuickSlopStudioServer(ThisObject.SlopTopic, ThisObject.SlopFormat, ThisObject.SlopLanguage, ThisObject.SlopIncludeImage, Seed, ThisObject.SlopConfirmPaid);
 	Items.SlopGenerateButton.Enabled = True;
 	ApplyGenerationResultClient(Res);
 EndProcedure
@@ -118,7 +118,7 @@ Procedure ImageGenerateExecute(Command)
 	Items.ImageGenerateButton.Enabled = False;
 	ThisObject.ImageProgress = "Запрос отправлен провайдеру...";
 	ThisObject.ContentStatus = "Image Generator: провайдер " + ThisObject.ImageProviderInput + " / " + ThisObject.ImageModelInput;
-	Res = GenerateImageServer(ThisObject.ImagePrompt, ThisObject.ImageProviderInput, ThisObject.ImageModelInput, ThisObject.ImageSizeInput);
+	Res = GenerateImageServer(ThisObject.ImagePrompt, ThisObject.ImageProviderInput, ThisObject.ImageModelInput, ThisObject.ImageSizeInput, ThisObject.ImageConfirmPaid);
 	Items.ImageGenerateButton.Enabled = True;
 	If Res.Success Then
 		ThisObject.ImageProgress = Res.Classification + " · " + Res.Provider + " · " + Res.ContentId;
@@ -249,9 +249,22 @@ Procedure LibraryExportZipExecute(Command)
 EndProcedure
 
 &AtClient
+Procedure LibraryExportPackExecute(Command)
+	Res = LibraryExportPackServer(ThisObject.LibraryNumber, ThisObject.LibraryQuery, ThisObject.LibraryCategory, ThisObject.LibraryFavoritesOnly);
+	ApplyLibraryResultClient(Res);
+EndProcedure
+
+&AtClient
+Procedure LibraryDeletePackExecute(Command)
+	Res = LibraryActionServer("DeletePack", ThisObject.LibraryNumber, ThisObject.LibraryQuery, ThisObject.LibraryCategory, ThisObject.LibraryFavoritesOnly);
+	ApplyLibraryResultClient(Res);
+EndProcedure
+
+&AtClient
 Procedure SaveAiSettingsExecute(Command)
 	Res = SaveAiSettingsServer(ThisObject.AiImageProvider, ThisObject.AiImageModel, ThisObject.AiImageSize,
-		ThisObject.AiTimeoutSeconds, ThisObject.AiMaxAttempts, ThisObject.AiMaxBatch, ThisObject.AiCostLimit);
+		ThisObject.AiTimeoutSeconds, ThisObject.AiMaxAttempts, ThisObject.AiMaxBatch, ThisObject.AiCostLimit,
+		ThisObject.AiExportDirectory, ThisObject.AiImageQuality, ThisObject.AiImageStyle);
 	ThisObject.ContentStatus = Res.StatusText;
 	If Res.Ok Then
 		ApplyAiSettingsClient(Res.Settings);
@@ -448,6 +461,12 @@ Procedure ApplyAiSettingsClient(Settings)
 	ThisObject.AiMaxAttempts = Settings.MaxAttempts;
 	ThisObject.AiMaxBatch = Settings.MaxBatch;
 	ThisObject.AiCostLimit = Settings.CostLimit;
+	Try
+		ThisObject.AiExportDirectory = Settings.ExportDirectory;
+		ThisObject.AiImageQuality = Settings.Quality;
+		ThisObject.AiImageStyle = Settings.Style;
+	Except
+	EndTry;
 EndProcedure
 
 &AtClient
@@ -570,6 +589,8 @@ Procedure InitStudioDefaultsAtServer()
 	ThisObject.SlopFormat = "Post";
 	ThisObject.SlopLanguage = "Auto";
 	ThisObject.SlopIncludeImage = True;
+	ThisObject.SlopConfirmPaid = False;
+	ThisObject.ImageConfirmPaid = False;
 	ThisObject.SlopVariation = 0;
 	ThisObject.ChaosSeed = 0;
 	ThisObject.ChaosIncludeImage = True;
@@ -610,6 +631,9 @@ Procedure ApplySettingsToAttributes(Settings)
 	ThisObject.AiMaxAttempts = Settings.MaxAttempts;
 	ThisObject.AiMaxBatch = Settings.MaxBatch;
 	ThisObject.AiCostLimit = Settings.CostLimitUnits;
+	ThisObject.AiExportDirectory = Settings.ExportDirectory;
+	ThisObject.AiImageQuality = Settings.ImageQuality;
+	ThisObject.AiImageStyle = Settings.ImageStyle;
 EndProcedure
 
 &AtServer
@@ -629,8 +653,8 @@ Function QuickSlopServer(Topic, FormatCode, LanguageMode)
 EndFunction
 
 &AtServer
-Function QuickSlopStudioServer(Topic, FormatCode, LanguageMode, IncludeImage, VariationSeed)
-	R = VerityContentStudioService.QuickSlopStudio(Topic, FormatCode, LanguageMode, IncludeImage, VariationSeed);
+Function QuickSlopStudioServer(Topic, FormatCode, LanguageMode, IncludeImage, VariationSeed, ConfirmPaid = False)
+	R = VerityContentStudioService.QuickSlopStudio(Topic, FormatCode, LanguageMode, IncludeImage, VariationSeed, ConfirmPaid);
 	ThisObject.ChaosMode = "QuickSlop";
 	Return R;
 EndFunction
@@ -647,8 +671,8 @@ Function ChaosGenerateServer(SeedValue, IncludeImage)
 EndFunction
 
 &AtServer
-Function GenerateImageServer(Prompt, ProviderCode, ModelCode, SizeCode)
-	Return VerityContentStudioService.GenerateImageContent(Prompt, ProviderCode, ModelCode, SizeCode);
+Function GenerateImageServer(Prompt, ProviderCode, ModelCode, SizeCode, ConfirmPaid = False)
+	Return VerityContentStudioService.GenerateImageContent(Prompt, ProviderCode, ModelCode, SizeCode, 0, 0, ConfirmPaid);
 EndFunction
 
 &AtServer
@@ -771,6 +795,13 @@ Function LibraryActionServer(Action, NumberText, Query, Category, FavoritesOnly)
 		If Not A.Success Then
 			R.Output = "Ошибка (" + A.ErrorCode + "): " + A.Error + Chars.LF + A.Output;
 		EndIf;
+	ElsIf Action = "DeletePack" Then
+		A = VerityContentStudioService.DeletePack(Id);
+		R.Success = A.Success;
+		R.ErrorCode = A.ErrorCode;
+		R.Error = A.Error;
+		R.StatusText = A.StatusText;
+		R.ContentId = A.ContentId;
 	ElsIf Action = "Delete" Then
 		A = VerityContentStudioService.DeleteContent(Id);
 		R.Success = A.Success;
@@ -848,10 +879,35 @@ Function LibraryExportServer(FormatCode, NumberText, Query, Category, FavoritesO
 EndFunction
 
 &AtServer
+Function LibraryExportPackServer(NumberText, Query, Category, FavoritesOnly)
+	R = NewLibraryResult();
+	Id = LibraryResolveIdServer(NumberText, Query, Category, FavoritesOnly);
+	If IsBlankString(Id) Then
+		R.ErrorCode = "InvalidSelection";
+		R.StatusText = "InvalidSelection: select a content item in the library list.";
+		Return R;
+	EndIf;
+	E = VerityContentStudioService.ExportPackZip(Id);
+	R.Success = E.Success;
+	R.ErrorCode = E.ErrorCode;
+	R.Error = E.Error;
+	R.StatusText = E.StatusText;
+	R.ContentId = E.ContentId;
+	If E.Success Then
+		R.Output = "ZIP content pack exported: " + E.ExportedPath;
+	Else
+		R.Output = "Export error (" + E.ErrorCode + "): " + E.Error;
+	EndIf;
+	L = RefreshLibraryServer(Query, Category, FavoritesOnly);
+	R.ListText = L.ListText;
+	Return R;
+EndFunction
+
+&AtServer
 Function LoadAiSettingsServer()
 	Settings = VerityContentStudioCore.LoadSettings();
 	R = New Structure("Settings,ProviderStatus,Usage");
-	Out = New Structure("Provider,Model,Size,TimeoutSeconds,MaxAttempts,MaxBatch,CostLimit");
+	Out = New Structure("Provider,Model,Size,TimeoutSeconds,MaxAttempts,MaxBatch,CostLimit,ExportDirectory,Quality,Style");
 	Out.Provider = Settings.ImageProvider;
 	Out.Model = Settings.ImageModel;
 	Out.Size = Settings.ImageSize;
@@ -859,6 +915,9 @@ Function LoadAiSettingsServer()
 	Out.MaxAttempts = Settings.MaxAttempts;
 	Out.MaxBatch = Settings.MaxBatch;
 	Out.CostLimit = Settings.CostLimitUnits;
+	Out.ExportDirectory = Settings.ExportDirectory;
+	Out.Quality = Settings.ImageQuality;
+	Out.Style = Settings.ImageStyle;
 	R.Settings = Out;
 	R.ProviderStatus = VerityContentStudioService.ProviderStatus();
 	R.Usage = GetUsageTextServer();
@@ -866,7 +925,7 @@ Function LoadAiSettingsServer()
 EndFunction
 
 &AtServer
-Function SaveAiSettingsServer(Provider, Model, Size, TimeoutSeconds, MaxAttempts, MaxBatch, CostLimit)
+Function SaveAiSettingsServer(Provider, Model, Size, TimeoutSeconds, MaxAttempts, MaxBatch, CostLimit, ExportDirectory = "", Quality = "", Style = "")
 	R = New Structure;
 	R.Insert("Ok", False);
 	R.Insert("StatusText", "");
@@ -882,8 +941,8 @@ Function SaveAiSettingsServer(Provider, Model, Size, TimeoutSeconds, MaxAttempts
 		R.StatusText = "UnsupportedProvider: поддерживаются только OpenAI и Mock.";
 		Return R;
 	EndIf;
-	Saved = VerityContentStudioCore.SaveSettings(P, Model, Size, TimeoutSeconds, MaxAttempts, MaxBatch, CostLimit);
-	Out = New Structure("Provider,Model,Size,TimeoutSeconds,MaxAttempts,MaxBatch,CostLimit");
+	Saved = VerityContentStudioCore.SaveSettings(P, Model, Size, TimeoutSeconds, MaxAttempts, MaxBatch, CostLimit, ExportDirectory, Quality, Style);
+	Out = New Structure("Provider,Model,Size,TimeoutSeconds,MaxAttempts,MaxBatch,CostLimit,ExportDirectory,Quality,Style");
 	Out.Provider = Saved.ImageProvider;
 	Out.Model = Saved.ImageModel;
 	Out.Size = Saved.ImageSize;
@@ -891,6 +950,9 @@ Function SaveAiSettingsServer(Provider, Model, Size, TimeoutSeconds, MaxAttempts
 	Out.MaxAttempts = Saved.MaxAttempts;
 	Out.MaxBatch = Saved.MaxBatch;
 	Out.CostLimit = Saved.CostLimitUnits;
+	Out.ExportDirectory = Saved.ExportDirectory;
+	Out.Quality = Saved.ImageQuality;
+	Out.Style = Saved.ImageStyle;
 	R.Ok = True;
 	R.Settings = Out;
 	R.ProviderStatus = VerityContentStudioService.ProviderStatus();

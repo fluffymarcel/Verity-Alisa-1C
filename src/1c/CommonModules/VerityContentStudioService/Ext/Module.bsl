@@ -24,6 +24,9 @@ Function NewResult() Export
 	R.Insert("ExportedPath", "");
 	R.Insert("ExportFormat", "");
 	R.Insert("Provider", "");
+	R.Insert("PackId", "");
+	R.Insert("Width", 0);
+	R.Insert("Height", 0);
 	R.Insert("TextContentId", "");
 	R.Insert("ImageContentId", "");
 	R.Insert("ImageProvider", "");
@@ -253,7 +256,7 @@ Function FunnyCaption(Topic, Lang, VariationSeed = 0) Export
 	EndIf;
 	Return PickVariant(Seed, Lines);
 EndFunction
-Function QuickSlopStudio(Topic, Format, LanguageMode = "Auto", IncludeImage = True, VariationSeed = 0) Export
+Function QuickSlopStudio(Topic, Format, LanguageMode = "Auto", IncludeImage = True, VariationSeed = 0, ConfirmPaid = True) Export
 	Q = QuickSlop(Topic, Format, LanguageMode, VariationSeed);
 	If Not Q.Success Then
 		Return Q;
@@ -265,9 +268,11 @@ Function QuickSlopStudio(Topic, Format, LanguageMode = "Auto", IncludeImage = Tr
 	Combined = Q.Output + Chars.LF + Chars.LF + "Caption: " + Caption + Chars.LF + "Visual prompt: " + Visual;
 	TextRec.Body = Combined;
 	TextRec.Parameters = TextRec.Parameters + ";variation=" + String(VariationSeed);
+	TextRec.PackId = TextRec.Id;
 	VerityContentStudioCore.UpdateRecord(TextRec);
 	TextId = TextRec.Id;
 	R = Q;
+	R.PackId = TextId;
 	R.Output = Combined;
 	R.StatusText = "Quick Slop text and visual prompt ready: " + TextId;
 	R.Classification = "REAL-LOCAL";
@@ -281,7 +286,12 @@ Function QuickSlopStudio(Topic, Format, LanguageMode = "Auto", IncludeImage = Tr
 	R.Records.Clear();
 	R.Records.Add(TextRec);
 	If ToBoolFlag(IncludeImage) Then
-		Img = GenerateImageContent(Visual, "", "", "", 0, 0);
+		Img = GenerateImageContent(Visual, "", "", "", 0, 0, ConfirmPaid);
+		If Img.Success Then
+			ImgRec = VerityContentStudioCore.LoadRecord(Img.ContentId);
+			ImgRec.PackId = TextId;
+			VerityContentStudioCore.UpdateRecord(ImgRec);
+		EndIf;
 		R.ImageProvider = Img.Provider;
 		R.ImageClassification = Img.Classification;
 		R.ImageErrorCode = Img.ErrorCode;
@@ -304,7 +314,9 @@ Function QuickSlopStudio(Topic, Format, LanguageMode = "Auto", IncludeImage = Tr
 			TextStored = VerityContentStudioCore.LoadRecord(TextId);
 			TextStored.Body = R.Output;
 			VerityContentStudioCore.UpdateRecord(TextStored);
-			R.Records.Add(Img.Records[0]);
+			If Img.Records.Count() > 0 Then
+				R.Records.Add(Img.Records[0]);
+			EndIf;
 		EndIf;
 	EndIf;
 	Return R;
@@ -352,7 +364,7 @@ Function RandomChaos(SeedValue = 0, IncludeImage = False) Export
 		R.Output = "RANDOM CHAOS [" + Mode + " | seed=" + String(Seed) + "]" + Chars.LF + "Caption: " + R.Caption + Chars.LF + R.Output;
 	EndIf;
 	If ToBoolFlag(IncludeImage) And IsBlankString(R.PreviewPath) Then
-		Img = GenerateImageContent(R.VisualPrompt, "", "", "", 0, 0);
+		Img = GenerateImageContent(R.VisualPrompt, "", "", "", 0, 0, True, True);
 		R.ImageProvider = Img.Provider;
 		R.ImageClassification = Img.Classification;
 		R.ImageErrorCode = Img.ErrorCode;
@@ -361,7 +373,9 @@ Function RandomChaos(SeedValue = 0, IncludeImage = False) Export
 			R.ImageContentId = Img.ContentId;
 			R.Classification = Img.Classification;
 			R.StatusText = "Random Chaos [" + Mode + "]: " + Img.Classification + " | " + Img.StatusText;
-			R.Records.Add(Img.Records[0]);
+			If Img.Records.Count() > 0 Then
+				R.Records.Add(Img.Records[0]);
+			EndIf;
 		Else
 			R.StatusText = "Random Chaos [" + Mode + "]: image not generated (" + Img.ErrorCode + "); text saved";
 		EndIf;
@@ -670,7 +684,7 @@ Function SaveImageFailure(Prompt, Provider, Model, Size, ProviderResult)
 	Return Rec;
 EndFunction
 
-Function GenerateImageContent(Prompt, ProviderCode, ModelCode, SizeCode, TimeoutOverride = 0, CostLimitOverride = 0) Export
+Function GenerateImageContent(Prompt, ProviderCode, ModelCode, SizeCode, TimeoutOverride = 0, CostLimitOverride = 0, ConfirmPaid = True, AllowDuplicate = False) Export
 	PromptText = CleanInput(Prompt, 4000);
 	If IsBlankString(PromptText) Then
 		Return Fail("EmptyPrompt", "Введите промпт для генерации изображения.");
@@ -707,6 +721,37 @@ Function GenerateImageContent(Prompt, ProviderCode, ModelCode, SizeCode, Timeout
 	If TypeOf(CostLimitOverride) = Type("Number") And CostLimitOverride > 0 Then
 		CostLimit = CostLimitOverride;
 	EndIf;
+	Quality = VerityImageProviderServer.NormalizeQuality(M, Settings.ImageQuality);
+	Style = VerityImageProviderServer.NormalizeStyle(M, Settings.ImageStyle);
+	RequestHash = VerityContentStudioCore.RequestFingerprint(P, M, PromptText, S, Quality + "|" + Style);
+	If P = "OpenAI" And Not ConfirmPaid Then
+		R = NewResult();
+		R.ErrorCode = "ConfirmationRequired";
+		R.Provider = P;
+		R.Error = "Explicit confirmation is required before sending a paid provider request; cost estimate is not exposed by the API.";
+		R.StatusText = R.ErrorCode + ": " + R.Error;
+		Return R;
+	EndIf;
+	If Not AllowDuplicate Then
+		ExistingIds = VerityContentStudioCore.ListIds();
+		idx = 0;
+		While idx < ExistingIds.Count() Do
+			Candidate = VerityContentStudioCore.LoadRecord(ExistingIds[idx]);
+			If Candidate.Type = "Image" And Candidate.Status = "Ready" And Candidate.RequestHash = RequestHash And VerityContentStudioCore.AssetExists(Candidate) Then
+				R = NewResult();
+				R.ErrorCode = "DuplicateRequest";
+				R.ContentId = Candidate.Id;
+				R.Title = Candidate.Title;
+				R.Provider = Candidate.Provider;
+				R.Error = "Identical image request already completed; existing asset reused without a new paid request. Use AllowDuplicate to force regeneration.";
+				R.StatusText = R.ErrorCode + ": " + Candidate.Id;
+				R.PreviewPath = VerityContentStudioCore.AssetFullPath(Candidate.AssetPath);
+				Return R;
+			EndIf;
+			idx = idx + 1;
+		EndDo;
+	EndIf;
+
 	If CostLimit < 1 Then
 		Return Fail("CostLimitExceeded", "Лимит стоимости не позволяет выполнить генерацию.");
 	EndIf;
@@ -728,6 +773,8 @@ Function GenerateImageContent(Prompt, ProviderCode, ModelCode, SizeCode, Timeout
 	Req.Insert("Size", S);
 	Req.Insert("TimeoutSeconds", Timeout);
 	Req.Insert("MaxAttempts", Settings.MaxAttempts);
+	Req.Insert("Quality", Quality);
+	Req.Insert("Style", Style);
 	Resp = VerityImageProviderServer.Generate(Req);
 	VerityContentStudioCore.SetCancelRequested(False);
 
@@ -755,7 +802,7 @@ Function GenerateImageContent(Prompt, ProviderCode, ModelCode, SizeCode, Timeout
 	Rec.Prompt = PromptText;
 	Rec.Provider = Resp.Provider;
 	Rec.Model = Resp.Model;
-	Rec.Parameters = "size=" + S + ";attempts=" + String(Resp.Attempts) + ";classification=" + Resp.Classification;
+	Rec.Parameters = "size=" + S + ";width=" + String(Resp.Width) + ";height=" + String(Resp.Height) + ";quality=" + Quality + ";style=" + Style + ";attempts=" + String(Resp.Attempts) + ";classification=" + Resp.Classification;
 	Rec.Category = "Image";
 	Rec.Tags = "image, " + Resp.Provider + ", " + S;
 	Rec.Status = "Ready";
@@ -790,10 +837,13 @@ Function GenerateImageContent(Prompt, ProviderCode, ModelCode, SizeCode, Timeout
 	Rec.AssetMime = Resp.Mime;
 	Rec.AssetBytes = Asset.Bytes;
 	Rec.AssetHash = Asset.Hash;
+	Rec.RequestHash = RequestHash;
 	VerityContentStudioCore.UpdateRecord(Rec);
 	VerityContentStudioCore.TouchGenerated();
 	R.Success = True;
 	R.ContentId = Rec.Id;
+	R.Width = Resp.Width;
+	R.Height = Resp.Height;
 	R.Title = Rec.Title;
 	R.Output = Rec.Body;
 	R.PreviewPath = Asset.FullPath;
@@ -822,7 +872,7 @@ Function Regenerate(Id, Mode = "") Export
 		Else
 			Provider = "";
 		EndIf;
-		Return GenerateImageContent(Rec.Prompt, Provider, Rec.Model, "", 0, 0);
+		Return GenerateImageContent(Rec.Prompt, Provider, Rec.Model, "", 0, 0, True, True);
 	ElsIf Rec.Type = "Meme" Then
 		Return MemeFactory(Rec.Prompt, "", "", "Auto");
 	ElsIf Rec.Type = "SocialPost" Then
@@ -885,7 +935,7 @@ Function FormatRecordText(Rec) Export
 		+ "Provider: " + Rec.Provider + " / " + Rec.Model + Chars.LF
 		+ "Parameters: " + Rec.Parameters + Chars.LF
 		+ "Created: " + Rec.Created + " | Updated: " + Rec.Updated + Chars.LF
-		+ "Favorite: " + Fav + " | Tags: " + Rec.Tags + Chars.LF
+		+ "Favorite: " + Fav + " | Tags: " + Rec.Tags + " | Pack: " + Rec.PackId + Chars.LF
 		+ "Prompt: " + Rec.Prompt + Chars.LF;
 	If Not IsBlankString(Rec.AssetPath) Then
 		Text = Text + "Asset: " + Rec.AssetPath + " (" + Rec.AssetMime + ", " + String(Rec.AssetBytes) + " bytes, sha256=" + Rec.AssetHash + ")" + Chars.LF;
@@ -1028,6 +1078,35 @@ Function DeleteContent(Id) Export
 	Return R;
 EndFunction
 
+Function DeletePack(Id) Export
+	R = NewResult();
+	R.ContentId = Id;
+	If Not VerityContentStudioCore.ValidId(Id) Or Not VerityContentStudioCore.RecordExists(Id) Then
+		R.ErrorCode = "ContentNotFound";
+		R.Error = "Content pack root record was not found.";
+		R.StatusText = R.ErrorCode + ": " + R.Error;
+		Return R;
+	EndIf;
+	RootRec = VerityContentStudioCore.LoadRecord(Id);
+	PackKey = RootRec.PackId;
+	If IsBlankString(PackKey) Then PackKey = Id; EndIf;
+	Ids = VerityContentStudioCore.ListIds();
+	Deleted = 0;
+	idx = 0;
+	While idx < Ids.Count() Do
+		Item = VerityContentStudioCore.LoadRecord(Ids[idx]);
+		If Item.Id = PackKey Or Item.PackId = PackKey Then
+			Del = VerityContentStudioCore.DeleteRecord(Item.Id);
+			If Del.Deleted Then Deleted = Deleted + 1; EndIf;
+		EndIf;
+		idx = idx + 1;
+	EndDo;
+	R.Success = True;
+	R.PackId = PackKey;
+	R.StatusText = "Content pack deleted: " + String(Deleted) + " item(s) for " + PackKey;
+	Return R;
+EndFunction
+
 Function UniqueBase(Id)
 	Stamp = Format(CurrentUniversalDate(), "DF=yyyyMMdd-HHmmss");
 	Base = Id + "-" + Stamp;
@@ -1088,6 +1167,8 @@ Function ExportText(Rec, Format, Base)
 		J.Insert("assetMime", Rec.AssetMime);
 		J.Insert("assetBytes", Rec.AssetBytes);
 		J.Insert("assetHash", Rec.AssetHash);
+		J.Insert("packId", Rec.PackId);
+		J.Insert("requestHash", Rec.RequestHash);
 		Return VerityJson.Stringify(J);
 	EndIf;
 	Return FormatRecordText(Rec);
@@ -1179,6 +1260,58 @@ Function ExportContent(Id, Format) Export
 		R.ErrorCode = "ExportFailed";
 		R.Error = "Не удалось записать экспорт: " + ErrorDescription();
 		R.StatusText = "ExportFailed: " + R.Error;
+	EndTry;
+	Return R;
+EndFunction
+
+Function ExportPackZip(Id) Export
+	If Not VerityContentStudioCore.ValidId(Id) Or Not VerityContentStudioCore.RecordExists(Id) Then
+		Return Fail("ContentNotFound", "Content pack was not found.");
+	EndIf;
+	RootRec = VerityContentStudioCore.LoadRecord(Id);
+	PackKey = RootRec.PackId;
+	If IsBlankString(PackKey) Then PackKey = Id; EndIf;
+	Items = New Array;
+	AllIds = VerityContentStudioCore.ListIds();
+	idx = 0;
+	While idx < AllIds.Count() Do
+		Item = VerityContentStudioCore.LoadRecord(AllIds[idx]);
+		If Item.Id = PackKey Or Item.PackId = PackKey Then
+			Items.Add(Item);
+		EndIf;
+		idx = idx + 1;
+	EndDo;
+	Base = UniqueBase(PackKey);
+	Root = VerityContentStudioCore.ExportRoot();
+	Dest = Root + "\" + Base + "-pack.zip";
+	R = NewResult();
+	R.ContentId = Id;
+	R.PackId = PackKey;
+	Try
+		ZW = New ZipFileWriter(Dest);
+		Texts = "";
+		k = 0;
+		While k < Items.Count() Do
+			Item = Items[k];
+			Texts = Texts + "# " + Item.Title + Chars.LF + Chars.LF + FormatRecordText(Item) + Chars.LF + Chars.LF;
+			If VerityContentStudioCore.AssetExists(Item) Then
+				ZW.Add(VerityContentStudioCore.AssetFullPath(Item.AssetPath));
+			EndIf;
+			k = k + 1;
+		EndDo;
+		TextDest = Root + "\" + Base + "-pack.md";
+		B = GetBinaryDataFromString(Texts, "UTF-8");
+		B.Write(TextDest);
+		ZW.Add(TextDest);
+		ZW.Write();
+		R.Success = True;
+		R.ExportedPath = Dest;
+		R.ExportFormat = "ZIP";
+		R.StatusText = "ZIP content pack exported: " + Dest;
+	Except
+		R.ErrorCode = "ExportFailed";
+		R.Error = "Content pack export failed: " + ErrorDescription();
+		R.StatusText = R.ErrorCode + ": " + R.Error;
 	EndTry;
 	Return R;
 EndFunction
