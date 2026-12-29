@@ -1064,3 +1064,9 @@ No infobase created or deleted. VERITY-ALISA-DEV and VERITY-ALISA-DEV-DISPOSABLE
 - Fixed 1C `String(Number)` NBSP grouping for IDs/counts above 999 (`NextId`, `VerityBridge_ContentNum`).
 - YandexGPT/DeepSeek/Alice represented only in design docs; no runtime adapter claimed. Active image providers remain OpenAI (`REAL - NOT CONFIGURED - NOT VERIFIED`) and Mock (`MOCK ONLY`).
 - Verification: `reports/runtime-verification/stage061/unified_results.json` **253 PASS / 0 FAIL / 3 BLOCKED / 0 NOT RUN**; Stage 061 COM 15/15, GUI 7/7 with fresh 1920x1080 screenshots. Remaining BLOCKED: second authenticated user, clean machine, genuine license. No tag or GitHub Release.
+### Stage 062 - Final regression, packaging and 0.2.0 Preview preparation (2026-12-29)
+- Starting HEAD `8bf8a5c` (Stage 061 committed/pushed; 253 PASS / 0 FAIL / 3 BLOCKED / 0 NOT RUN; 86 unrelated dirty/untracked files preserved; v0.1.3 archive checksum unchanged).
+- Final regression `reports/runtime-verification/stage062/unified_results.json`: 253 PASS / 0 FAIL / 3 BLOCKED / 0 NOT RUN, matching Stage 061 with no regressions.
+- Updated package-included `tests/native/Verify-ArtworkFreeRuntime.ps1` to Stage 059-061 active mascot (`VerityMood*`, guarded local preview, companion fallback): 6/6 PASS on extracted no-artwork package.
+- Prepared deterministic source-only candidate `dist/VERITY-ALISA-AI-v0.2.0-preview-source.zip` (no artwork/icon binaries pending owner decision B): verifier 26/26 PASS, installer lifecycle 22/22 PASS, no-artwork CREATEINFOBASE/LoadConfigFromFiles/CheckConfig/UpdateDBCfg exit 0, two identical builds.
+- Added `docs/RELEASE_NOTES_0.2.0_PREVIEW.md` and `reports/STAGE_062_FINAL_REGRESSION_AND_PACKAGING.md`. No tag, GitHub Release or asset upload; owner decisions A-E and explicit Preview authorization remain open.

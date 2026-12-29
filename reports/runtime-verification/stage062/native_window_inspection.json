@@ -1,0 +1,845 @@
+{
+    "timestamp":  "2026-12-29T11:09:27.1895356+02:00",
+    "pid":  12408,
+    "mainWindow":  6162688,
+    "mainThread":  6568,
+    "topWindows":  [
+                       "984200|V8Window|",
+                       "460126|V8Window|",
+                       "657264|V8Window|",
+                       "656776|V8Window|",
+                       "6162688|V8TopLevelFrameSDI|VERITY ALISA — AI Content Studio"
+                   ],
+    "childWindows":  [
+
+                     ],
+    "uiaElements":  [
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "V8Window",
+                            "rect":  "-12,1102,1966,12",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "V8Window",
+                            "rect":  "1942,0,12,1102",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "V8Window",
+                            "rect":  "-12,-12,1966,12",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "V8Window",
+                            "rect":  "-12,0,12,1102",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "1,1,1940,1100",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "Infinity,Infinity,-Infinity,-Infinity",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "Infinity,Infinity,-Infinity,-Infinity",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.ToolBar",
+                            "class":  "",
+                            "rect":  "Infinity,Infinity,-Infinity,-Infinity",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "Infinity,Infinity,-Infinity,-Infinity",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "Infinity,Infinity,-Infinity,-Infinity",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "Infinity,Infinity,-Infinity,-Infinity",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.ToolBar",
+                            "class":  "",
+                            "rect":  "Infinity,Infinity,-Infinity,-Infinity",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "Infinity,Infinity,-Infinity,-Infinity",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "Infinity,Infinity,-Infinity,-Infinity",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "Infinity,Infinity,-Infinity,-Infinity",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.ToolBar",
+                            "class":  "",
+                            "rect":  "Infinity,Infinity,-Infinity,-Infinity",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "Infinity,Infinity,-Infinity,-Infinity",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "Infinity,Infinity,-Infinity,-Infinity",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "Infinity,Infinity,-Infinity,-Infinity",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.ToolBar",
+                            "class":  "",
+                            "rect":  "Infinity,Infinity,-Infinity,-Infinity",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "Infinity,Infinity,-Infinity,-Infinity",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.ToolBar",
+                            "class":  "",
+                            "rect":  "1,1,1940,38",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "Функції",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "61,1,37,37",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "1272,3,375,32",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Сповіщення",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "1652,1,37,37",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Історія",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "1694,1,37,37",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Вибране",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "1736,1,37,37",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Сервіс і настройки",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "1778,1,37,37",
+                            "patterns":  "InvokePatternIdentifiers.Pattern,ExpandCollapsePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Згорнути",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "1820,1,37,37",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Розгорнути",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "1862,1,37,37",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Закрити",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "1904,1,37,37",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Text",
+                            "class":  "",
+                            "rect":  "103,1,1164,37",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "1272,3,375,32",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Edit",
+                            "class":  "",
+                            "rect":  "1296,3,351,32",
+                            "patterns":  "ValuePatternIdentifiers.Pattern,ExpandCollapsePatternIdentifiers.Pattern,TextPatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "1,39,1940,1062",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "1,39,1940,1062",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "218,79,1723,1022",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "218,79,1723,1022",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "Infinity,Infinity,-Infinity,-Infinity",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "Infinity,Infinity,-Infinity,-Infinity",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "Повідомлення:",
+                            "type":  "ControlType.Text",
+                            "class":  "",
+                            "rect":  "233,1122,1660,24",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.List",
+                            "class":  "",
+                            "rect":  "233,1158,1699,20",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Image",
+                            "class":  "",
+                            "rect":  "233,1106,1700,6",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Закрити",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "1903,1122,30,29",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "218,79,120,46",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "218,79,120,46",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "Назад",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "233,89,47,31",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Вперед",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "280,89,45,31",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Text",
+                            "class":  "",
+                            "rect":  "338,79,1722,46",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "VERITY ALISA — AI CONTENT STUDIO: VERITY Alisa AI - Main Dashboard",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "353,84,1531,41",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "218,127,1722,974",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "218,127,1722,974",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "218,127,1722,974",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "218,127,1722,974",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Text",
+                            "class":  "",
+                            "rect":  "220,129,15,26",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "VERITY ALISA — AI CONTENT STUDIO: VERITY Alisa AI - Main Dashboard",
+                            "type":  "ControlType.Text",
+                            "class":  "",
+                            "rect":  "235,129,1703,26",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "220,129,1720,969",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "220,129,1720,969",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "235,132,1682,34",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.ToolBar",
+                            "class":  "",
+                            "rect":  "235,132,1682,34",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "Ще",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "1852,132,65,34",
+                            "patterns":  "InvokePatternIdentifiers.Pattern,ExpandCollapsePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "220,177,1720,906",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "220,177,1720,906",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Text",
+                            "class":  "",
+                            "rect":  "235,177,1682,1330",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "Friendly yellow Verity companion; artwork-free fallback is automatic",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "235,177,160,160",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "VERITY ALISA — AI CONTENT FACTORY",
+                            "type":  "ControlType.Text",
+                            "class":  "",
+                            "rect":  "408,177,252,16",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "AI CONTENT STUDIO · NATIVE 1C · LOCAL + PROVIDER IMAGES",
+                            "type":  "ControlType.Text",
+                            "class":  "",
+                            "rect":  "408,204,500,19",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "Character State",
+                            "type":  "ControlType.Text",
+                            "class":  "",
+                            "rect":  "408,234,115,19",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "AI Content Studio Navigation",
+                            "type":  "ControlType.Text",
+                            "class":  "",
+                            "rect":  "235,348,1159,23",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Text",
+                            "class":  "",
+                            "rect":  "235,375,3,34",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "Quick Slop",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "248,375,113,34",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Image",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "374,375,79,34",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Meme",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "466,375,78,34",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Social",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "557,375,79,34",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Character",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "649,375,107,34",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Story",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "769,375,73,34",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Chaos",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "855,375,81,34",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Library",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "949,375,86,34",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Verity Chat",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "1048,375,115,34",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Settings and AI Providers",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "1176,375,218,34",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Quick Slop — быстрый черновик контента",
+                            "type":  "ControlType.Text",
+                            "class":  "",
+                            "rect":  "235,430,878,23",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "Тема или сырая идея (RU / UA / EN):",
+                            "type":  "ControlType.Text",
+                            "class":  "",
+                            "rect":  "235,457,514,19",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "235,480,514,99",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "Тема или сырая идея (RU / UA / EN):",
+                            "type":  "ControlType.Edit",
+                            "class":  "",
+                            "rect":  "236,481,512,97",
+                            "patterns":  "ValuePatternIdentifiers.Pattern,ExpandCollapsePatternIdentifiers.Pattern,TextPatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Формат: Post, Short, Script, Idea:",
+                            "type":  "ControlType.Text",
+                            "class":  "",
+                            "rect":  "235,595,250,19",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "600,590,513,29",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "Формат: Post, Short, Script, Idea:",
+                            "type":  "ControlType.Edit",
+                            "class":  "",
+                            "rect":  "601,591,511,27",
+                            "patterns":  "ValuePatternIdentifiers.Pattern,ExpandCollapsePatternIdentifiers.Pattern,TextPatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Язык: Auto, Russian, Ukrainian:",
+                            "type":  "ControlType.Text",
+                            "class":  "",
+                            "rect":  "235,635,234,19",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "600,630,513,29",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "Язык: Auto, Russian, Ukrainian:",
+                            "type":  "ControlType.Edit",
+                            "class":  "",
+                            "rect":  "601,631,511,27",
+                            "patterns":  "ValuePatternIdentifiers.Pattern,ExpandCollapsePatternIdentifiers.Pattern,TextPatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Also generate image via configured AI provider:",
+                            "type":  "ControlType.Text",
+                            "class":  "",
+                            "rect":  "235,671,346,19",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "Also generate image via configured AI provider:",
+                            "type":  "ControlType.CheckBox",
+                            "class":  "",
+                            "rect":  "600,670,21,21",
+                            "patterns":  "TogglePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Variation seed (0 = baseline, 1+ = new variation):",
+                            "type":  "ControlType.Text",
+                            "class":  "",
+                            "rect":  "235,707,359,19",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "600,702,139,29",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "Variation seed (0 = baseline, 1+ = new variation):",
+                            "type":  "ControlType.Edit",
+                            "class":  "",
+                            "rect":  "601,703,137,27",
+                            "patterns":  "ValuePatternIdentifiers.Pattern,ExpandCollapsePatternIdentifiers.Pattern,TextPatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Сделать Quick Slop",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "235,742,184,34",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "235,779,1159,6",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "Результат и предпросмотр",
+                            "type":  "ControlType.Text",
+                            "class":  "",
+                            "rect":  "235,787,726,23",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Text",
+                            "class":  "",
+                            "rect":  "235,814,3,693",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "Крупный предпросмотр выбранного или сгенерированного изображения",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "248,814,160,160",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Verity: suggest an idea",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "248,985,201,34",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Статус AI Content Studio:",
+                            "type":  "ControlType.Text",
+                            "class":  "",
+                            "rect":  "248,1035,193,19",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "447,1030,514,29",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "Статус AI Content Studio:",
+                            "type":  "ControlType.Edit",
+                            "class":  "",
+                            "rect":  "448,1031,512,27",
+                            "patterns":  "ValuePatternIdentifiers.Pattern,ExpandCollapsePatternIdentifiers.Pattern,TextPatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Результат: текст, промпт, метаданные:",
+                            "type":  "ControlType.Text",
+                            "class":  "",
+                            "rect":  "248,1070,514,19",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "248,1093,514,414",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "Результат: текст, промпт, метаданные:",
+                            "type":  "ControlType.Edit",
+                            "class":  "",
+                            "rect":  "249,1094,512,412",
+                            "patterns":  "ValuePatternIdentifiers.Pattern,ExpandCollapsePatternIdentifiers.Pattern,TextPatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "232,477,520,105",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "Меню",
+                            "type":  "ControlType.Button",
+                            "class":  "",
+                            "rect":  "1893,89,28,28",
+                            "patterns":  "InvokePatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "1,79,1940,1",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "1,79,217,1022",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "1,79,217,1022",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "Панель розділів",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "1,79,216,1022",
+                            "patterns":  "SelectionPatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "Головне",
+                            "type":  "ControlType.TabItem",
+                            "class":  "",
+                            "rect":  "1,79,216,84",
+                            "patterns":  "SelectionItemPatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "VERITY Core",
+                            "type":  "ControlType.TabItem",
+                            "class":  "",
+                            "rect":  "1,162,216,84",
+                            "patterns":  "SelectionItemPatternIdentifiers.Pattern"
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "1,39,1940,40",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "1,39,1940,40",
+                            "patterns":  ""
+                        },
+                        {
+                            "name":  "",
+                            "type":  "ControlType.Pane",
+                            "class":  "",
+                            "rect":  "1,39,1940,40",
+                            "patterns":  ""
+                        }
+                    ],
+    "focusedElement":  "Write a message...|ControlType.Edit"
+}

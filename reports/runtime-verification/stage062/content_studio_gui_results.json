@@ -1,0 +1,50 @@
+{
+    "timestamp":  "2026-12-29T11:16:41.4866749+02:00",
+    "tests":  [
+                  {
+                      "name":  "gui_client_launch",
+                      "status":  "PASS",
+                      "detail":  "title=VERITY ALISA — AI Content Studio hwnd=1443310 fg=True"
+                  },
+                  {
+                      "name":  "gui_ten_workspaces",
+                      "status":  "PASS",
+                      "detail":  "found=10/10; controls=118"
+                  },
+                  {
+                      "name":  "gui_mascot_and_fallback",
+                      "status":  "PASS",
+                      "detail":  "companionTooltip=True; imageElements=1"
+                  },
+                  {
+                      "name":  "gui_quick_slop_pack",
+                      "status":  "PASS",
+                      "detail":  "typed=156/156 includeImageControl=True toggleState=True status=Quick Slop pack ready (ct-1265 + ct-1266): MOCK ONLY; outputHasCaption=True; outputHasMockImage=True; capture=stage059-quick-slop-result.png:1920x1080"
+                  },
+                  {
+                      "name":  "gui_image_generator_mock",
+                      "status":  "PASS",
+                      "detail":  "progress=MOCK ONLY · Mock · ct-1267; outputContainsMockLabel=True; capture=stage059-image-result.png:1920x1080"
+                  },
+                  {
+                      "name":  "gui_library_preview",
+                      "status":  "PASS",
+                      "detail":  "firstId=ct-1267; listLines=1013; status=Предпросмотр: ct-1267; capture=stage059-library.png:1920x1080"
+                  },
+                  {
+                      "name":  "gui_random_chaos",
+                      "status":  "PASS",
+                      "detail":  "outputPrefix=RANDOM CHAOS STUDIO; capture=stage059-chaos.png:1920x1080"
+                  },
+                  {
+                      "name":  "gui_no_runtime_errors",
+                      "status":  "PASS",
+                      "detail":  "errorMatches=0; status=Random Chaos pack (ct-1268) + image (ct-1269): MOCK ONLY"
+                  },
+                  {
+                      "name":  "gui_1920x1080_layout_capture",
+                      "status":  "PASS",
+                      "detail":  "screen=1920x1080; designTarget=1920x1080; capture=stage059-quick-slop.png:1920x1080"
+                  }
+              ]
+}

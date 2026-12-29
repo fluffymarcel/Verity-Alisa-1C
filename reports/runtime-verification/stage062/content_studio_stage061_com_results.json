@@ -1,0 +1,80 @@
+{
+    "timestamp":  "2026-12-29T11:19:05.3584281+02:00",
+    "tests":  [
+                  {
+                      "name":  "meme_styles_and_visual_prompt",
+                      "status":  "PASS",
+                      "detail":  "absurd=,reaction=,relatable=,gaming=,workplace=,tech=,random="
+                  },
+                  {
+                      "name":  "meme_factory_pack_and_mock_image",
+                      "status":  "PASS",
+                      "detail":  "id=ct-1282; image=ct-1283; classification=MOCK ONLY; pack=ct-1282; top=True; bottom=True; concepts=True; model=verity-meme-v2; params=style=absurd;top=MY BRAIN AT 3 AM;bottom=ONE MORE MEME PLEASE;language=English;variation=2; mMetaPack=ct-1282; outLen=981; rawHead=MEME STUDIO [ABSURD]%0ATopic: A yellow AI creature becomes president of Mars cs061-21413bb9%0ATop text: MY BRAIN AT 3 AM"
+                  },
+                  {
+                      "name":  "social_platforms_tones_and_structure",
+                      "status":  "PASS",
+                      "detail":  "Instagram/funny=,TikTok/casual=,YouTube/chaotic=,X/informative=,Facebook/promotional=,Telegram/minimal="
+                  },
+                  {
+                      "name":  "social_batch_variants_and_pack",
+                      "status":  "PASS",
+                      "detail":  "pack=ct-1290; batch=2; image=ct-1292"
+                  },
+                  {
+                      "name":  "social_batch_limit_guard",
+                      "status":  "PASS",
+                      "detail":  "limit=BatchLimitExceeded"
+                  },
+                  {
+                      "name":  "character_profile_and_reference_prompt",
+                      "status":  "PASS",
+                      "detail":  "id=ct-1293; image=ct-1294; style=storybook"
+                  },
+                  {
+                      "name":  "character_variations_linked_to_profile",
+                      "status":  "PASS",
+                      "detail":  "expression=ct-1295,pose=ct-1296,outfit=ct-1297"
+                  },
+                  {
+                      "name":  "story_structure_scene_ordering_and_prompts",
+                      "status":  "PASS",
+                      "detail":  "id=ct-1298; pack=ct-1298; params=genre=absurd comedy;hero=Verity and a robot baker;length=medium;scenes=4;sceneOrder=1-4;setting=sugar-powered Mars;language=English"
+                  },
+                  {
+                      "name":  "story_illustration_requires_confirmation",
+                      "status":  "PASS",
+                      "detail":  "imageErrorCode=ConfirmationRequired; imageContentId=\u0027\u0027"
+                  },
+                  {
+                      "name":  "story_confirmed_scene_illustration",
+                      "status":  "PASS",
+                      "detail":  "image=ct-1301; classification=MOCK ONLY"
+                  },
+                  {
+                      "name":  "random_chaos_deterministic_components_and_reroll",
+                      "status":  "PASS",
+                      "detail":  "seed=4 242; deterministic=True; rerollChanged=True"
+                  },
+                  {
+                      "name":  "verity_suggestions_all_workspaces",
+                      "status":  "PASS",
+                      "detail":  "QuickSlop=Happy,Meme=Laughing,Social=Smug,Character=Curious,Story=Excited,Chaos=Mischievous"
+                  },
+                  {
+                      "name":  "gallery_metadata_favorites_search_and_pack_export",
+                      "status":  "PASS",
+                      "detail":  "favoriteCount=1; packExport=C:\\ProgramData\\VERITY\\content-exports-stage060-test\\ct-1282-20261229-091819-pack.zip"
+                  },
+                  {
+                      "name":  "safe_local_paths_and_image_metadata",
+                      "status":  "PASS",
+                      "detail":  "assetPath=ct-1283.png; hash=f040e3f6b665415ed3bb9a06436da48defb185193921445972a4881da55c46dc"
+                  },
+                  {
+                      "name":  "missing_credential_honesty_in_factories",
+                      "status":  "PASS",
+                      "detail":  "imageErrorCode=MissingCredential; text=ct-1308"
+                  }
+              ]
+}

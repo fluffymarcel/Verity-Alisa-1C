@@ -1,0 +1,100 @@
+=== after-quick-slop count=118 ===
+ControlType.Button | Функції | value= | off=False
+ControlType.Button |  | value= | off=False
+ControlType.Button | Сповіщення | value= | off=False
+ControlType.Button | Історія | value= | off=False
+ControlType.Button | Вибране | value= | off=False
+ControlType.Button | Сервіс і настройки | value= | off=False
+ControlType.Button | Згорнути | value= | off=False
+ControlType.Button | Розгорнути | value= | off=False
+ControlType.Button | Закрити | value= | off=False
+ControlType.Edit |  | value= | off=False
+ControlType.Button | Закрити | value= | off=False
+ControlType.Button | Назад | value= | off=False
+ControlType.Button | Вперед | value= | off=False
+ControlType.Button | Ще | value= | off=False
+ControlType.Button | Friendly yellow Verity companion; artwork-free fallback is automatic | value= | off=False
+ControlType.Button | Quick Slop | value= | off=False
+ControlType.Button | Image | value= | off=False
+ControlType.Button | Meme | value= | off=False
+ControlType.Button | Social | value= | off=False
+ControlType.Button | Character | value= | off=False
+ControlType.Button | Story | value= | off=False
+ControlType.Button | Chaos | value= | off=False
+ControlType.Button | Library | value= | off=False
+ControlType.Button | Verity Chat | value= | off=False
+ControlType.Button | Settings and AI Providers | value= | off=False
+ControlType.Edit | Тема или сырая идея (RU / UA / EN): | value=A yellow AI creature accidentally becomes the president of Mars. gui059-fd8b49 | off=False
+ControlType.Edit | Формат: Post, Short, Script, Idea: | value=Post | off=False
+ControlType.Edit | Язык: Auto, Russian, Ukrainian: | value=Auto | off=False
+ControlType.CheckBox | Also generate image via configured AI provider: | value= | off=False
+ControlType.Edit | Variation seed (0 = baseline, 1+ = new variation): | value=0 | off=False
+ControlType.Button | Сделать Quick Slop | value= | off=False
+ControlType.Button | Крупный предпросмотр выбранного или сгенерированного изображения | value= | off=False
+ControlType.Button | Verity: suggest an idea | value= | off=False
+ControlType.Edit | Статус AI Content Studio: | value=Quick Slop pack ready (ct-1265 + ct-1266): MOCK ONLY | off=False
+ControlType.Edit | Результат: текст, промпт, метаданные: | value=Verity warmed up the creative neurons - here is a ready-to-adapt idea.
+Topic: A yellow AI creature accidentally becomes the president of Mars. gui059-fd8b49
+
+Hook: 'A yellow AI creature accidentally becomes the president of Mars. gui059-fd8b49 - what if we look at it with a smile?'
+Idea: unpack the topic in three points, add one unexpected example and finish with a question.
+Call to action: save the idea or reply with what to improve next.
+Image prompt: friendly yellow spherical mascot explaining A yellow AI creature accidentally becomes the president of Mars. gui059-fd8b49, warm studio lighting, clean composition, no text artifacts
+#VerityContent #Креатив #Контент #AI
+
+Caption: Plot twist: 'A yellow AI creature accidentally becomes the president of Mars. gui059-fd8b49' turned out to be surprisingly wholesome.
+Visual prompt: friendly yellow spherical AI companion Verity, smooth golden-yellow surface, large expressive dark eyes, small curved friendly smile, subtle rosy cheeks, cinematic soft focus, cozy atmospheric glow, polished 3D look, scene: A yellow AI creature accidentally becomes the president of Mars. gui059-fd8b49, clean composition, no text artifacts, no fangs, no claws, no horror
+
+Image: MOCK ONLY: тестовое изображение сохранено (ct-1266). Это не реальная AI-генерация. | off=False
+ControlType.Button | Меню | value= | off=False
+=== image-workspace count=122 ===
+ControlType.Button | Функції | value= | off=False
+ControlType.Button |  | value= | off=False
+ControlType.Button | Сповіщення | value= | off=False
+ControlType.Button | Історія | value= | off=False
+ControlType.Button | Вибране | value= | off=False
+ControlType.Button | Сервіс і настройки | value= | off=False
+ControlType.Button | Згорнути | value= | off=False
+ControlType.Button | Розгорнути | value= | off=False
+ControlType.Button | Закрити | value= | off=False
+ControlType.Edit |  | value= | off=False
+ControlType.Button | Закрити | value= | off=False
+ControlType.Button | Назад | value= | off=False
+ControlType.Button | Вперед | value= | off=False
+ControlType.Button | Ще | value= | off=False
+ControlType.Button | Friendly yellow Verity companion; artwork-free fallback is automatic | value= | off=False
+ControlType.Button | Quick Slop | value= | off=False
+ControlType.Button | Image | value= | off=False
+ControlType.Button | Meme | value= | off=False
+ControlType.Button | Social | value= | off=False
+ControlType.Button | Character | value= | off=False
+ControlType.Button | Story | value= | off=False
+ControlType.Button | Chaos | value= | off=False
+ControlType.Button | Library | value= | off=False
+ControlType.Button | Verity Chat | value= | off=False
+ControlType.Button | Settings and AI Providers | value= | off=False
+ControlType.Edit | Промпт для изображения (RU / UA / EN): | value= | off=False
+ControlType.Edit | Провайдер: OpenAI (REAL) или Mock: | value=Mock | off=False
+ControlType.Edit | Модель: dall-e-3, gpt-image-1 или verity-mock-v1: | value=verity-mock-v1 | off=False
+ControlType.Edit | Размер: 1024x1024, 1792x1024, 1024x1792, 1536x1024, 1024x1536: | value=1024x1024 | off=False
+ControlType.Edit | Прогресс / статус генерации: | value=Готово к генерации. OpenAI — REAL (нужен ключ оператора); Mock — только тестовый режим. | off=False
+ControlType.CheckBox | Confirm paid real-provider image request: | value= | off=False
+ControlType.Button | Сгенерировать изображение | value= | off=False
+ControlType.Button | Отменить запрос | value= | off=False
+ControlType.Button | Крупный предпросмотр выбранного или сгенерированного изображения | value= | off=False
+ControlType.Button | Verity: suggest an idea | value= | off=False
+ControlType.Edit | Статус AI Content Studio: | value=Рабочая область: Image. Заполните поля и нажмите кнопку генерации. | off=False
+ControlType.Edit | Результат: текст, промпт, метаданные: | value=Verity warmed up the creative neurons - here is a ready-to-adapt idea.
+Topic: A yellow AI creature accidentally becomes the president of Mars. gui059-fd8b49
+
+Hook: 'A yellow AI creature accidentally becomes the president of Mars. gui059-fd8b49 - what if we look at it with a smile?'
+Idea: unpack the topic in three points, add one unexpected example and finish with a question.
+Call to action: save the idea or reply with what to improve next.
+Image prompt: friendly yellow spherical mascot explaining A yellow AI creature accidentally becomes the president of Mars. gui059-fd8b49, warm studio lighting, clean composition, no text artifacts
+#VerityContent #Креатив #Контент #AI
+
+Caption: Plot twist: 'A yellow AI creature accidentally becomes the president of Mars. gui059-fd8b49' turned out to be surprisingly wholesome.
+Visual prompt: friendly yellow spherical AI companion Verity, smooth golden-yellow surface, large expressive dark eyes, small curved friendly smile, subtle rosy cheeks, cinematic soft focus, cozy atmospheric glow, polished 3D look, scene: A yellow AI creature accidentally becomes the president of Mars. gui059-fd8b49, clean composition, no text artifacts, no fangs, no claws, no horror
+
+Image: MOCK ONLY: тестовое изображение сохранено (ct-1266). Это не реальная AI-генерация. | off=False
+ControlType.Button | Меню | value= | off=False
