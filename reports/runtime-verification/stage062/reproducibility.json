@@ -1,18 +1,18 @@
 {
   "stage": "062",
   "version": "0.2.0-preview",
-  "commit": "000b2ed",
+  "commit": "0cc9871",
   "package": "dist/VERITY-ALISA-AI-v0.2.0-preview-source.zip",
   "sourceDate": "2026-12-29T00:00:00Z",
-  "sha256": "4b2ee18183135765fec042c36680454fadd9698ff3980a720941799ca4a8c904",
-  "bytes": 370792,
+  "sha256": "7503b4371ac09efc83cadbf63db26bb308133193e17cafac2769baaf94cc99ab",
+  "bytes": 370789,
   "buildA": {
-    "sha256": "4b2ee18183135765fec042c36680454fadd9698ff3980a720941799ca4a8c904",
-    "bytes": 370792
+    "sha256": "7503b4371ac09efc83cadbf63db26bb308133193e17cafac2769baaf94cc99ab",
+    "bytes": 370789
   },
   "buildB": {
-    "sha256": "4b2ee18183135765fec042c36680454fadd9698ff3980a720941799ca4a8c904",
-    "bytes": 370792
+    "sha256": "7503b4371ac09efc83cadbf63db26bb308133193e17cafac2769baaf94cc99ab",
+    "bytes": 370789
   },
   "reproducible": true,
   "publicPackageVerification": "reports/runtime-verification/stage062/public-package-verification.json",

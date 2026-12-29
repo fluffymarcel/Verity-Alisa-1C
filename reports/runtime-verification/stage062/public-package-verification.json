@@ -1,8 +1,8 @@
 {
-    "timestamp":  "2026-12-29T11:22:33.5476339+02:00",
+    "timestamp":  "2026-12-29T12:37:04.9660194+02:00",
     "package":  "D:\\Windows-Lib\\1C\\Verity_alisa\\dist\\VERITY-ALISA-AI-v0.2.0-preview-source.zip",
-    "packageSha256":  "4b2ee18183135765fec042c36680454fadd9698ff3980a720941799ca4a8c904",
-    "packageBytes":  370792,
+    "packageSha256":  "7503b4371ac09efc83cadbf63db26bb308133193e17cafac2769baaf94cc99ab",
+    "packageBytes":  370789,
     "summary":  {
                     "PASS":  26,
                     "FAIL":  0
