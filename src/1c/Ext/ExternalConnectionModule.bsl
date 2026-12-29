@@ -1,4 +1,4 @@
-﻿#region ExternalConnectionModule
+#region ExternalConnectionModule
 
 // VERITY ALISA AI - narrow COM/ExternalConnection facade (Stage 046).
 // Stage 049: preferences and conversation history metadata added. All dialogue
@@ -190,6 +190,11 @@ Function VerityBridge_ContentEsc(Value) Export
 	Return S;
 EndFunction
 
+Function VerityBridge_ContentNum(Value) Export
+	S = StrReplace(String(Value), Chars.NBSP, "");
+	Return StrReplace(S, " ", "");
+EndFunction
+
 Function VerityBridge_ContentBool(Value) Export
 	If TypeOf(Value) = Type("Boolean") And Value Then
 		Return "true";
@@ -215,8 +220,8 @@ Function VerityBridge_ContentResult(R) Export
 	S = S + "|output=" + VerityBridge_ContentEsc(R.Output);
 	S = S + "|previewPath=" + VerityBridge_ContentEsc(R.PreviewPath);
 	S = S + "|status=" + VerityBridge_ContentEsc(R.StatusText);
-	S = S + "|batchCount=" + String(R.BatchCount);
-	S = S + "|usageUnits=" + String(R.UsageUnits);
+	S = S + "|batchCount=" + VerityBridge_ContentNum(R.BatchCount);
+	S = S + "|usageUnits=" + VerityBridge_ContentNum(R.UsageUnits);
 	S = S + "|isMock=" + VerityBridge_ContentBool(R.IsMock);
 	S = S + "|classification=" + VerityBridge_ContentEsc(R.Classification);
 	S = S + "|exportedPath=" + VerityBridge_ContentEsc(R.ExportedPath);
@@ -481,7 +486,7 @@ Function VerityBridge_Content_LibraryCount(Query, Category, FavoritesOnly) Expor
 	If TypeOf(FavoritesOnly) = Type("Boolean") Then
 		Fav = FavoritesOnly;
 	EndIf;
-	Return String(VerityContentStudioCore.SearchRecords(Query, Category, Fav).Count());
+	Return VerityBridge_ContentNum(VerityContentStudioCore.SearchRecords(Query, Category, Fav).Count());
 EndFunction
 
 Function VerityBridge_Content_PreviewByNumber(NumberValue) Export
@@ -604,7 +609,7 @@ EndFunction
 
 Function VerityBridge_Content_Usage() Export
 	U = VerityContentStudioCore.UsageSummary();
-	Return "items=" + String(U.Items) + "|usageUnits=" + String(U.UsageUnits);
+	Return "items=" + VerityBridge_ContentNum(U.Items) + "|usageUnits=" + VerityBridge_ContentNum(U.UsageUnits);
 EndFunction
 
 Function VerityBridge_Content_Cancel() Export
@@ -642,6 +647,94 @@ Function VerityBridge_Content_ExpressionNames() Export
 		idx = idx + 1;
 	EndDo;
 	Return S;
+EndFunction
+
+#endregion
+#region Stage061Bridge
+
+Function VerityBridge_ContentStudioExtras(R) Export
+	S = VerityBridge_ContentResult(R);
+	Try
+		S = S + "|caption=" + VerityBridge_ContentEsc(R.Caption);
+	Except
+		S = S + "|caption=";
+	EndTry;
+	Try
+		S = S + "|visualPrompt=" + VerityBridge_ContentEsc(R.VisualPrompt);
+	Except
+		S = S + "|visualPrompt=";
+	EndTry;
+	Try
+		S = S + "|imageContentId=" + VerityBridge_ContentEsc(R.ImageContentId);
+	Except
+		S = S + "|imageContentId=";
+	EndTry;
+	Try
+		S = S + "|imageErrorCode=" + VerityBridge_ContentEsc(R.ImageErrorCode);
+	Except
+		S = S + "|imageErrorCode=";
+	EndTry;
+	Try
+		S = S + "|imageClassification=" + VerityBridge_ContentEsc(R.ImageClassification);
+	Except
+		S = S + "|imageClassification=";
+	EndTry;
+	Try
+		S = S + "|chaosMode=" + VerityBridge_ContentEsc(R.ChaosMode);
+	Except
+		S = S + "|chaosMode=";
+	EndTry;
+	Try
+		S = S + "|chaosSeed=" + VerityBridge_ContentEsc(R.ChaosSeed);
+	Except
+		S = S + "|chaosSeed=";
+	EndTry;
+	Return S;
+EndFunction
+
+Function VerityBridge_Content_MemeStudio(Topic, Style, TopText, BottomText, Language, VariationSeed = 0, IncludeImage = False, ConfirmPaid = False) Export
+	Seed = 0;
+	If TypeOf(VariationSeed) = Type("Number") Then Seed = Int(VariationSeed); EndIf;
+	R = VerityContentStudioService.MemeStudio(Topic, Style, TopText, BottomText, Language, Seed, IncludeImage, ConfirmPaid);
+	Return VerityBridge_ContentStudioExtras(R);
+EndFunction
+
+Function VerityBridge_Content_SocialStudio(Platform, Topic, Tone, Count, IncludeImage = False, ConfirmPaid = False, Language = "Auto") Export
+	R = VerityContentStudioService.SocialStudio(Platform, Topic, Tone, Count, IncludeImage, ConfirmPaid, Language);
+	Return VerityBridge_ContentStudioExtras(R);
+EndFunction
+
+Function VerityBridge_Content_CharacterProfile(Name, Appearance, Personality, VisualStyle, Setting, VariationKind = "portrait", IncludeImage = False, ConfirmPaid = False, Language = "Auto", VariationSeed = 0) Export
+	Seed = 0;
+	If TypeOf(VariationSeed) = Type("Number") Then Seed = Int(VariationSeed); EndIf;
+	R = VerityContentStudioService.CharacterProfileStudio(Name, Appearance, Personality, VisualStyle, Setting, VariationKind, IncludeImage, ConfirmPaid, Language, Seed);
+	Return VerityBridge_ContentStudioExtras(R);
+EndFunction
+
+Function VerityBridge_Content_CharacterVariation(ProfileId, VariationKind = "portrait", IncludeImage = False, ConfirmPaid = False) Export
+	R = VerityContentStudioService.CharacterVariation(ProfileId, VariationKind, IncludeImage, ConfirmPaid);
+	Return VerityBridge_ContentStudioExtras(R);
+EndFunction
+
+Function VerityBridge_Content_StoryStudio(Idea, Characters, Setting, Tone, Length, SceneCount, IllustrateScenes = False, ConfirmPaid = False, Language = "Auto") Export
+	R = VerityContentStudioService.StoryStudio(Idea, Characters, Setting, Tone, Length, SceneCount, IllustrateScenes, ConfirmPaid, Language);
+	Return VerityBridge_ContentStudioExtras(R);
+EndFunction
+
+Function VerityBridge_Content_RandomChaosStudio(SeedValue = 0, IncludeImage = False, ConfirmPaid = False, Variations = 1, Reroll = "") Export
+	Seed = 0;
+	If TypeOf(SeedValue) = Type("Number") Then Seed = Int(SeedValue); EndIf;
+	Count = 1;
+	If TypeOf(Variations) = Type("Number") Then Count = Int(Variations); EndIf;
+	R = VerityContentStudioService.RandomChaosStudio(Seed, IncludeImage, ConfirmPaid, Count, Reroll);
+	Return VerityBridge_ContentStudioExtras(R);
+EndFunction
+
+Function VerityBridge_Content_VeritySuggestion(Workspace, SeedValue = 0) Export
+	Seed = 0;
+	If TypeOf(SeedValue) = Type("Number") Then Seed = Int(SeedValue); EndIf;
+	R = VerityContentStudioService.VerityStudioSuggestion(Workspace, Seed);
+	Return VerityBridge_ContentStudioExtras(R);
 EndFunction
 
 #endregion

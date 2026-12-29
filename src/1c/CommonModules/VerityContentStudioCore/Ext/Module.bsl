@@ -70,7 +70,9 @@ EndFunction
 Function NextId() Export
 	C = Counter() + 1;
 	SaveMeta("Counter", C);
-	Return "ct-" + String(C);
+	Digits = StrReplace(String(C), Chars.NBSP, "");
+	Digits = StrReplace(Digits, " ", "");
+	Return "ct-" + Digits;
 EndFunction
 
 Function ValidId(Id) Export

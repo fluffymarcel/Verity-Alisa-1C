@@ -28,4 +28,6 @@ Server-side (`VerityContentStudioService.QuickSlopStudio`) performs:
 - **Duplicate request**: `DuplicateRequest` reuses the existing verified asset without a new paid call.
 - **Provider error**: structured `Timeout`, `RateLimited`, `InvalidResponse`, `InvalidCredential`, `Cancelled`, `UnsupportedProvider`, etc.; text remains available.
 
+The **Verity: suggest an idea** button provides workspace-aware deterministic suggestions (Quick Slop, Meme, Social, Character, Story, Chaos) with a matching mascot expression and never overwrites an edited idea silently.
+
 Text generation works even when image generation is unavailable. Random Chaos uses the same confirmation, validation and persistence safeguards.

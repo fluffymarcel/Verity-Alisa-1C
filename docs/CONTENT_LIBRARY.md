@@ -37,7 +37,7 @@ Missing or invalid IDs return `InvalidContentId` / `ContentNotFound` on preview,
 
 The **Library** workspace provides search, category and favorites-only filter, a numbered content list, item number selection, and wired actions: Refresh, Preview, Favorite/Unfavorite, Regenerate, Delete, Delete pack, Copy, Export TXT, Export Markdown, Export Image, Export ZIP and Export pack ZIP. Preview uses `ContentPreview` (`PictureDecoration`) guarded with `PictureLib.VerityMascotCompanion` fallback; detailed text metadata is displayed in the shared result panel.
 
-The native UI uses a practical managed-form list presentation rather than a web-based gallery. Thumbnail-grid rendering in the thin client remains a Stage 061 UX item.
+Stage 061 added `GallerySummary` (selected title, type, category, favorite, creation date, pack, provider/model), Previous/Next selection controls and a repositioned Copy button. **Thin-client arbitrary local image thumbnail rendering remains NOT VERIFIED / unavailable** after testing `New Picture(Path)` on server, `PictureField` bound to Picture/BinaryData attributes and client-side `GetBinaryDataFromBase64String`; the native fallback states the limitation honestly and uses no unrelated placeholder thumbnails.
 
 ## Export directory
 

@@ -101,6 +101,12 @@ foreach($t in $cgj.tests){Add 'content_gui' $t.name (StatusOf $t.status) $t.deta
 $ccom60=Run 'tests\native\Invoke-ContentStudioStage060Tests.ps1' @('-OutDir',$OutDir)
 $ccj60=Get-Content (Join-Path $OutDir 'content_studio_stage060_com_results.json') -Raw -Encoding UTF8|ConvertFrom-Json
 foreach($t in $ccj60.tests){Add 'content_com' $t.name (StatusOf $t.status) $t.detail}
+$ccom61=Run 'tests\native\Invoke-ContentStudioStage061Tests.ps1' @('-OutDir',$OutDir)
+$ccj61=Get-Content (Join-Path $OutDir 'content_studio_stage061_com_results.json') -Raw -Encoding UTF8|ConvertFrom-Json
+foreach($t in $ccj61.tests){Add 'content_com' $t.name (StatusOf $t.status) $t.detail}
+$cgui61=Run 'tests\native\Invoke-ContentStudioStage061GuiTests.ps1' @('-OutDir',$OutDir)
+$cgj61=Get-Content (Join-Path $OutDir 'content_studio_stage061_gui_results.json') -Raw -Encoding UTF8|ConvertFrom-Json
+foreach($t in $cgj61.tests){Add 'content_gui' $t.name (StatusOf $t.status) $t.detail}
 
 # 35. Multi-user isolation
 Add 'isolation' 'multi_user_isolation' 'BLOCKED' 'no second authenticated 1C user safely provisioned; no caller-supplied user-ID simulation'

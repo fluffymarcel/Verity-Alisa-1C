@@ -102,11 +102,63 @@ Procedure ChaosGenerateExecute(Command)
 	If TypeOf(ThisObject.ChaosSeed) = Type("Number") Then
 		Seed = Int(ThisObject.ChaosSeed);
 	EndIf;
-	Res = ChaosGenerateServer(Seed, ThisObject.ChaosIncludeImage);
+	Count = 1;
+	If TypeOf(ThisObject.ChaosVariations) = Type("Number") Then Count = Int(ThisObject.ChaosVariations); EndIf;
+	Res = RandomChaosStudioServer(Seed, ThisObject.ChaosIncludeImage, ThisObject.ChaosConfirmPaid, Count, ThisObject.ChaosReroll);
 	Items.ChaosGenerateButton.Enabled = True;
 	ApplyGenerationResultClient(Res);
 EndProcedure
 
+&AtClient
+Procedure CharacterVariationExecute(Command)
+	Items.CharacterGenerateButton.Enabled = False;
+	Res = CharacterVariationServer(ThisObject.CharacterProfileNumber, ThisObject.CharacterVariationKind,
+		ThisObject.CharacterIncludeImage, ThisObject.CharacterConfirmPaid);
+	Items.CharacterGenerateButton.Enabled = True;
+	ApplyGenerationResultClient(Res);
+EndProcedure
+
+&AtClient
+Procedure GalleryPrevExecute(Command)
+	N = 1;
+	If TypeOf(ThisObject.LibraryNumber) = Type("Number") Then N = Int(ThisObject.LibraryNumber); EndIf;
+	If N > 1 Then N = N - 1; EndIf;
+	ThisObject.LibraryNumber = N;
+	Res = LibraryPreviewServer(ThisObject.LibraryNumber, ThisObject.LibraryQuery, ThisObject.LibraryCategory, ThisObject.LibraryFavoritesOnly);
+	ApplyLibraryResultClient(Res);
+EndProcedure
+
+&AtClient
+Procedure GalleryNextExecute(Command)
+	N = 1;
+	If TypeOf(ThisObject.LibraryNumber) = Type("Number") Then N = Int(ThisObject.LibraryNumber); EndIf;
+	N = N + 1;
+	ThisObject.LibraryNumber = N;
+	Res = LibraryPreviewServer(ThisObject.LibraryNumber, ThisObject.LibraryQuery, ThisObject.LibraryCategory, ThisObject.LibraryFavoritesOnly);
+	ApplyLibraryResultClient(Res);
+EndProcedure
+
+&AtClient
+Procedure VeritySuggestExecute(Command)
+	Res = VerityStudioSuggestionServer(ThisObject.ActiveWorkspace);
+	ThisObject.VerityIdeaText = Res.ContentId;
+	If ThisObject.ActiveWorkspace = "Meme" Then
+		ThisObject.MemeTopic = Res.ContentId;
+	ElsIf ThisObject.ActiveWorkspace = "Social" Then
+		ThisObject.SocialTopic = Res.ContentId;
+	ElsIf ThisObject.ActiveWorkspace = "Character" Then
+		ThisObject.CharacterName = Res.ContentId;
+	ElsIf ThisObject.ActiveWorkspace = "Story" Then
+		ThisObject.StoryPremise = Res.ContentId;
+	ElsIf ThisObject.ActiveWorkspace = "Chaos" Then
+		ThisObject.ChaosReroll = "event";
+	Else
+		ThisObject.SlopTopic = Res.ContentId;
+	EndIf;
+	ThisObject.ContentStatus = Res.StatusText;
+	ThisObject.GallerySummary = Res.Output;
+	SetMascotMoodClient(Res.Caption);
+EndProcedure
 &AtClient
 Procedure ImageGenerateExecute(Command)
 	If IsBlankString(TrimAll(ThisObject.ImagePrompt)) Then
@@ -139,7 +191,10 @@ EndProcedure
 &AtClient
 Procedure MemeGenerateExecute(Command)
 	Items.MemeGenerateButton.Enabled = False;
-	Res = MemeServer(ThisObject.MemeTopic, ThisObject.MemeTop, ThisObject.MemeBottom, ThisObject.MemeLanguage);
+	Seed = 0;
+	If TypeOf(ThisObject.MemeVariation) = Type("Number") Then Seed = Int(ThisObject.MemeVariation); EndIf;
+	Res = MemeStudioServer(ThisObject.MemeTopic, ThisObject.MemeStyle, ThisObject.MemeTop, ThisObject.MemeBottom,
+		ThisObject.MemeLanguage, Seed, ThisObject.MemeIncludeImage, ThisObject.MemeConfirmPaid);
 	Items.MemeGenerateButton.Enabled = True;
 	ApplyGenerationResultClient(Res);
 EndProcedure
@@ -147,7 +202,8 @@ EndProcedure
 &AtClient
 Procedure SocialGenerateExecute(Command)
 	Items.SocialGenerateButton.Enabled = False;
-	Res = SocialServer(ThisObject.SocialPlatform, ThisObject.SocialTopic, ThisObject.SocialTone, ThisObject.SocialCount, ThisObject.SocialLanguage);
+	Res = SocialStudioServer(ThisObject.SocialPlatform, ThisObject.SocialTopic, ThisObject.SocialTone,
+		ThisObject.SocialCount, ThisObject.SocialIncludeImage, ThisObject.SocialConfirmPaid, ThisObject.SocialLanguage);
 	Items.SocialGenerateButton.Enabled = True;
 	ApplyGenerationResultClient(Res);
 EndProcedure
@@ -155,7 +211,10 @@ EndProcedure
 &AtClient
 Procedure CharacterGenerateExecute(Command)
 	Items.CharacterGenerateButton.Enabled = False;
-	Res = CharacterServer(ThisObject.CharacterName, ThisObject.CharacterTraits, ThisObject.CharacterSetting, ThisObject.CharacterLanguage);
+	Res = CharacterProfileStudioServer(ThisObject.CharacterName, ThisObject.CharacterAppearance,
+		ThisObject.CharacterPersonality, ThisObject.CharacterVisualStyle, ThisObject.CharacterSetting,
+		ThisObject.CharacterVariationKind, ThisObject.CharacterIncludeImage, ThisObject.CharacterConfirmPaid,
+		ThisObject.CharacterLanguage, 0);
 	Items.CharacterGenerateButton.Enabled = True;
 	ApplyGenerationResultClient(Res);
 EndProcedure
@@ -163,7 +222,9 @@ EndProcedure
 &AtClient
 Procedure StoryGenerateExecute(Command)
 	Items.StoryGenerateButton.Enabled = False;
-	Res = StoryServer(ThisObject.StoryGenre, ThisObject.StoryHero, ThisObject.StoryPremise, ThisObject.StoryLength, ThisObject.StoryLanguage);
+	Res = StoryStudioServer(ThisObject.StoryPremise, ThisObject.StoryHero, ThisObject.StorySetting,
+		ThisObject.StoryTone, ThisObject.StoryLength, ThisObject.StorySceneCount,
+		ThisObject.StoryIllustrateScenes, ThisObject.StoryConfirmPaid, ThisObject.StoryLanguage);
 	Items.StoryGenerateButton.Enabled = True;
 	ApplyGenerationResultClient(Res);
 EndProcedure
@@ -440,6 +501,7 @@ EndProcedure
 Procedure RefreshLibraryClient()
 	Res = RefreshLibraryServer(ThisObject.LibraryQuery, ThisObject.LibraryCategory, ThisObject.LibraryFavoritesOnly);
 	ThisObject.LibraryList = Res.ListText;
+	ThisObject.GallerySummary = GallerySummaryServer(ThisObject.LibraryNumber, ThisObject.LibraryQuery, ThisObject.LibraryCategory, ThisObject.LibraryFavoritesOnly);
 	ThisObject.ContentStatus = Res.StatusText;
 EndProcedure
 
@@ -501,6 +563,7 @@ Procedure ApplyLibraryResultClient(Res)
 	If Not IsBlankString(Res.StatusText) Then
 		ThisObject.ContentStatus = Res.StatusText;
 	EndIf;
+	ThisObject.GallerySummary = GallerySummaryServer(ThisObject.LibraryNumber, ThisObject.LibraryQuery, ThisObject.LibraryCategory, ThisObject.LibraryFavoritesOnly);
 	If Res.Success Then
 		If Not IsBlankString(Res.Output) Then
 			ThisObject.ContentOutput = Res.Output;
@@ -586,7 +649,29 @@ EndProcedure
 &AtServer
 Procedure InitStudioDefaultsAtServer()
 	Settings = VerityContentStudioCore.LoadSettings();
-	ThisObject.SlopFormat = "Post";
+	ThisObject.MemeStyle = "absurd";
+	ThisObject.MemeVariation = 0;
+	ThisObject.MemeIncludeImage = False;
+	ThisObject.MemeConfirmPaid = False;
+	ThisObject.SocialIncludeImage = False;
+	ThisObject.SocialConfirmPaid = False;
+	ThisObject.CharacterAppearance = "";
+	ThisObject.CharacterPersonality = "";
+	ThisObject.CharacterVisualStyle = "friendly-3d";
+	ThisObject.CharacterVariationKind = "portrait";
+	ThisObject.CharacterIncludeImage = False;
+	ThisObject.CharacterConfirmPaid = False;
+	ThisObject.CharacterProfileNumber = "";
+	ThisObject.StorySetting = "creative studio";
+	ThisObject.StoryTone = "playful";
+	ThisObject.StorySceneCount = 3;
+	ThisObject.StoryIllustrateScenes = False;
+	ThisObject.StoryConfirmPaid = False;
+	ThisObject.ChaosVariations = 1;
+	ThisObject.ChaosReroll = "";
+	ThisObject.ChaosConfirmPaid = False;
+	ThisObject.GallerySummary = "";
+	ThisObject.VerityIdeaText = "";	ThisObject.SlopFormat = "Post";
 	ThisObject.SlopLanguage = "Auto";
 	ThisObject.SlopIncludeImage = True;
 	ThisObject.SlopConfirmPaid = False;
@@ -647,6 +732,68 @@ Function GetProviderStatusServer()
 	Return VerityContentStudioService.ProviderStatus();
 EndFunction
 
+&AtServer
+Function MemeStudioServer(Topic, Style, Top, Bottom, Language, Variation, IncludeImage, ConfirmPaid)
+	Return VerityContentStudioService.MemeStudio(Topic, Style, Top, Bottom, Language, Variation, IncludeImage, ConfirmPaid);
+EndFunction
+
+&AtServer
+Function SocialStudioServer(Platform, Topic, Tone, Count, IncludeImage, ConfirmPaid, Language)
+	Return VerityContentStudioService.SocialStudio(Platform, Topic, Tone, Count, IncludeImage, ConfirmPaid, Language);
+EndFunction
+
+&AtServer
+Function CharacterProfileStudioServer(Name, Appearance, Personality, VisualStyle, Setting, VariationKind, IncludeImage, ConfirmPaid, Language, VariationSeed)
+	Return VerityContentStudioService.CharacterProfileStudio(Name, Appearance, Personality, VisualStyle, Setting, VariationKind, IncludeImage, ConfirmPaid, Language, VariationSeed);
+EndFunction
+
+&AtServer
+Function CharacterVariationServer(ProfileNumber, VariationKind, IncludeImage, ConfirmPaid)
+	Id = LibraryResolveIdServer(ProfileNumber, "", "Character", False);
+	If IsBlankString(Id) Then
+		Return VerityContentStudioService.Fail("InvalidSelection", "Select a character profile number first.");
+	EndIf;
+	Return VerityContentStudioService.CharacterVariation(Id, VariationKind, IncludeImage, ConfirmPaid);
+EndFunction
+
+&AtServer
+Function StoryStudioServer(Idea, Hero, Setting, Tone, Length, SceneCount, IllustrateScenes, ConfirmPaid, Language)
+	Return VerityContentStudioService.StoryStudio(Idea, Hero, Setting, Tone, Length, SceneCount, IllustrateScenes, ConfirmPaid, Language);
+EndFunction
+
+&AtServer
+Function RandomChaosStudioServer(SeedValue, IncludeImage, ConfirmPaid, Variations, Reroll)
+	Return VerityContentStudioService.RandomChaosStudio(SeedValue, IncludeImage, ConfirmPaid, Variations, Reroll);
+EndFunction
+
+&AtServer
+Function VerityStudioSuggestionServer(Workspace)
+	Return VerityContentStudioService.VerityStudioSuggestion(Workspace, 0);
+EndFunction
+
+&AtServer
+Function GallerySummaryServer(NumberText, Query, Category, FavoritesOnly)
+	If IsBlankString(NumberText) Or NumberText = 0 Then
+		NumberText = 1;
+	EndIf;
+	Id = LibraryResolveIdServer(NumberText, Query, Category, FavoritesOnly);
+	If IsBlankString(Id) Then
+		Return "No matching content in the selected filter. Create a pack or switch the filter.";
+	EndIf;
+	Rec = VerityContentStudioService.LibraryRecordById(Id);
+	If Rec = Undefined Then
+		Return "Selected item is unavailable.";
+	EndIf;
+	Fav = "no";
+	If Rec.IsFavorite Then Fav = "yes"; EndIf;
+	Note = "";
+	If Not IsBlankString(Rec.AssetPath) Then
+		Note = "Asset: " + Rec.AssetPath + " (thin-client thumbnail rendering is unavailable; use content export to open the image file)." + Chars.LF;
+	EndIf;
+	Return "Selected: " + Rec.Id + " | " + Rec.Title + Chars.LF
+		+ "Type: " + Rec.Type + " | Category: " + Rec.Category + " | Favorite: " + Fav + " | Created: " + Rec.Created + Chars.LF
+		+ "Pack: " + Rec.PackId + " | Provider: " + Rec.Provider + " / " + Rec.Model + Chars.LF + Note;
+EndFunction
 &AtServer
 Function QuickSlopServer(Topic, FormatCode, LanguageMode)
 	Return VerityContentStudioService.QuickSlop(Topic, FormatCode, LanguageMode);
