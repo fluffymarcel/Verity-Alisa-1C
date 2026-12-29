@@ -18,6 +18,7 @@ BLOCKED (unchanged): `user_isolation`, `multi_user_isolation`, `license_activati
 ## Candidate 0.2.0 Preview package
 
 - Path: `dist/VERITY-ALISA-AI-v0.2.0-preview-source.zip`
+- SHA-256: `4b2ee18183135765fec042c36680454fadd9698ff3980a720941799ca4a8c904` (370,792 bytes; built from committed HEAD `000b2ed`).
 - Deterministic single-prefix source-only archive (166 tracked files + `PUBLIC_PACKAGE_MANIFEST.json` + `SHA256SUMS.txt` = 168 entries), `SourceDate=2026-12-29T00:00:00Z`.
 - Artwork/icon binaries and 1C `CommonPicture` picture payloads excluded pending owner decision B (no-artwork configuration mode).
 - `Verify-PublicSourcePackage.ps1`: **26 PASS / 0 FAIL** (`reports/runtime-verification/stage062/public-package-verification.json`).
