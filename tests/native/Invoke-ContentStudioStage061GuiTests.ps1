@@ -78,7 +78,7 @@ $lbl = [pscustomobject]@{
 
 $p=$null
 try {
-  $p=Start-Process -FilePath $ThinClient -ArgumentList @('ENTERPRISE','/F',$Infobase,'/DisableStartupDialogs','/DisableStartupMessages') -PassThru
+  $p=Start-VerityGuiProcess -FilePath $ThinClient -ArgumentList @('ENTERPRISE','/F',$Infobase,'/DisableStartupDialogs','/DisableStartupMessages') -PassThru
   $target=[uint32]$p.Id
   $deadline=(Get-Date).AddSeconds(90)
   do { $q=Get-Process -Id $target -ErrorAction SilentlyContinue; if($q -and $q.MainWindowHandle -ne 0 -and $q.MainWindowTitle -like '*VERITY*'){break}; Start-Sleep -Milliseconds 300 } while((Get-Date) -lt $deadline)

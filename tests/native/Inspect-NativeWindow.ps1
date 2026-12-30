@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
   [string]$Infobase = "D:\1C-Infobases\VERITY-ALISA-LOADTEST-003",
   [string]$ThinClient = "D:\Windows-Lib\1C\install\8.3.27.1859\bin\1cv8c.exe",
@@ -23,7 +23,7 @@ public class WN {
 }
 '@
 Add-Type -TypeDefinition $code
-$proc=Start-Process -FilePath $ThinClient -ArgumentList @("ENTERPRISE","/F",$Infobase,"/DisableStartupDialogs","/DisableStartupMessages") -PassThru
+$proc=Start-VerityGuiProcess -FilePath $ThinClient -ArgumentList @("ENTERPRISE","/F",$Infobase,"/DisableStartupDialogs","/DisableStartupMessages") -PassThru
 $pid2=[uint32]$proc.Id
 for($i=0;$i -lt 30;$i++){Start-Sleep -Seconds 1;$q=Get-Process -Id $proc.Id -ErrorAction SilentlyContinue;if($q -and $q.MainWindowHandle -ne 0){break}}
 Start-Sleep -Seconds 3

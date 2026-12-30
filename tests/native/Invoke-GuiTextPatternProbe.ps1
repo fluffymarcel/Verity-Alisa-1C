@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
   [string]$Infobase = "D:\1C-Infobases\VERITY-ALISA-LOADTEST-003",
   [string]$ThinClient = "D:\Windows-Lib\1C\install\8.3.27.1859\bin\1cv8c.exe",
@@ -12,7 +12,7 @@ $ErrorActionPreference='Stop'
 $results=New-Object System.Collections.Generic.List[string]
 function Check($name,$ok,$detail){ $results.Add("$name | $(if($ok){'PASS'}else{'FAIL'}) | $detail") }
 $failure=$null;$target=[uint32]0;$mainHwnd=[long]0;$mainWindowDesc=''
-$p=Start-Process -FilePath $ThinClient -ArgumentList @("ENTERPRISE","/F",$Infobase,"/DisableStartupDialogs","/DisableStartupMessages") -PassThru
+$p=Start-VerityGuiProcess -FilePath $ThinClient -ArgumentList @("ENTERPRISE","/F",$Infobase,"/DisableStartupDialogs","/DisableStartupMessages") -PassThru
 $target=[uint32]$p.Id
 try{
   $deadline=(Get-Date).AddSeconds($StartupTimeoutSeconds)

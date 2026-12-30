@@ -166,7 +166,41 @@ public static class VerityGuiInput {
     return r;
   }
 
+  public static bool Cs2GuardActive() {
+    if (Environment.GetEnvironmentVariable("VERITY_CS2_FOCUS_GUARD") == "1") return true;
+    try {
+      foreach (var proc in Process.GetProcessesByName("cs2")) {
+        if (!proc.HasExited) return true;
+      }
+      // Also refuse to raise 1C over another fullscreen game that owns the foreground.
+      IntPtr fg = GetForegroundWindow();
+      if (fg != IntPtr.Zero) {
+        uint fgPid; GetWindowThreadProcessId(fg, out fgPid);
+        string name = Process.GetProcessById((int)fgPid).ProcessName.ToLowerInvariant();
+        if (name == "cs2" || name == "dota2" || name == "fortnite") return true;
+      }
+    } catch { }
+    return false;
+  }
+
+  public static void KeepBehind(long hwnd) {
+    IntPtr h = new IntPtr(hwnd);
+    if (h == IntPtr.Zero) return;
+    SetWindowPos(h, new IntPtr(1), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010); // HWND_BOTTOM, NOMOVE, NOSIZE, NOACTIVATE
+    if (IsWindowVisible(h)) ShowWindow(h, 6); // SW_MINIMIZE visible 1C windows only; never touch CS2.
+  }
+
+  public static void DemoteVerityWindows() {
+    if (!Cs2GuardActive()) return;
+    foreach (var name in new[] { "1cv8", "1cv8c" }) {
+      foreach (var proc in Process.GetProcessesByName(name)) {
+        foreach (var hwnd in Wins((uint)proc.Id)) KeepBehind(hwnd);
+      }
+    }
+  }
+
   public static void Force(long hwnd) {
+    if (Cs2GuardActive()) { KeepBehind(hwnd); return; }
     IntPtr h = new IntPtr(hwnd);
     IntPtr fg = GetForegroundWindow();
     uint p; uint ft = GetWindowThreadProcessId(fg, out p);
@@ -540,8 +574,37 @@ function Get-VerityMainWindow {
   return [pscustomobject]@{Hwnd=$best;Title=$bestTitle;Area=$bestArea;Desc=([VerityGuiInput]::Desc($best))}
 }
 
+function Start-VerityFocusGuard {
+  if(-not [VerityGuiInput]::Cs2GuardActive()){return $null}
+  if($script:VerityFocusGuardJob -and ($script:VerityFocusGuardJob.State -eq 'Running')){return $script:VerityFocusGuardJob}
+  $helper = (Join-Path $PSScriptRoot 'VerityGuiInput.ps1')
+  $script:VerityFocusGuardJob = Start-Job -ScriptBlock {
+    param([string]$Path)
+    . $Path
+    $deadline = (Get-Date).AddHours(3)
+    while((Get-Date) -lt $deadline){
+      [VerityGuiInput]::DemoteVerityWindows()
+      Start-Sleep -Milliseconds 200
+      if(-not (Get-Process 1cv8,1cv8c -ErrorAction SilentlyContinue)){break}
+    }
+  } -ArgumentList $helper
+  return $script:VerityFocusGuardJob
+}
+
+function Start-VerityGuiProcess {
+  param([string]$FilePath,[string[]]$ArgumentList)
+  $guard = [VerityGuiInput]::Cs2GuardActive()
+  if($guard){ [void](Start-VerityFocusGuard) }
+  $params = @{ FilePath = $FilePath; ArgumentList = $ArgumentList; PassThru = $true }
+  if($guard){ $params['WindowStyle'] = 'Minimized' }
+  $proc = Start-Process @params
+  if($guard){ [VerityGuiInput]::DemoteVerityWindows() }
+  return $proc
+}
+
 function Set-VerityMainForeground {
   param([uint32]$TargetPid,[long]$TargetHwnd)
+  if([VerityGuiInput]::Cs2GuardActive()){ [VerityGuiInput]::DemoteVerityWindows(); return $false }
   if($TargetHwnd -eq 0){return $false}
   $deadline=(Get-Date).AddMilliseconds(6000)
   do{
@@ -554,6 +617,7 @@ function Set-VerityMainForeground {
 
 function Set-VerityFocus {
   param($Element,[uint32]$TargetPid,[long]$TargetHwnd,[Parameter(Mandatory=$true)][string]$What)
+  if([VerityGuiInput]::Cs2GuardActive()){ [VerityGuiInput]::DemoteVerityWindows(); return $false }
   if(-not $Element){throw "element not found: $What"}
   $deadline=(Get-Date).AddMilliseconds(6000)
   do{

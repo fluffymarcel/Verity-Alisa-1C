@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
   [string]$Root = "D:\Windows-Lib\1C\Verity_alisa",
   [string]$OutDir = "D:\Windows-Lib\1C\Verity_alisa\reports\runtime-verification\stage049",
@@ -61,7 +61,7 @@ foreach($step in @('LoadConfigFromFiles','CheckConfig','UpdateDBCfg')){
     $a+=@('/'+$step)
   }
   $a+=@('/DisableStartupDialogs','/DisableStartupMessages','/Out',(Join-Path $OutDir ($step+'.log')))
-  $p=Start-Process -FilePath $exe -ArgumentList $a -Wait -PassThru
+  $procArgs=@{ FilePath=$exe; ArgumentList=$a; Wait=$true; PassThru=$true }; if($env:VERITY_CS2_FOCUS_GUARD -eq "1" -or @(Get-Process cs2 -ErrorAction SilentlyContinue).Count -gt 0 -or @(Get-Process dota2,fortnite -ErrorAction SilentlyContinue | Where-Object {$_.MainWindowTitle}).Count -gt 0){ $procArgs["WindowStyle"]="Minimized" }; $p=Start-Process @procArgs
   Add 'config' $step $(if($p.ExitCode -eq 0){'PASS'}else{'FAIL'}) "exit=$($p.ExitCode)"
 }
 

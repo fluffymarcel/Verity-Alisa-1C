@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
   [Parameter(Mandatory=$true)][string]$Infobase,
   [string]$ThinClient = 'D:\Windows-Lib\1C\install\8.3.27.1859\bin\1cv8c.exe',
@@ -17,7 +17,7 @@ function Check($name,$ok,$detail){$script:checks.Add([pscustomobject][ordered]@{
 $failure=$null;$historyFinal='';$screenshot=$null;$conversationList='';$target=[uint32]0;$mainHwnd=[long]0;$mainWindowDesc=''
 $messages=@('Привет, Верити!','Я тобі довіряю','А чому?','Ты сегодня какая-то подозрительно милая','И что ты собираешься делать дальше?')
 $perMessage=New-Object System.Collections.Generic.List[object]
-$proc=Start-Process -FilePath $ThinClient -ArgumentList @('ENTERPRISE','/F',$Infobase,'/DisableStartupDialogs','/DisableStartupMessages') -PassThru
+$proc=Start-VerityGuiProcess -FilePath $ThinClient -ArgumentList @('ENTERPRISE','/F',$Infobase,'/DisableStartupDialogs','/DisableStartupMessages') -PassThru
 $target=[uint32]$proc.Id
 try{
   $deadline=(Get-Date).AddSeconds($TimeoutSeconds)

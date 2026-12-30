@@ -172,7 +172,7 @@ try {
   $orig = Parse-KV (Call-Bridge $cn 'VerityBridge_Content_GetSettings')
   [void](Call-Bridge $cn 'VerityBridge_Content_SaveSettings' @('Mock','verity-mock-v1','1024x1024',30,2,2,4))
 
-  $p = Start-Process -FilePath $ThinClient -ArgumentList @('ENTERPRISE','/F',$Infobase,'/DisableStartupDialogs','/DisableStartupMessages') -PassThru
+  $p = Start-VerityGuiProcess -FilePath $ThinClient -ArgumentList @('ENTERPRISE','/F',$Infobase,'/DisableStartupDialogs','/DisableStartupMessages') -PassThru
   $target = [uint32]$p.Id
   $mainHwnd = [long]0
   $deadline = (Get-Date).AddSeconds(90)

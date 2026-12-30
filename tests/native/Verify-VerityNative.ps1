@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
   [string]$Infobase = "D:\1C-Infobases\VERITY-ALISA-LOADTEST-003",
   [string]$ThinClient = "D:\Windows-Lib\1C\install\8.3.27.1859\bin\1cv8c.exe",
@@ -16,7 +16,7 @@ function CheckStatus($name,$status,$detail){ $results.Add("$name | $status | $de
 
 $vi=(Get-Item $ThinClient).VersionInfo.FileVersion
 Check 'platform_version' ($vi -like '8.3.27.*') $vi
-$p=Start-Process -FilePath $ThinClient -ArgumentList @("ENTERPRISE","/F",$Infobase,"/DisableStartupDialogs","/DisableStartupMessages") -PassThru
+$p=Start-VerityGuiProcess -FilePath $ThinClient -ArgumentList @("ENTERPRISE","/F",$Infobase,"/DisableStartupDialogs","/DisableStartupMessages") -PassThru
 $target=[uint32]$p.Id
 $mainHwnd=[long]0
 $mainWindowDesc=''
