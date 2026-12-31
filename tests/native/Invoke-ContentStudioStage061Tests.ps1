@@ -21,6 +21,7 @@ function Parse-KV { param([string]$Text)
   foreach($part in ($Text -split '\|')){ $i=$part.IndexOf('='); if($i -gt 0){ $d[$part.Substring(0,$i)]=$part.Substring($i+1) } }
   return $d
 }
+$U = { param([string]$e) [regex]::Unescape($e) }
 function Unesc { param([string]$V) if($null -eq $V){return ''}; return $V.Replace('%0A',"`n").Replace('%7C','|') }
 function Track-Id { param([string]$Id) if($Id -match '^ct-\d+$' -and -not $script:tracked.Contains($Id)){ $script:tracked.Add($Id) } }
 function Meta-Json { param([string]$Id)
@@ -142,6 +143,56 @@ try {
   $miss=Parse-KV (B 'VerityBridge_Content_MemeStudio' @("$runTag openai meme",'absurd','','','English',0,$true,$true))
   Track-Id $miss.contentId
   $okMiss=($miss.success -eq 'true') -and ($miss.imageErrorCode -eq 'MissingCredential') -and ($miss.imageContentId -eq '') -and ($miss.imageClassification -eq 'REAL') -and ((Unesc $miss.output) -match 'Image not generated \(MissingCredential\)')
+  # 9. Russian and Ukrainian localization across factories (ASCII-safe Unicode escapes)
+  $memeIdea = "$runTag " + (& $U '\u043c\u0435\u043c \u043f\u0440\u043e \u043a\u043e\u0442\u0430')
+  $ruMeme = Parse-KV (B 'VerityBridge_Content_MemeStudio' @($memeIdea,'absurd','','','Russian',0,$false,$false))
+  Track-Id $ruMeme.contentId
+  $ukMeme = Parse-KV (B 'VerityBridge_Content_MemeStudio' @($memeIdea,'absurd','','','Ukrainian',0,$false,$false))
+  Track-Id $ukMeme.contentId
+  $ruM = Meta-Json $ruMeme.contentId
+  $ukM = Meta-Json $ukMeme.contentId
+  $ruTopic = "$runTag " + (& $U '\u0440\u0443\u0441\u0441\u043a\u0438\u0439 \u043f\u043e\u0441\u0442 \u0434\u043b\u044f \u0434\u0440\u0443\u0437\u0435\u0439')
+  $ukTopic = "$runTag " + (& $U '\u0443\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0438\u0439 \u0434\u043e\u043f\u0438\u0441 \u0434\u043b\u044f \u0434\u0440\u0443\u0437\u0456\u0432')
+  $ruSocial = Parse-KV (B 'VerityBridge_Content_SocialStudio' @('Telegram',$ruTopic,'funny','1',$false,$false,'Auto'))
+  Track-Id $ruSocial.contentId
+  $ukSocial = Parse-KV (B 'VerityBridge_Content_SocialStudio' @('Telegram',$ukTopic,'funny','1',$false,$false,'Auto'))
+  Track-Id $ukSocial.contentId
+  $ruS = Meta-Json $ruSocial.contentId
+  $ukS = Meta-Json $ukSocial.contentId
+  $ruStoryIdea = "$runTag " + (& $U '\u0438\u0441\u0442\u043e\u0440\u0438\u044f \u043f\u0440\u043e \u0434\u043e\u0431\u0440\u043e\u0433\u043e \u0440\u043e\u0431\u043e\u0442\u0430')
+  $ruSetting = & $U '\u043c\u0430\u0441\u0442\u0435\u0440\u0441\u043a\u0430\u044f'
+  $ruStory = Parse-KV (B 'VerityBridge_Content_StoryStudio' @($ruStoryIdea,'Verity',$ruSetting,'playful','short','2',$false,$false,'Auto'))
+  Track-Id $ruStory.contentId
+  $ruStM = Meta-Json $ruStory.contentId
+  $ukCharName = (& $U '\u0421\u043e\u043d\u044f-') + $runTag
+  $ukAppearance = & $U '\u0434\u0440\u0443\u0436\u0435\u043b\u044e\u0431\u043d\u044b\u0439 \u0441\u0444\u0435\u0440\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043f\u043e\u043c\u043e\u0449\u043d\u0438\u043a'
+  $ukPersonality = & $U '\u043b\u044e\u0431\u043e\u043f\u044b\u0442\u043d\u0430\u044f \u0438 \u0434\u043e\u0431\u0440\u0430\u044f'
+  $ukChar = Parse-KV (B 'VerityBridge_Content_CharacterProfile' @($ukCharName,$ukAppearance,$ukPersonality,'storybook',$ruSetting,'expression',$false,$false,'Auto',0))
+  Track-Id $ukChar.contentId
+  $ukChM = Meta-Json $ukChar.contentId
+  $okLoc = ($ruM.parameters -match 'language=Russian') -and ($ukM.parameters -match 'language=Ukrainian') -and
+    ($ruM.body -match (& $U '\u041a\u041e\u0413\u0414\u0410|\u041c\u041e\u0419|VERITY')) -and ($ukM.body -match (& $U '\u041a\u041e\u041b\u0418|\u041c\u041e\u042f|VERITY')) -and
+    ((Unesc $ruSocial.output) -match (& $U '\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043d\u043d\u044b\u0439 \u0432\u0430\u0440\u0438\u0430\u043d\u0442 \u0434\u043b\u044f')) -and
+    ((Unesc $ukSocial.output) -match (& $U '\u0420\u043e\u0437\u0433\u043e\u0440\u043d\u0443\u0442\u0438\u0439 \u0432\u0430\u0440\u0456\u0430\u043d\u0442 \u0434\u043b\u044f')) -and
+    ($ruS.parameters -match 'language=Russian') -and ($ukS.parameters -match 'language=Ukrainian') -and
+    ($ruStM.parameters -match 'language=Russian') -and ($ruStM.parameters -match 'scenes=2;sceneOrder=1-2') -and
+    ($ukChM.parameters -match (& $U 'name=\u0421\u043e\u043d\u044f-')) -and ($ukChM.body -match 'Structured reference prompt:')
+  Add-Test 'russian_ukrainian_factory_localization' $okLoc ("meme=$($ruM.parameters -match 'language=Russian')/$($ukM.parameters -match 'language=Ukrainian'); social=$($ruS.parameters -match 'language=Russian')/$($ukS.parameters -match 'language=Ukrainian'); story=$($ruStM.parameters -match 'language=Russian')")
+
+  # 10. Character variation metadata and profile link persistence
+  $varProfile = Parse-KV (B 'VerityBridge_Content_CharacterProfile' @("Nova-$runTag",'yellow spherical engineer with goggles','curious, kind','storybook','Mars bakery','portrait',$false,$false,'English',0))
+  Track-Id $varProfile.contentId
+  $varM = Meta-Json $varProfile.contentId
+  $varOk = $true; $varDetail = @()
+  foreach ($vk in @('expression','pose','outfit')) {
+    $v = Parse-KV (B 'VerityBridge_Content_CharacterVariation' @($varProfile.contentId,$vk,$false,$false))
+    Track-Id $v.contentId
+    $vm = Meta-Json $v.contentId
+    $hasRef = ($vm.body -match 'Structured reference prompt:') -and ($vm.body -match 'yellow spherical engineer with goggles') -and ($vm.body -match 'distinct from the Verity mascot')
+    if (-not ($v.success -eq 'true' -and $vm.parameters -match "variationKind=$vk" -and $vm.parameters -match 'style=storybook' -and $vm.packId -eq $varM.packId -and $hasRef)) { $varOk = $false }
+    $varDetail += "$vk=$($v.contentId)"
+  }
+  Add-Test 'character_variation_metadata_and_profile_link' $varOk ("profile=$($varProfile.contentId); pack=$($varM.packId); $($varDetail -join ',')")
   Add-Test 'missing_credential_honesty_in_factories' $okMiss ("imageErrorCode=$($miss.imageErrorCode); text=$($miss.contentId)")
 }
 catch { Add-Test 'stage061_com_fatal' $false $_.Exception.Message }

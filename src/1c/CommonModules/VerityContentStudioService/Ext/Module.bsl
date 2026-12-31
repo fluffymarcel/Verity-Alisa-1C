@@ -1478,22 +1478,22 @@ Function MemeStudio(Topic, Style, TopText, BottomText, LanguageMode = "Auto", Va
 	EndIf;
 	If Lang = "Ukrainian" Then
 		Hooks = New Array;
-		Hooks.Add("РљРћР›Р " + SingleLine(T, 50));
-		Hooks.Add("VERITY Р Р•РђР“РЈР„ РќРђ " + SingleLine(T, 45));
-		Hooks.Add("РњРћРЇ Р“Р РЈРџРђ РџР Рћ " + SingleLine(T, 42));
+		Hooks.Add("КОЛИ " + SingleLine(T, 50));
+		Hooks.Add("VERITY РЕАГУЄ НА " + SingleLine(T, 45));
+		Hooks.Add("МОЯ ГРУПА ПРО " + SingleLine(T, 42));
 		Payoffs = New Array;
-		Payoffs.Add("Р† Р РђР—РћРњ Р’РР Р†РЁРР›Р Р—Р РћР‘РРўР РџР›РђРќ");
-		Payoffs.Add("Рђ РќРђРЎРџР РђР’Р”Р† РџР РћРЎРўРћ РҐРћРўР†Р›Рћ РџР•Р§Р†Р’РљРЈ");
-		Payoffs.Add("РќР† Р†РљР›Р†Р’, РўР†Р›Р¬РљР Р”Р РЈР–РќР†Р™ РҐРђРћРЎ");
+		Payoffs.Add("І РАЗОМ ВИРІШИЛИ ЗРОБИТИ ПЛАН");
+		Payoffs.Add("А НАСПРАВДІ ПРОСТО ХОТІЛО ПЕЧІВКУ");
+		Payoffs.Add("НІ ІКЛІВ, ТІЛЬКИ ДРУЖНІЙ ХАОС");
 	ElsIf Lang = "Russian" Then
 		Hooks = New Array;
-		Hooks.Add("РљРћР“Р”Рђ " + SingleLine(T, 50));
-		Hooks.Add("VERITY Р Р•РђР“РР РЈР•Рў РќРђ " + SingleLine(T, 45));
-		Hooks.Add("РњРћР™ Р§РђРў РџР Рћ " + SingleLine(T, 42));
+		Hooks.Add("КОГДА " + SingleLine(T, 50));
+		Hooks.Add("VERITY РЕАГИРУЕТ НА " + SingleLine(T, 45));
+		Hooks.Add("МОЙ ЧАТ ПРО " + SingleLine(T, 42));
 		Payoffs = New Array;
-		Payoffs.Add("Р Р’РњР•РЎРўР• РЎРћР‘Р РђР›Р Р¦Р•Р›Р«Р™ РљРћРќРўР•РќРў-РџР›РђРќ");
-		Payoffs.Add("Рђ РќРђ РЎРђРњРћРњ Р”Р•Р›Р• РџР РћРЎРўРћ РҐРћРўР•Р›Р РџР•Р§Р•РќР¬Р•");
-		Payoffs.Add("Р‘Р•Р— РљР›Р«РљРћР’, РўРћР›Р¬РљРћ Р”Р РЈР–Р•Р›Р®Р‘РќР«Р™ РҐРђРћРЎ");
+		Payoffs.Add("И ВМЕСТЕ СОБРАЛИ ЦЕЛЫЙ КОНТЕНТ-ПЛАН");
+		Payoffs.Add("А НА САМОМ ДЕЛЕ ПРОСТО ХОТЕЛИ ПЕЧЕНЬЕ");
+		Payoffs.Add("БЕЗ КЛЫКОВ, ТОЛЬКО ДРУЖЕЛЮБНЫЙ ХАОС");
 	Else
 		Hooks = New Array;
 		Hooks.Add("WHEN " + SingleLine(T, 50));
@@ -1591,21 +1591,21 @@ Function SocialStudio(Platform, Topic, Tone, Count, IncludeImage = False, Confir
 		PostOptions = New Array;
 		CaptionOptions = New Array;
 		If Lang = "Ukrainian" Then
-			PostOptions.Add("РЎРІС–Р¶Р° С–РґРµСЏ РґР»СЏ " + P + ": " + SingleLine(T, 90));
-			PostOptions.Add("Verity Р·С–Р±СЂР°Р»Р° РєРѕСЂРѕС‚РєРёР№ РґРѕРїРёСЃ: " + SingleLine(T, 90));
-			PostOptions.Add("РџР»Р°РЅ РЅР° СЃСЊРѕРіРѕРґРЅС–: " + SingleLine(T, 90));
-			CaptionOptions.Add("РєРѕСЂРѕС‚РєРѕ, СЃРјС–С€РЅРѕ, РїРѕ-Р»СЋРґСЃСЊРєРё");
-			CaptionOptions.Add("Р·Р±РµСЂРµР¶Рё С–РґРµСЋ С‚Р° Р°РґР°РїС‚СѓР№ РїС–Рґ СЃРІС–Р№ РіРѕР»РѕСЃ");
-			CaptionOptions.Add("РјР°Р»РµРЅСЊРєРёР№ РєСЂРѕРє вЂ” РІРµР»РёРєРёР№ СЃРјС–С…");
-			Longer = "Р РѕР·РіРѕСЂРЅСѓС‚РёР№ РІР°СЂС–Р°РЅС‚ РґР»СЏ " + P + ": " + SingleLine(T, 220) + ". Р”РѕРґР°Р№ РѕРґРёРЅ РїСЂРёРєР»Р°Рґ, РѕРґРЅРµ Р·Р°РїРёС‚Р°РЅРЅСЏ РґРѕ Р°СѓРґРёС‚РѕСЂС–С— С‚Р° Р·Р°Р»РёС€ РїСЂРѕСЃС‚С–СЂ РґР»СЏ РІР»Р°СЃРЅРѕРіРѕ СЃС‚РёР»СЋ.";
+			PostOptions.Add("Свіжа ідея для " + P + ": " + SingleLine(T, 90));
+			PostOptions.Add("Verity зібрала короткий допис: " + SingleLine(T, 90));
+			PostOptions.Add("План на сьогодні: " + SingleLine(T, 90));
+			CaptionOptions.Add("коротко, смішно, по-людськи");
+			CaptionOptions.Add("збережи ідею та адаптуй під свій голос");
+			CaptionOptions.Add("маленький крок — великий сміх");
+			Longer = "Розгорнутий варіант для " + P + ": " + SingleLine(T, 220) + ". Додай один приклад, одне запитання до аудиторії та залиш простір для власного стилю.";
 		ElsIf Lang = "Russian" Then
-			PostOptions.Add("РЎРІРµР¶Р°СЏ РёРґРµСЏ РґР»СЏ " + P + ": " + SingleLine(T, 90));
-			PostOptions.Add("Verity СЃРѕР±СЂР°Р»Р° РєРѕСЂРѕС‚РєРёР№ РїРѕСЃС‚: " + SingleLine(T, 90));
-			PostOptions.Add("РџР»Р°РЅ РЅР° СЃРµРіРѕРґРЅСЏ: " + SingleLine(T, 90));
-			CaptionOptions.Add("РєРѕСЂРѕС‚РєРѕ, СЃРјРµС€РЅРѕ, РїРѕ-С‡РµР»РѕРІРµС‡РµСЃРєРё");
-			CaptionOptions.Add("СЃРѕС…СЂР°РЅРё РёРґРµСЋ Рё Р°РґР°РїС‚РёСЂСѓР№ РїРѕРґ СЃРІРѕР№ РіРѕР»РѕСЃ");
-			CaptionOptions.Add("РјР°Р»РµРЅСЊРєРёР№ С€Р°Рі вЂ” Р±РѕР»СЊС€РѕР№ СЃРјРµС…");
-			Longer = "Р Р°СЃС€РёСЂРµРЅРЅС‹Р№ РІР°СЂРёР°РЅС‚ РґР»СЏ " + P + ": " + SingleLine(T, 220) + ". Р”РѕР±Р°РІСЊ РѕРґРёРЅ РїСЂРёРјРµСЂ, РѕРґРёРЅ РІРѕРїСЂРѕСЃ Рє Р°СѓРґРёС‚РѕСЂРёРё Рё РѕСЃС‚Р°РІСЊ РјРµСЃС‚Рѕ РґР»СЏ СЃРѕР±СЃС‚РІРµРЅРЅРѕРіРѕ СЃС‚РёР»СЏ.";
+			PostOptions.Add("Свежая идея для " + P + ": " + SingleLine(T, 90));
+			PostOptions.Add("Verity собрала короткий пост: " + SingleLine(T, 90));
+			PostOptions.Add("План на сегодня: " + SingleLine(T, 90));
+			CaptionOptions.Add("коротко, смешно, по-человечески");
+			CaptionOptions.Add("сохрани идею и адаптируй под свой голос");
+			CaptionOptions.Add("маленький шаг — большой смех");
+			Longer = "Расширенный вариант для " + P + ": " + SingleLine(T, 220) + ". Добавь один пример, один вопрос к аудитории и оставь место для собственного стиля.";
 		Else
 			PostOptions.Add("Fresh " + P + " idea: " + SingleLine(T, 90));
 			PostOptions.Add("Verity drafted a quick post: " + SingleLine(T, 90));
