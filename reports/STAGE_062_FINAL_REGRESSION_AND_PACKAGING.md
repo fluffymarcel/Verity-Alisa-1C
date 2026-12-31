@@ -1,5 +1,7 @@
 # Stage 062 - Final Regression, Packaging and 0.2.0 Preview Preparation
 
+> **ARCHIVE CHECKSUM STALE (recorded 2026-12-31):** the `0.2.0-preview` candidate `dist/VERITY-ALISA-AI-v0.2.0-preview-source.zip` (SHA-256 `7503b4371ac09efc83cadbf63db26bb308133193e17cafac2769baaf94cc99ab`, built from commit `0cc9871`) **does not represent current source**. Subsequent commit `0cbca6d` repaired 28 double-encoded Cyrillic literals in `src/1c/CommonModules/VerityContentStudioService/Ext/Module.bsl` and added two Stage 061 localization/variation COM tests. Historical build evidence below (`public-package-verification.json`, `installer-lifecycle.json`, `artwork-free-runtime.json`, `reproducibility.json`) remains valid only for archived build `0cc9871`. **Do not publish this stale checksum.** Upon written owner decisions A-E and explicit Preview authorization, rebuild from the authorized commit, re-run package verification and installer lifecycle, and authorize the new checksum. Publication remains **DO NOT PUBLISH**.
+
 ## Starting state
 
 HEAD `8bf8a5c` (Stage 061), `HEAD == origin/main`, 0 tags, 86 unrelated dirty/untracked files preserved, `dist/VERITY-ALISA-AI-v0.1.3-preview-source.zip` unchanged (SHA-256 `8b1f5dc7d7ff5a73a0b104e4b7687bbeb776a7239e9e04747814326cfbb04815`).

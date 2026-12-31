@@ -1,6 +1,6 @@
 # VERITY ALISA 0.2.0 Preview - AI Content Studio (unpublished candidate)
 
-> **Status: PREPARED, NOT PUBLISHED.** No GitHub Release, tag or asset upload. Owner decisions A-E and explicit Preview authorization remain unresolved. No code license or artwork redistribution rights are granted by this package.
+> **Status: PREPARED, NOT PUBLISHED — CANDIDATE ARCHIVE CHECKSUM STALE.** No GitHub Release, tag or asset upload. Owner decisions A-E and explicit Preview authorization remain unresolved. No code license or artwork redistribution rights are granted by this package. The earlier local candidate `dist/VERITY-ALISA-AI-v0.2.0-preview-source.zip` (SHA-256 `7503b4371ac09efc83cadbf63db26bb308133193e17cafac2769baaf94cc99ab`, built at commit `0cc9871`) predates commit `0cbca6d`, which repaired 28 double-encoded Russian/Ukrainian factory literals in `src/1c` and extended Stage 061 tests. Do not publish that checksum; rebuild and re-verify from the owner-authorized commit after decisions A-E and explicit authorization.
 
 ## Product direction
 
